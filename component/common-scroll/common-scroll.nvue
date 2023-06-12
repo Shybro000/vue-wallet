@@ -1,0 +1,296 @@
+<template>
+  <list>
+      <cell v-for="(item, index) in list" :key="item.id">
+        <view
+          v-if="commonType == 'Collapse'"
+          :class="[
+            'Collapse-Item',
+            `bg-${StyleType}`,
+            item.selected && activeId == item.id ? '' : 'Collapse-Item-isActive',
+          ]"
+        >
+          <view class="Collapse-header" @click="handleActive(item, index)">
+            <slot name="leftIcon" :propItems="item.selected"></slot>
+            <text class="Collapse-left"> {{ item.name }}</text>
+            <view class="Collapse-right">
+              <slot name="rightImg"></slot>
+            </view>
+          </view>
+          <slot
+            name="handicapView"
+            :childParams="item.child"
+            :handicapType="item.type"
+            v-if="item.selected"
+          ></slot>
+
+          <view v-if="item.selected && !$slots.handicapView" class="Collapse-child">
+            <view class="Collapse-contents" v-for="params in item.tournaments" :key="params.id">
+              <slot name="childContent"></slot>
+              <view
+                class="Collapse-contents-val"
+                v-if="forwardType"
+                @click.stop="handleChildFn(params)"
+              >
+                <view class="Collapse-content-val-icon">
+                  <image
+                    class="icon"
+                    mode="widthFix"
+                    :lazy-load="true"
+                    src="https://be-source.czcbnnm.com/badge/tournaments/169.png"
+                  ></image>
+                </view>
+
+                <text class="Collapse-content-val-title">{{ params.tnName }} </text>
+                <view class="Collapse-content-val-forward">
+                  <text class="forward-content" v-if="params.matches">{{
+                    params.matches.length
+                  }}</text>
+                  <text class="forward-icon"> > </text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 选择时间类型 -->
+        <slot name="TimeZone" :StyleType="StyleType" :item="item" :index="index"></slot>
+
+        <!-- 选择语言类型 -->
+        <view
+          :class="[
+            'List-Item',
+            `bg-${StyleType}`,
+            activeId == item.id || activeId == item.code ? 'isActive' : '',
+          ]"
+          @click="handleActive(item)"
+          v-if="commonType == 'Select'"
+        >
+          <image class="leftImg" :lazy-load="true" :src="item.icon"></image>
+          <view class="title">{{ item.name }}</view>
+          <checkbox
+            v-if="isCheckbox"
+            :value="item.value"
+            :checked="activeId == item.id || activeId == item.code"
+          />
+          <view v-if="!isCheckbox">
+            {{ item.value }}
+          </view>
+        </view>
+      </cell>
+  </list>
+</template>
+
+<script lang="js">
+export default {
+  props: {
+    list: Array,
+    defaultSelect: String | Number,
+    commonType: { type: String, default: "Select" },
+    forwardType: { type: Boolean, default: true },
+    commonFn: { type: String, default: "commonFn" },
+    scrollChildFn: { type: String, default: "scrollChildFn" },
+    isCheckbox: { type: Boolean, default: true },
+    isActive: { type: Boolean, default: false },
+    isCapView: { type: Boolean, default: false },
+    StyleType: { type: String, default: "primary" },
+  },
+  data() {
+    return {
+      activeId: "",
+    };
+  },
+  mounted() {
+    const { defaultSelect } = this._props;
+    this.activeId = defaultSelect;
+  },
+  methods: {
+    handleActive(params, index) {
+      this.activeId = params.id;
+      const commonFn = this._props.commonFn;
+      if (commonFn) this.$emit(commonFn, { params, index });
+    },
+    handleChildFn(params) {
+      const scrollChildFn = this._props.scrollChildFn;
+      if (scrollChildFn) this.$emit(scrollChildFn, params);
+    },
+  },
+};
+</script>
+<style scoped lang="scss">
+// 抽屉类型
+.Collapse-Item,
+.List-Item {
+  width: auto;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.Collapse-Item-isActive {
+  margin-bottom: 16upx;
+}
+.Collapse-Item {
+  box-shadow: rgba(0, 0, 0, 0.15) 0upx 2upx 16upx 0upx;
+  font-size: 28upx;
+  flex-direction: column;
+  overflow: hidden;
+  .Collapse-header {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 76upx;
+    padding: 0upx 0upx 0upx 20upx;
+    overflow: hidden;
+    box-shadow: 0 2upx 14upx 0 rgba(0, 0, 0, 0.15);
+    .Collapse-left {
+      flex: 1 1 0;
+      box-sizing: border-box;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-right: 20upx;
+    }
+    .Collapse-right {
+      width: 130upx;
+      height: 76upx;
+      box-sizing: border-box;
+      .rightImg {
+        height: 76upx;
+        width: 130upx;
+      }
+    }
+  }
+  .Collapse-child {
+    box-sizing: border-box;
+    width: 100%;
+    .Collapse-contents:first-of-type {
+      margin-top: 10upx;
+    }
+    .Collapse-contents:last-of-type {
+      margin-bottom: 10upx;
+      .Collapse-contents-val:last-of-type {
+        border: none;
+      }
+    }
+    .Collapse-contents {
+      height: 88upx;
+      padding: 0 20upx;
+
+      .Collapse-contents-val {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        border-bottom: 2upx solid #dddddd;
+        justify-content: space-between;
+        .Collapse-content-val-icon {
+          align-items: center;
+          display: flex;
+          flex: 0 0 50upx;
+          height: 100%;
+          flex-direction: row;
+          justify-content: center;
+          margin-right: 20upx;
+          .icon {
+            max-height: 40upx;
+            max-width: 40upx;
+          }
+        }
+        .Collapse-content-val-title {
+          flex: 1 1 0%;
+          font-size: 28upx;
+          overflow: hidden;
+          flex-direction: row;
+          padding-right: 20upx;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .Collapse-content-val-forward {
+          align-items: center;
+          display: flex;
+          justify-content: flex-end;
+          flex-direction: row;
+          min-height: 40upx;
+          padding-right: 40upx;
+          width: 90upx;
+          color: #4c9eea;
+          position: relative;
+          .forward-content {
+            font-size: 28upx;
+          }
+          .forward-icon {
+            width: 30upx;
+            height: 36upx;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 选择语言类型
+.List-Item {
+  padding: 36upx 30upx;
+  font-size: 28upx;
+  border-bottom: 2upx solid rgb(229, 231, 235);
+  .leftImg {
+    padding-right: 32upx;
+    height: 40upx;
+    width: 60upx;
+  }
+  .title {
+    flex: 1 1 0%;
+    font-size: 28upx;
+    box-sizing: border-box;
+  }
+}
+.bg-primary {
+  background-color: #fff;
+}
+uni-checkbox :last-child {
+  border: none;
+}
+.isActive {
+  &:after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(59, 130, 246, 0.5) 10%, rgba(0, 0, 0, 0) 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 1s;
+  }
+  &:active:after {
+    transform: scale(0);
+    opacity: 0.7;
+    transition: 0s;
+  }
+}
+.v-move {
+  transition: all 0.3s ease;
+}
+</style>
