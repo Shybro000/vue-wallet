@@ -8,14 +8,16 @@
     </custom-navbar>
     <view class="coins-wrap">
       <view class="coins-list">
-        <draggable :animation="200" v-model="filterList" @start="drag = true" @end="drag = false">
+        <draggable
+          :animation="200"
+          key="id"
+          v-model="filterList"
+          @start="drag = true"
+          @end="drag = false"
+          itemKey="id"
+        >
           <transition-group>
-            <view
-              class="coins-list-item"
-              style="background-color: aqua"
-              v-for="(child, i) in filterList"
-              :key="child.seq"
-            >
+            <view class="coins-list-item" v-for="(child, i) in filterList" :key="child.id">
               <view class="item-l">
                 <view v-if="child.active || child.amount != 0" class="del"></view>
                 <image
@@ -64,7 +66,60 @@ export default {
     },
     filterList: {
       get() {
-        return this.coinList.filter((item) => item.display);
+        return [
+          {
+            active: true,
+            display: true,
+            currencyCode: "USDT_TRC20",
+            currencyName: "USDT(TRC20)",
+            amount: "1000",
+            icon: "https://fe-source.czcbnnm.com/frontend/prod/fe-images/currency/USDT_TRC20.png",
+            seq: 1,
+            id: 1,
+          },
+          {
+            active: false,
+            display: true,
+            currencyCode: "BTC",
+            currencyName: "比特币",
+            amount: "22.805",
+            icon: "https://fe-source.czcbnnm.com/frontend/prod/fe-images/currency/BTC.png",
+            seq: 2,
+            id: 2,
+          },
+          {
+            active: false,
+            display: true,
+            currencyCode: "ETH",
+            currencyName: "以太坊",
+            amount: "0.2",
+            icon: "https://fe-source.czcbnnm.com/frontend/prod/fe-images/currency/ETH.png",
+            seq: 3,
+            id: 3,
+          },
+          {
+            active: false,
+            display: true,
+            currencyCode: "LTC",
+            currencyName: "莱特币",
+            amount: "0",
+            icon: "https://fe-source.czcbnnm.com/frontend/prod/fe-images/currency/LTC.png",
+            seq: 4,
+            id: 4,
+          },
+          {
+            active: false,
+            display: true,
+            currencyCode: "DOGE",
+            currencyName: "狗狗币",
+            amount: "0",
+            icon: "https://fe-source.czcbnnm.com/frontend/prod/fe-images/currency/BTC.png",
+            seq: 5,
+            id: 5,
+          },
+        ];
+        // console.log(this.coinList.filter((item) => item.display));
+        // return this.coinList.filter((item) => item.display);
       },
       set(value) {
         console.log(33);
