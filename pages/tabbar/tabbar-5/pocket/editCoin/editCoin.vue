@@ -8,17 +8,23 @@
     </custom-navbar>
     <view class="coins-wrap">
       <view class="coins-list">
+       
         <draggable
+          class="list-group"
+          handle=".handle"
+          key="key"
+          @update="filterList"
           :animation="200"
-          key="id"
-          v-model="filterList"
-          @start="drag = true"
-          @end="drag = false"
-          itemKey="id"
+          itemKey="key"
         >
           <transition-group>
-            <view class="coins-list-item" v-for="(child, i) in filterList" :key="child.id">
-              <view class="item-l">
+            <view
+              class="coins-list-item list-group-item"
+              v-for="child in filterList"
+              :key="child.currencyCode"
+            >
+              
+              <view class="item-l"  :key="child.currencyCode">
                 <view v-if="child.active || child.amount != 0" class="del"></view>
                 <image
                   @click="handleDeleteCoin(child)"
@@ -32,7 +38,7 @@
                   <view v-if="child.currencyCode" class="item-tip">({{ child.currencyCode }})</view>
                 </view>
               </view>
-              <view class="item-r">
+              <view class="item-r handle" >
                 <view v-if="child.amount != 0" class="balance fz13">{{ child.amount }}</view>
                 <image
                   src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0idmlzaWJsZSBtbC1bMTBweF0iPjxwYXRoIGQ9Ik0xOCAxNmExIDEgMCAwMTAgMkgyYTEgMSAwIDAxMC0yem0wLTdhMSAxIDAgMDEwIDJIMmExIDEgMCAwMTAtMnptMC03YTEgMSAwIDAxMCAySDJhMSAxIDAgMTEwLTJ6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L3N2Zz4="
