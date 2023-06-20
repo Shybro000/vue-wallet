@@ -572,9 +572,9 @@ export default {
     //     this.swiperheight = height + "px";
     //   },
     // });
-    this.$nextTick(() => {
-      this.setSwiperHeight();
-    });
+    // this.$nextTick(() => {
+    //   this.setSwiperHeight();
+    // });
   },
   methods: {
     setSwiperHeight() {
@@ -611,16 +611,16 @@ export default {
       // });
     },
 
-    onrefresh: _.debounce(
-      function () {
-        let _this = this;
-        setTimeout(() => {
-          _this.refreshing = false;
-        }, 2000);
-      },
-      1000,
-      { leading: true, trailing: false }
-    ),
+    // onrefresh: _.debounce(
+    //   function () {
+    //     let _this = this;
+    //     setTimeout(() => {
+    //       _this.refreshing = false;
+    //     }, 2000);
+    //   },
+    //   1000,
+    //   { leading: true, trailing: false }
+    // ),
     onTypeShow() {
       console.log(33);
     },

@@ -40,10 +40,7 @@ import {
   requestEditAvatar,
   requestUserInfo,
 } from "../../../../../../api/user.js";
-import commonButton from "../../../../../../component/common-button/common-button.vue";
-import CommonModal from "../../../../../../component/common-modal/common-modal.vue";
 export default {
-  components: { commonButton, CommonModal },
   data() {
     return {
       avatarList: [],

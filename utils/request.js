@@ -1,5 +1,5 @@
 const url_all = {
-  DEV: "http://192.168.2.13:9100/app", // 开发
+  DEV: "http://192.168.10.13:9100/app", // 开发
   COMPARE: "http://172.23.44.17:9100/app",
 };
 

@@ -106,8 +106,8 @@ export default {
     return {
       countryList: [
         {
-          title: "常用",
-          list: [
+          initial: "常用",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "韩国",
@@ -151,8 +151,8 @@ export default {
           ],
         },
         {
-          title: "A",
-          list: [
+          initial: "A",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "阿尔及利亚",
@@ -206,8 +206,8 @@ export default {
           ],
         },
         {
-          title: "B",
-          list: [
+          initial: "B",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "巴林",
@@ -291,8 +291,8 @@ export default {
           ],
         },
         {
-          title: "D",
-          list: [
+          initial: "D",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "丹麦",
@@ -311,8 +311,8 @@ export default {
           ],
         },
         {
-          title: "E",
-          list: [
+          initial: "E",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "厄瓜多尔",
@@ -321,8 +321,8 @@ export default {
           ],
         },
         {
-          title: "F",
-          list: [
+          initial: "F",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "法罗群岛",
@@ -346,8 +346,8 @@ export default {
           ],
         },
         {
-          title: "G",
-          list: [
+          initial: "G",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "哥斯达黎加",
@@ -371,8 +371,8 @@ export default {
           ],
         },
         {
-          title: "H",
-          list: [
+          initial: "H",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "韩国",
@@ -386,8 +386,8 @@ export default {
           ],
         },
         {
-          title: "J",
-          list: [
+          initial: "J",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "吉布提",
@@ -416,8 +416,8 @@ export default {
           ],
         },
         {
-          title: "K",
-          list: [
+          initial: "K",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "喀麦隆",
@@ -451,8 +451,8 @@ export default {
           ],
         },
         {
-          title: "L",
-          list: [
+          initial: "L",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "寮国",
@@ -496,8 +496,8 @@ export default {
           ],
         },
         {
-          title: "M",
-          list: [
+          initial: "M",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "孟加拉国",
@@ -576,8 +576,8 @@ export default {
           ],
         },
         {
-          title: "N",
-          list: [
+          initial: "N",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "纳米比亚",
@@ -606,8 +606,8 @@ export default {
           ],
         },
         {
-          title: "Q",
-          list: [
+          initial: "Q",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "乔治亚洲",
@@ -616,8 +616,8 @@ export default {
           ],
         },
         {
-          title: "R",
-          list: [
+          initial: "R",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "日本",
@@ -636,8 +636,8 @@ export default {
           ],
         },
         {
-          title: "S",
-          list: [
+          initial: "S",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "塞浦路斯",
@@ -711,8 +711,8 @@ export default {
           ],
         },
         {
-          title: "T",
-          list: [
+          initial: "T",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "泰国",
@@ -736,8 +736,8 @@ export default {
           ],
         },
         {
-          title: "W",
-          list: [
+          initial: "W",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "文莱",
@@ -771,8 +771,8 @@ export default {
           ],
         },
         {
-          title: "X",
-          list: [
+          initial: "X",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "匈牙利",
@@ -806,8 +806,8 @@ export default {
           ],
         },
         {
-          title: "Y",
-          list: [
+          initial: "Y",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "亚美尼亚",
@@ -841,8 +841,8 @@ export default {
           ],
         },
         {
-          title: "Z",
-          list: [
+          initial: "Z",
+          items: [
             {
               icon: require("../../../../../../static/img/common/icon68.png"),
               name: "中非共和国",
@@ -1099,7 +1099,7 @@ export default {
           }
         }
       }
-      // }
+      
     }
   }
 }

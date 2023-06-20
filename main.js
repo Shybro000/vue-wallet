@@ -22,7 +22,7 @@ import commonLine from "./component/common-line/common-line.vue";
 import commonPopup from "./component/common-popup/common-popup.vue";
 import commonButton from "./component/common-button/common-button.vue";
 import commonScroll from "./component/common-scroll/common-scroll.nvue";
-import commonBottomPopup from './component/common-bottomPopup/common-bottomPopup.vue'
+import commonBottomPopup from "./component/common-bottomPopup/common-bottomPopup.vue";
 
 Vue.prototype.$_ = _;
 

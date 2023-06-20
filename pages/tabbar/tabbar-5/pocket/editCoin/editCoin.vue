@@ -8,28 +8,37 @@
     </custom-navbar>
     <view class="coins-wrap">
       <view class="coins-list">
-        <view class="coins-list-item" v-for="(child, i) in filterList" :key="i">
-          <view class="item-l">
-            <view v-if="child.active || child.amount != 0" class="del"></view>
-            <image
-              @click="handleDeleteCoin(child)"
-              v-else
-              class="del"
-              src="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiPjxwYXRoIGQ9Ik01MTIuMDA2IDYzLjk5OEMyNjQuNTcgNjMuOTk4IDY0IDI2NC41NzEgNjQgNTExLjk4OGMwIDI0Ny40MzMgMjAwLjU2OSA0NDguMDE0IDQ0OC4wMDYgNDQ4LjAxNEM3NTkuNDMxIDk2MC4wMDIgOTYwIDc1OS40MjEgOTYwIDUxMS45ODhjMC0yNDcuNDE3LTIwMC41NjktNDQ3Ljk5LTQ0Ny45OTQtNDQ3Ljk5em0wIDg1NS4zMDNjLTIyNC45NTggMC00MDcuMjk3LTE4Mi4zNTktNDA3LjI5Ny00MDcuMzEzIDAtMjI0Ljk0NiAxODIuMzM5LTQwNy4yOTcgNDA3LjI5Ny00MDcuMjk3IDIyNC45NSAwIDQwNy4zMDEgMTgyLjM1IDQwNy4zMDEgNDA3LjI5NyAwIDIyNC45NTQtMTgyLjM1IDQwNy4zMTMtNDA3LjMgNDA3LjMxM3pNMzA4LjIyNCA1NTIuOTZoNDA3LjU1MnYtODEuOTJIMzA4LjIyNHY4MS45MnoiIGZpbGw9IiNiZmJmYmYiLz48L3N2Zz4="
-            ></image>
-            <image class="item-icon" :src="child.icon"></image>
-            <view class="item-name fz12">
-              {{ child.currencyName }}
-              <view v-if="child.currencyCode" class="item-tip">({{ child.currencyCode }})</view>
+        <draggable :animation="200" v-model="filterList" @start="drag = true" @end="drag = false">
+          <transition-group>
+            <view
+              class="coins-list-item"
+              style="background-color: aqua"
+              v-for="(child, i) in filterList"
+              :key="child.seq"
+            >
+              <view class="item-l">
+                <view v-if="child.active || child.amount != 0" class="del"></view>
+                <image
+                  @click="handleDeleteCoin(child)"
+                  v-else
+                  class="del"
+                  src="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiPjxwYXRoIGQ9Ik01MTIuMDA2IDYzLjk5OEMyNjQuNTcgNjMuOTk4IDY0IDI2NC41NzEgNjQgNTExLjk4OGMwIDI0Ny40MzMgMjAwLjU2OSA0NDguMDE0IDQ0OC4wMDYgNDQ4LjAxNEM3NTkuNDMxIDk2MC4wMDIgOTYwIDc1OS40MjEgOTYwIDUxMS45ODhjMC0yNDcuNDE3LTIwMC41NjktNDQ3Ljk5LTQ0Ny45OTQtNDQ3Ljk5em0wIDg1NS4zMDNjLTIyNC45NTggMC00MDcuMjk3LTE4Mi4zNTktNDA3LjI5Ny00MDcuMzEzIDAtMjI0Ljk0NiAxODIuMzM5LTQwNy4yOTcgNDA3LjI5Ny00MDcuMjk3IDIyNC45NSAwIDQwNy4zMDEgMTgyLjM1IDQwNy4zMDEgNDA3LjI5NyAwIDIyNC45NTQtMTgyLjM1IDQwNy4zMTMtNDA3LjMgNDA3LjMxM3pNMzA4LjIyNCA1NTIuOTZoNDA3LjU1MnYtODEuOTJIMzA4LjIyNHY4MS45MnoiIGZpbGw9IiNiZmJmYmYiLz48L3N2Zz4="
+                ></image>
+                <image class="item-icon" :src="child.icon"></image>
+                <view class="item-name fz12">
+                  {{ child.currencyName }}
+                  <view v-if="child.currencyCode" class="item-tip">({{ child.currencyCode }})</view>
+                </view>
+              </view>
+              <view class="item-r">
+                <view v-if="child.amount != 0" class="balance fz13">{{ child.amount }}</view>
+                <image
+                  src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0idmlzaWJsZSBtbC1bMTBweF0iPjxwYXRoIGQ9Ik0xOCAxNmExIDEgMCAwMTAgMkgyYTEgMSAwIDAxMC0yem0wLTdhMSAxIDAgMDEwIDJIMmExIDEgMCAwMTAtMnptMC03YTEgMSAwIDAxMCAySDJhMSAxIDAgMTEwLTJ6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L3N2Zz4="
+                ></image>
+              </view>
             </view>
-          </view>
-          <view class="item-r">
-            <view v-if="child.amount != 0" class="balance fz13">{{ child.amount }}</view>
-            <image
-              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0idmlzaWJsZSBtbC1bMTBweF0iPjxwYXRoIGQ9Ik0xOCAxNmExIDEgMCAwMTAgMkgyYTEgMSAwIDAxMC0yem0wLTdhMSAxIDAgMDEwIDJIMmExIDEgMCAwMTAtMnptMC03YTEgMSAwIDAxMCAySDJhMSAxIDAgMTEwLTJ6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L3N2Zz4="
-            ></image>
-          </view>
-        </view>
+          </transition-group>
+        </draggable>
       </view>
     </view>
   </view>
@@ -37,8 +46,12 @@
 
 <script>
 import { requestUserCoinList, requestDeleteCurrentCoin } from "../../../../../api/pocket.js";
+import draggable from "vuedraggable";
 
 export default {
+  components: {
+    draggable,
+  },
   data() {
     return {
       coinList: [],
@@ -49,18 +62,25 @@ export default {
     userInfo() {
       return this.$store.state.user.userInfo;
     },
-    filterList(){
-      return this.coinList.filter((item) => item.display)
-    }
+    filterList: {
+      get() {
+        return this.coinList.filter((item) => item.display);
+      },
+      set(value) {
+        console.log(33);
+        this.coinList = value;
+      },
+    },
   },
-  onShow(){
+  onShow() {
     this.handleRequestCoinList();
   },
   methods: {
     onClickLeft() {
-      uni.navigateBack({
-        delta: 1,
-      });
+      console.log(this.filterList);
+      // uni.navigateBack({
+      //   delta: 1,
+      // });
     },
     handleRequestCoinList() {
       requestUserCoinList({ language: this.userInfo.language, userId: this.userInfo.id }).then(
@@ -96,7 +116,7 @@ export default {
   display: flex;
   flex-direction: column;
   padding-bottom: 70upx;
-
+  overflow: hidden;
   .coins-wrap {
     margin-top: 30upx;
 
@@ -108,6 +128,7 @@ export default {
       display: flex;
       flex-direction: column;
       padding-bottom: 40upx;
+
       .coins-list-item {
         display: flex;
         align-items: center;
