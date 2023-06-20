@@ -34,3 +34,12 @@ export const requestAddCurrentCoin = (options) => {
     data: options,
   });
 };
+
+/* 货币钱包排序 */
+export const requestOrdinalWallet = (options) => {
+  return request({
+    url: "/wallet/ordinal_wallet",
+    method: "POST",
+    data: options,
+  });
+};
