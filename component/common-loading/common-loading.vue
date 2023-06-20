@@ -32,6 +32,7 @@ export default {
   align-items: center;
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.6);
+  top: 0;
   image {
     width: 40upx;
     height: 40upx;
