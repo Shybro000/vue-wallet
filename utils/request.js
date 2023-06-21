@@ -23,6 +23,7 @@ const handleRequest = (options, resolve, reject) => {
         duration: 2000,
         icon: "none",
       });
+     uni.removeStorageSync('token')
       setTimeout(() => {
         uni.redirectTo({
           url: "/pages/login/login",
