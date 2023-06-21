@@ -918,6 +918,7 @@ aside {
 .page-wrap {
   box-sizing: border-box;
   min-height: 100vh;
+  padding-top: var(--status-bar-height)/2;
   .nav-img {
     image {
       width: 48upx;
