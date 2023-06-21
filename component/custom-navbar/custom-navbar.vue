@@ -37,7 +37,7 @@ export default {
   },
   data() {
     return {
-      statusBarHeight: 0,
+      statusBarHeight: 20,
       barWidth: null,
     };
   },
@@ -45,7 +45,7 @@ export default {
     //获取手机系统的信息（在这主要是获取状态栏和胶囊的高度）
     let { statusBarHeight, system } = uni.getSystemInfoSync();
     // #ifdef APP-PLUS
-    this.statusBarHeight = statusBarHeight / 2;
+    this.statusBarHeight = statusBarHeight/2;
     // #endif
     // #ifdef H5
     this.statusBarHeight = statusBarHeight;

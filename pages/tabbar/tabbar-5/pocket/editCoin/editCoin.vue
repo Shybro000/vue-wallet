@@ -1,6 +1,5 @@
 <template>
   <view class="page-wrap">
-    <common-statusbar></common-statusbar>
     <custom-navbar title="我的货币" :isGoBack="false" :isNotice="true">
       <template v-slot:rightTemp>
         <view @click="handleOnSubmit" class="nav-img fz16">完成</view>
@@ -8,7 +7,7 @@
     </custom-navbar>
     <view class="coins-wrap">
       <view class="coins-list" v-loading="isLoading">
-        <view class="coins-list-item list-group-item activeCoin">
+        <!-- <view class="coins-list-item list-group-item activeCoin">
           <view class="item-l" :key="activeCoin.currencyCode">
             <view v-if="activeCoin.active || activeCoin.amount != 0" class="del"></view>
             <image
@@ -29,7 +28,7 @@
             <view v-if="activeCoin.amount != 0" class="balance fz13">{{ activeCoin.amount }}</view>
             <view class="image"></view>
           </view>
-        </view>
+        </view> -->
         <draggable handle=".handle" key="key" v-model="coinList" :animation="200" itemKey="key">
           <transition-group>
             <view
