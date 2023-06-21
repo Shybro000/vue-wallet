@@ -15,7 +15,7 @@ export default {
 
 <style lang="scss">
 .status_bar {
-  height: var(--status-bar-height)/2;
+  height: var(--status-bar-height);
   width: 100%;
   color: transparent;
   background-color: $uni-bg-color;
