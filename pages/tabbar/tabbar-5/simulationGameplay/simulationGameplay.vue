@@ -1081,10 +1081,14 @@ export default {
             align-items: center;
             image {
               width: 120upx;
+              max-width: 120upx;
+              max-height: 120upx;
             }
           }
           .sceneImg {
             margin-top: -40upx;
+            max-width: 640upx;
+            max-height: 150upx;
           }
         }
         .champion {
