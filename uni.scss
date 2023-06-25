@@ -18,7 +18,7 @@
 $uni-color-primary: #4c9eea;
 $uni-color-success: #4cd964;
 $uni-color-warning: #f0ad4e;
-$uni-color-error:  #dd524d;
+$uni-color-error: #dd524d;
 
 /* 文字基本颜色 */
 $uni-text-color: #333; //基本色
@@ -918,7 +918,8 @@ aside {
 .page-wrap {
   box-sizing: border-box;
   min-height: 100vh;
-  padding-top: var(--status-bar-height)/2;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
   .nav-img {
     image {
       width: 48upx;
