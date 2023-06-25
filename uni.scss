@@ -918,8 +918,8 @@ aside {
 .page-wrap {
   box-sizing: border-box;
   min-height: 100vh;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+  // padding-top: env(safe-area-inset-top);
+  // padding-bottom: env(safe-area-inset-bottom);
   .nav-img {
     image {
       width: 48upx;

@@ -962,6 +962,8 @@ export default {
 
 <style lang="scss">
 .page-wrap {
+  padding-top: env(safe-area-inset-top);
+
   .header {
     overflow: hidden;
     height: 116upx;

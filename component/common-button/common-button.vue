@@ -36,10 +36,10 @@ export default {
 <style lang="scss">
 .button-wrap {
   width: 100%;
-  height: 112upx;
+  height: 100upx;
   font-size: 32upx;
   text-align: center;
-  line-height: 112upx;
+  line-height: 100upx;
   margin-bottom: 30upx;
   border-radius: 20upx;
   overflow: hidden;
