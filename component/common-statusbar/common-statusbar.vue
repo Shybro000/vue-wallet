@@ -23,5 +23,5 @@ export default {
   transition: linear all 0.3s;
   position: sticky;
   top: 0;
-}
+}  
 </style>
