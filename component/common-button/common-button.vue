@@ -40,7 +40,7 @@ export default {
   font-size: 32upx;
   text-align: center;
   line-height: 112upx;
-  margin-bottom: 30upx;
+  // margin-bottom: 30upx;
   border-radius: 20upx;
   overflow: hidden;
   position: relative;
