@@ -18,38 +18,48 @@
               >
             </view>
           </view>
-          <view class="item-r handle">
+          <view class="item-r">
             <view v-if="activeCoin.amount != 0" class="balance fz13">{{ activeCoin.amount }}</view>
             <view class="image"></view>
           </view>
         </view>
-        <draggable handle=".handle" key="key" v-model="coinList" :animation="200" itemKey="key">
-          <transition-group>
-            <view class="coins-list-item" v-for="(child, i) in coinList" :key="child.currencyCode">
-              <view class="item-l" :key="child.currencyCode">
-                <view v-if="child.active || child.amount != 0" class="del"></view>
+        <basic-drag
+          v-model="coinList"
+          :animation="200"
+          itemKey="currencyCode"
+          :column="1"
+          itemHeight="70"
+        >
+          <!-- <transition-group> -->
+          <template #item="{ element }">
+            <view class="coins-list-item">
+              <view class="item-l" :key="element.currencyCode">
+                <view v-if="element.active || element.amount != 0" class="del"></view>
                 <image
-                  @click="handleDeleteCoin(child)"
+                  @click="handleDeleteCoin(element)"
                   v-else
                   class="del"
                   src="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiPjxwYXRoIGQ9Ik01MTIuMDA2IDYzLjk5OEMyNjQuNTcgNjMuOTk4IDY0IDI2NC41NzEgNjQgNTExLjk4OGMwIDI0Ny40MzMgMjAwLjU2OSA0NDguMDE0IDQ0OC4wMDYgNDQ4LjAxNEM3NTkuNDMxIDk2MC4wMDIgOTYwIDc1OS40MjEgOTYwIDUxMS45ODhjMC0yNDcuNDE3LTIwMC41NjktNDQ3Ljk5LTQ0Ny45OTQtNDQ3Ljk5em0wIDg1NS4zMDNjLTIyNC45NTggMC00MDcuMjk3LTE4Mi4zNTktNDA3LjI5Ny00MDcuMzEzIDAtMjI0Ljk0NiAxODIuMzM5LTQwNy4yOTcgNDA3LjI5Ny00MDcuMjk3IDIyNC45NSAwIDQwNy4zMDEgMTgyLjM1IDQwNy4zMDEgNDA3LjI5NyAwIDIyNC45NTQtMTgyLjM1IDQwNy4zMTMtNDA3LjMgNDA3LjMxM3pNMzA4LjIyNCA1NTIuOTZoNDA3LjU1MnYtODEuOTJIMzA4LjIyNHY4MS45MnoiIGZpbGw9IiNiZmJmYmYiLz48L3N2Zz4="
                 ></image>
-                <image class="item-icon" :src="child.icon"></image>
+                <image class="item-icon" :src="element.icon"></image>
                 <view class="item-name fz12">
-                  {{ child.currencyName }}
-                  <view v-if="child.currencyCode" class="item-tip">({{ child.currencyCode }})</view>
+                  {{ element.currencyName }}
+                  <view v-if="element.currencyCode" class="item-tip"
+                    >({{ element.currencyCode }})</view
+                  >
                 </view>
               </view>
               <view class="item-r handle">
-                <view v-if="child.amount != 0" class="balance fz13">{{ child.amount }}</view>
+                <view v-if="element.amount != 0" class="balance fz13">{{ element.amount }}</view>
                 <image
                   class="image"
                   src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0idmlzaWJsZSBtbC1bMTBweF0iPjxwYXRoIGQ9Ik0xOCAxNmExIDEgMCAwMTAgMkgyYTEgMSAwIDAxMC0yem0wLTdhMSAxIDAgMDEwIDJIMmExIDEgMCAwMTAtMnptMC03YTEgMSAwIDAxMCAySDJhMSAxIDAgMTEwLTJ6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L3N2Zz4="
                 ></image>
               </view>
             </view>
-          </transition-group>
-        </draggable>
+          </template>
+          <!-- </transition-group> -->
+        </basic-drag>
       </view>
     </view>
     <common-modal type="success" title="更新成功" :show.sync="commonModalShow">
@@ -68,11 +78,12 @@ import {
   requestDeleteCurrentCoin,
   requestOrdinalWallet,
 } from "../../../../../api/pocket.js";
-import draggable from "vuedraggable";
+// import draggable from "vuedraggable";
+import BasicDrag from "../../../../../component/basic-drag/index.vue";
 
 export default {
   components: {
-    draggable,
+    BasicDrag,
   },
   data() {
     return {
@@ -80,6 +91,7 @@ export default {
       isLoading: false,
       copyList: [],
       commonModalShow: false,
+      isDragging: false,
     };
   },
   computed: {
@@ -89,17 +101,15 @@ export default {
     filterList() {
       return this.copyList.filter((item, i) => item.display && i != 0);
     },
-    // filterList: {
-    //   get() {
-    //     return this.copyList.filter((item, i) => item.display && i != 0);
-    //   },
-    //   set(value) {
-    //     this.coinList = value;
-    //     this.$nextTick(() => {
-    //       this.$forceUpdate();
-    //     });
-    //   },
-    // },
+    dragOptions() {
+      return {
+        animation: 0,
+        group: "description",
+        disabled: false,
+        ghostClass: "ghost",
+        handle: ".handle",
+      };
+    },
     activeCoin() {
       console.log(this.copyList[0]);
       return this.copyList[0] || {};
@@ -222,6 +232,13 @@ export default {
         margin-top: 0upx;
       }
     }
+  }
+  .ghost {
+    // opacity: 0.5;
+    box-shadow: rgba(0, 0, 0, 0.2) 0 -2upx 22upx;
+    // background-color: $uni-color-primary;
+    border-radius: 20upx;
+    // padding: 10upx 0;
   }
 }
 </style>

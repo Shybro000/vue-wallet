@@ -1,88 +1,87 @@
 {
-	"id": "uni-tabbar",
-	"name": "test",
-	"displayName": "test",
-	"version": "0.0.9",
-	"description": "test",
-	"keywords": [
-		"tabbar",
-		"uni-tabbar",
-		"test"
-	],
-	"dcloudext": {
-		"category": [
-			"test",
-			"uni-app"
-		],
-		"sale": {
-			"regular": {
-				"price": "0.00"
-			},
-			"sourcecode": {
-				"price": "0.00"
-			}
-		},
-		"contact": {
-			"qq": ""
-		},
-		"declaration": {
-			"ads": "n",
-			"data": "n",
-			"permissions": "n"
-		},
-		"npmurl": ""
-	},
-	"repository": "",
-	"uni_modules": {
-		"platforms": {
-			"cloud": {
-				"tcb": "y",
-				"aliyun": "y"
-			},
-			"client": {
-				"App": {
-					"app-vue": "u",
-					"app-nvue": "u"
-				},
-				"H5-mobile": {
-					"Safari": "u",
-					"Android Browser": "u",
-					"微信浏览器(Android)": "u",
-					"QQ浏览器(Android)": "u"
-				},
-				"H5-pc": {
-					"Chrome": "u",
-					"IE": "u",
-					"Edge": "u",
-					"Firefox": "u",
-					"Safari": "u"
-				},
-				"小程序": {
-					"微信": "u",
-					"阿里": "u",
-					"百度": "u",
-					"字节跳动": "u",
-					"QQ": "u",
-					"京东": "u"
-				},
-				"快应用": {
-					"华为": "u",
-					"联盟": "u"
-				},
-				"Vue": {
-					"vue2": "u",
-					"vue3": "u"
-				}
-			}
-		}
-	},
-	"dependencies": {
-		"element-resize-detector": "^1.2.4",
-		"lodash": "^4.17.21",
-		"px2rem-loader": "^0.1.9",
-		"uni-read-pages": "^1.0.5",
-		"uni-simple-router": "2.0.7",
-		"vue-i18n": "^8.9.0",
-		"vuedraggable": "^2.24.3"
-	}
+  "id": "uni-tabbar",
+  "name": "test",
+  "displayName": "test",
+  "version": "0.0.9",
+  "description": "test",
+  "keywords": [
+    "tabbar",
+    "uni-tabbar",
+    "test"
+  ],
+  "dcloudext": {
+    "category": [
+      "test",
+      "uni-app"
+    ],
+    "sale": {
+      "regular": {
+        "price": "0.00"
+      },
+      "sourcecode": {
+        "price": "0.00"
+      }
+    },
+    "contact": {
+      "qq": ""
+    },
+    "declaration": {
+      "ads": "n",
+      "data": "n",
+      "permissions": "n"
+    },
+    "npmurl": ""
+  },
+  "repository": "",
+  "uni_modules": {
+    "platforms": {
+      "cloud": {
+        "tcb": "y",
+        "aliyun": "y"
+      },
+      "client": {
+        "App": {
+          "app-vue": "u",
+          "app-nvue": "u"
+        },
+        "H5-mobile": {
+          "Safari": "u",
+          "Android Browser": "u",
+          "微信浏览器(Android)": "u",
+          "QQ浏览器(Android)": "u"
+        },
+        "H5-pc": {
+          "Chrome": "u",
+          "IE": "u",
+          "Edge": "u",
+          "Firefox": "u",
+          "Safari": "u"
+        },
+        "小程序": {
+          "微信": "u",
+          "阿里": "u",
+          "百度": "u",
+          "字节跳动": "u",
+          "QQ": "u",
+          "京东": "u"
+        },
+        "快应用": {
+          "华为": "u",
+          "联盟": "u"
+        },
+        "Vue": {
+          "vue2": "u",
+          "vue3": "u"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "element-resize-detector": "^1.2.4",
+    "lodash": "^4.17.21",
+    "px2rem-loader": "^0.1.9",
+    "uni-read-pages": "^1.0.5",
+    "uni-simple-router": "2.0.7",
+    "vue-i18n": "^8.9.0"
+  }
 }

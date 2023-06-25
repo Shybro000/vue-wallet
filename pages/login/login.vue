@@ -258,8 +258,8 @@ export default {
       currencyColumns: [],
       langcolumns: [],
       formData: {
-        username: "",
-        password: "",
+        username: "waf71927",
+        password: "Lj67920663",
         confirmPwd: "",
         currency: "",
         lang: "",

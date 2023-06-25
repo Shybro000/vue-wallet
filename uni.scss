@@ -14,6 +14,13 @@
 
 /* 颜色变量 */
 
+* {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 /* 行为相关颜色 */
 $uni-color-primary: #4c9eea;
 $uni-color-success: #4cd964;
