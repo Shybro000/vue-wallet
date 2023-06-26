@@ -31,18 +31,21 @@
         <view class="personInfo_top">
           <view class="personInfo_top_l">
             <view class="avatar_wrap">
-              <image v-if="userInfo.avatar" :src="userInfo.avatar" class="avatar_img"></image>
+              <!-- <image v-if="userInfo.avatar" :src="userInfo.avatar" class="avatar_img"></image> -->
+              <image
+                v-if="userInfo.avatar"
+                src="../../../static/img/common/0.png"
+                class="avatar_img"
+              ></image>
               <view v-else class="avatar_img fz20">{{
                 userInfo.loginName ? userInfo.loginName.charAt(0) : ""
               }}</view>
             </view>
             <view class="avatar_text_wrap">
-              <view class="avatar_text_top fz16 fw">{{ userInfo.loginName }}</view>
-              <view class="avatar_text_bottom fz13 fca0a3a9"
-                >当前用户等级
-                <image
-                  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDM2IDE2Ij48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxyZWN0IHN0cm9rZT0iIzRDOUVFQSIgeD0iLjUiIHk9Ii41IiB3aWR0aD0iMzUiIGhlaWdodD0iMTUiIHJ4PSI3LjUiLz48dGV4dCBmb250LWZhbWlseT0iUGluZ0ZhbmdUQy1TZW1pYm9sZCwgUGluZ0ZhbmcgVEMiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0QzlFRUEiPjx0c3BhbiB4PSI2LjA1OSIgeT0iMTIiPlZJUDA8L3RzcGFuPjwvdGV4dD48L2c+PC9zdmc+"
-                ></image>
+              <view class="avatar_text_top fz14">{{ userInfo.loginName }}</view>
+              <view class="avatar_text_bottom fz10"
+                >Current Level
+                <view class="avatar_text_bottom_tip fz10">VIP0</view>
               </view>
             </view>
           </view>
@@ -51,7 +54,7 @@
               <image
                 src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0xMiAxLjJjNS45NjUgMCAxMC44IDQuODM1IDEwLjggMTAuOCAwIDUuOTY1LTQuODM1IDEwLjgtMTAuOCAxMC44LTUuOTY1IDAtMTAuOC00LjgzNS0xMC44LTEwLjhDMS4yIDYuMDM1IDYuMDM1IDEuMiAxMiAxLjJ6TTEyIDNhOSA5IDAgMSAwIDAgMTggOSA5IDAgMCAwIDAtMTh6IiBmaWxsPSIjMzMzIi8+PHBhdGggZmlsbD0iIzRDOUVFQSIgZD0iTTEyIDE0LjkxNWwyLjk2NiAxLjg4NS0uNzg3LTMuNTUyIDIuNjIxLTIuMzktMy40NTEtLjMwOEwxMiA3LjJsLTEuMzQ5IDMuMzUtMy40NTEuMzA4IDIuNjIgMi4zOS0uNzg2IDMuNTUyeiIvPjwvZz48L3N2Zz4="
               />
-              <view class="exchange_wrap_text fz13">红利兑换</view>
+              <view class="exchange_wrap_text fz10">Exchange Bouns</view>
             </view>
           </view>
         </view>
@@ -514,12 +517,12 @@ onPageScroll(e) {
     } else {
       this.statusbarPadding = 0;
     }
-    console.log(scrollTop);
+
     if(scrollTop>=50){
-      console.log(false);
+
       this.istrans=false
     }else{
-      console.log(true);
+
       this.istrans=true
     }
   },
@@ -731,6 +734,7 @@ onPageScroll(e) {
     image {
       width: 44upx;
       height: 44upx;
+      transition: linear all 0.2s;
     }
     .mesCount {
       position: absolute;
@@ -751,9 +755,9 @@ onPageScroll(e) {
       }
     }
   }
-  .nav-img:last-of-type{
-    image{
-      height:48upx ;
+  .nav-img:last-of-type {
+    image {
+      height: 48upx;
       width: 48upx;
     }
   }
@@ -783,15 +787,15 @@ onPageScroll(e) {
           flex-direction: row;
           .avatar_wrap {
             border-radius: 50%;
-            width: 124upx;
-            height: 124upx;
-            border: 2upx solid rgba(153, 153, 153, 1);
+            width: 80upx;
+            height: 80upx;
+            border: 2upx solid $uni-text-color-inverse;
             display: flex;
             justify-content: center;
             align-items: center;
             .avatar_img {
-              height: 112upx;
-              width: 112upx;
+              width: 80upx;
+              height: 80upx;
               background-color: $uni-color-primary;
               border-radius: 50%;
               display: flex;
@@ -805,12 +809,20 @@ onPageScroll(e) {
             flex-direction: column;
             margin-left: 16upx;
             .avatar_text_top {
+              color: $uni-text-color-inverse;
               margin-bottom: 8upx;
             }
             .avatar_text_bottom {
               display: flex;
               align-items: center;
               flex-direction: row;
+              color: $uni-text-color-inverse;
+              .avatar_text_bottom_tip {
+                margin-left: 16upx;
+                border-radius: 2upx;
+                border: 1upx solid $uni-text-color-inverse;
+                padding: 4upx 8upx;
+              }
               // .avatar_text_bottom_tip {
               image {
                 margin-left: 10upx;

@@ -1,9 +1,9 @@
 <template>
   <view class="navbar-wrap" :class="isFixed ? 'absolute' : null">
-    <view class="navbar"></view>
+    <view class="navbar" :class="transparent ? 'trans' : null"></view>
     <view class="navbar-bar" :class="transparent ? 'trans' : null">
       <!-- //手机状态栏 -->
-      <view class="status-bar"></view>
+      <view class="status-bar" :class="transparent ? 'trans' : null"></view>
       <!-- //导航栏 -->
       <view class="navbar-box" :class="transparent ? 'trans' : null">
         <view :class="['cent-box', isCenter ? 'width-Fix' : '']">
@@ -80,11 +80,15 @@ export default {
   &.absolute {
     position: absolute;
     width: 100%;
+    height: var(--status-bar-height);
   }
   .navbar {
     width: 100%;
     overflow: hidden;
     height: calc(var(--status-bar-height) + 88upx);
+    &.trans {
+      background-color: transparent;
+    }
   }
   .navbar-bar {
     width: 100%;
@@ -93,18 +97,23 @@ export default {
     left: 0;
     right: 0;
     width: 100%;
-    background-color: #ffffff;
+    // background-color: #ffffff;
     height: var(--status-bar-height);
     z-index: 999;
     min-height: 88upx;
     transition: all linear 0.25s;
-    &.trans {
-      background-color: transparent;
-    }
+    // &.trans {
+    //   background-color: transparent;
+    // }
   }
   .status-bar {
     height: var(--status-bar-height);
     width: 100%;
+    transition: all linear 0.25s;
+    background-color: $uni-bg-color;
+    &.trans {
+      background-color: transparent;
+    }
   }
 
   .navbar-box {
@@ -143,7 +152,7 @@ export default {
         font-weight: 500;
         color: $uni-text-color-inverse;
         line-height: 1;
-        transition: all linear .25s;
+        transition: all linear 0.25s;
         &.dark {
           color: $uni-text-color;
         }
