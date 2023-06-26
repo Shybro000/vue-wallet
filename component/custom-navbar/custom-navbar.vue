@@ -1,11 +1,11 @@
 <template>
-  <view class="navbar-wrap">
-    <view class="nabbar"></view>
-    <view class="nabbar-bar">
+  <view class="navbar-wrap" :class="isFixed ? 'absolute' : null">
+    <view class="navbar"></view>
+    <view class="navbar-bar" :class="transparent ? 'trans' : null">
       <!-- //手机状态栏 -->
       <view class="status-bar"></view>
       <!-- //导航栏 -->
-      <view class="nabbar-box">
+      <view class="navbar-box" :class="transparent ? 'trans' : null">
         <view :class="['cent-box', isCenter ? 'width-Fix' : '']">
           <slot name="leftTemp"></slot>
           <view @click="onGoBack" v-if="isLeft" class="nav-img">
@@ -16,7 +16,9 @@
         </view>
         <view :class="['cent-box', isCenter ? 'cent-box-search' : '']">
           <slot name="centerTemp"></slot>
-          <text class="title" v-if="!isCenter">{{ title }}</text>
+          <text class="title" :class="!transparent ? 'dark' : null" v-if="!isCenter">{{
+            title
+          }}</text>
         </view>
         <view :class="['cent-box', isCenter ? 'width-Fix' : '']">
           <slot name="rightTemp"></slot>
@@ -28,12 +30,14 @@
 
 <script>
 export default {
-  name: "Nabbar",
+  name: "navbar",
   props: {
     title: "",
     isLeft: { type: Boolean, default: true },
     isCenter: { type: Boolean, default: false },
     isRight: { type: Boolean, default: false },
+    transparent: { type: Boolean, default: false },
+    isFixed: { type: Boolean, default: false },
   },
   data() {
     return {
@@ -57,18 +61,32 @@ export default {
       uni.navigateBack();
     },
   },
+
+  watch: {
+    transparent: {
+      handler(value) {
+        console.log(value);
+      },
+      immediate: true,
+      deep: true,
+    },
+  },
 };
 </script>
 
 <style scoped lang="scss">
 .navbar-wrap {
   flex-direction: row;
-  .nabbar {
+  &.absolute {
+    position: absolute;
+    width: 100%;
+  }
+  .navbar {
     width: 100%;
     overflow: hidden;
     height: calc(var(--status-bar-height) + 88upx);
   }
-  .nabbar-bar {
+  .navbar-bar {
     width: 100%;
     position: fixed;
     top: 0;
@@ -79,13 +97,17 @@ export default {
     height: var(--status-bar-height);
     z-index: 999;
     min-height: 88upx;
+    transition: all linear 0.25s;
+    &.trans {
+      background-color: transparent;
+    }
   }
   .status-bar {
     height: var(--status-bar-height);
     width: 100%;
   }
 
-  .nabbar-box {
+  .navbar-box {
     background-color: $uni-bg-color;
     width: 100%;
     height: 88upx;
@@ -97,6 +119,10 @@ export default {
     justify-content: space-between;
     white-space: nowrap;
     flex-direction: row;
+    transition: all linear 0.25s;
+    &.trans {
+      background-color: transparent;
+    }
     .cent-box {
       width: 33.333%;
       display: flex;
@@ -115,8 +141,12 @@ export default {
         font-size: 32upx;
         font-family: PingFang SC;
         font-weight: 500;
-        color: #313139;
+        color: $uni-text-color-inverse;
         line-height: 1;
+        transition: all linear .25s;
+        &.dark {
+          color: $uni-text-color;
+        }
       }
       .notice-icon {
         position: absolute;

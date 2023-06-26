@@ -1,10 +1,14 @@
 <template>
   <view class="page-wrap" :style="theme">
-    <custom-navbar title="我的" :isGoBack="false" :isNotice="true" :isLeft="false">
+    <custom-navbar :transparent="istrans" title="Me" :isGoBack="false" isFixed :isLeft="false">
       <template v-slot:leftTemp>
         <view @click="onClickLeft" class="nav-img">
           <image
-            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0xOS4yIDIuNEEzLjYgMy42IDAgMCAxIDIyLjggNnY5LjZhMy42IDMuNiAwIDAgMS0zLjYgMy42SDQuOGEzLjYgMy42IDAgMCAxLTMuNi0zLjZWNmEzLjYgMy42IDAgMCAxIDMuNi0zLjZoMTQuNHptLTkuNzQ3IDkuOTYxbC01Ljk0NSA0LjUwOC0uMDkzLjA2MWMuMzEyLjMyNC43MzYuNTQgMS4yMS41ODJsLjE3NS4wMDhoMTQuNGMuNTM1IDAgMS4wMi0uMjIgMS4zNjgtLjU3M2EuNzk2Ljc5NiAwIDAgMS0uMTI1LS4wNzhsLTUuOTE0LTQuNDg0LTIuMDUzIDEuMzY0YS44NC44NCAwIDAgMS0uODIuMDYxbC0uMTA4LS4wNjEtMi4wOTUtMS4zODh6bTExLjY2Ni00LjM1M0wxNi4wMTEgMTEuNGw1LjEwOCAzLjg3M1Y4LjAwOHptLTE4LjI0LS4wMDN2Ny4yMzJsNS4wOS0zLjg1OS01LjA5LTMuMzczek0xOS4yIDQuMDhINC44YTEuOTIgMS45MiAwIDAgMC0xLjkxMiAxLjc0NWwtLjAwOS4xNjUgOS4xMzIgNi4wNSA5LjEwOC02LjA0OS0uMDA1LS4xNDhhMS45MiAxLjkyIDAgMCAwLTEuNzQtMS43NTVMMTkuMiA0LjA4eiIgZmlsbD0iIzMzMyIvPjxyZWN0IGZpbGw9IiM0QzlFRUEiIHg9IjYiIHk9IjIxIiB3aWR0aD0iMTIiIGhlaWdodD0iMS44IiByeD0iLjkiLz48L2c+PC9zdmc+"
+            :src="
+              istrans
+                ? '../../../static/img/mine/mes.png'
+                : '../../../static/img/mine/mes-trans.png'
+            "
           ></image>
           <view class="mesCount" v-if="mesCount != 0">
             <view class="text fz12">{{ mesCount }}</view>
@@ -14,7 +18,11 @@
       <template v-slot:rightTemp>
         <view @click="customerService" class="nav-img">
           <image
-            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0xNC4yNjUgMTUuOTUzYS44Ni44NiAwIDAgMSAxLjIyLS4wNWMuMzUuMzI1LjM3Mi44NzMuMDQ4IDEuMjI1LS44MDYuODc2LTEuOTgzIDEuMy0zLjQ3NSAxLjMtMS40ODIgMC0yLjY3NC0uNDE4LTMuNTI0LTEuMjc3YS44NjkuODY5IDAgMCAxIC4wMDQtMS4yMjUuODYuODYgMCAwIDEgMS4yMi4wMDRjLjQ5OC41MDIgMS4yNDcuNzY1IDIuMy43NjUgMS4wNDUgMCAxLjc2MS0uMjU3IDIuMjA3LS43NDJ6IiBmaWxsPSIjNEM5RUVBIi8+PHBhdGggZD0iTTEyLjAyMyAyLjR2MS43MzNjLTMuOTE4IDAtNi4zNzcgMi45MzktNi40OTUgNS43MjhsLS4wMDUuMjA5djEuODMzaC4yMDVjMS4wMDYgMCAxLjgyMi44MiAxLjgyMiAxLjgzdjdhLjg2NS44NjUgMCAwIDEtLjg2My44NjdINS4yMzVjLTIuMDI0IDAtNC4xNzMtMi4zMDgtNC4wMjgtNS4xMDUuMTA4LTIuMDg4IDEuMTk5LTMuNjM3IDIuNTktNC4yNzNWMTAuMDdjMC0zLjY1NyAzLjAzNS03LjUwNiA3LjkxMi03LjY2NWwuMzE0LS4wMDV6TTUuNzI4IDEzLjYzNmgtLjQ5M2MtMS4wODUgMC0yLjIwOCAxLjA5MS0yLjMwNCAyLjk1bC0uMDA1LjIwN2MuMDE1IDEuNzE1IDEuMzIgMy4wNzQgMi4zMSAzLjA3NGguNTg5bC0uMDAxLTYuMTM1YS4wOTYuMDk2IDAgMCAwLS4wOTYtLjA5NnpNMTIuMDIzIDIuNGwuMzEzLjAwNWM0Ljg3Ny4xNTkgNy45MTIgNC4wMDggNy45MTIgNy42NjV2Mi4xNzNjMS4zNy42NSAyLjQzOCAyLjE4NyAyLjU0NSA0LjI1Mi4xNCAyLjcxMi0xLjg3NiA0Ljk2NS0zLjg0NCA1LjA5OWwtLjE4NC4wMDZIMTMuNTdhLjg2NS44NjUgMCAwIDEtLjg2My0uODY2YzAtLjQzOS4zMjQtLjgwMS43NDYtLjg1OWwuMTE3LS4wMDhoMi44OHYtNi4xMzVjMC0uOTU0LjcyOC0xLjczNyAxLjY1Ni0xLjgyMWwuMTY2LS4wMDhoLjI0OVYxMC4wN2wtLjAwNC0uMjFjLS4xMTctMi43ODgtMi41NzctNS43MjctNi40OTQtNS43MjdWMi40em02Ljc0MiAxMS4yMzZoLS40OTNhLjA5Ni4wOTYgMCAwIDAtLjA4OS4wNTlsLS4wMDcuMDM3djYuMTM0bC41ODkuMDAxYy45OSAwIDIuMjk0LTEuMzU5IDIuMzA5LTMuMDc0bC0uMDA1LS4yMDhjLS4wOTItMS43NzctMS4xMjMtMi44NTMtMi4xNjMtMi45NDNsLS4xNDEtLjAwNnoiIGZpbGw9IiMzMzMiLz48L2c+PC9zdmc+"
+            :src="
+              istrans
+                ? '../../../static/img/mine/service.png'
+                : '../../../static/img/mine/service-trans.png'
+            "
           ></image></view
       ></template>
     </custom-navbar>
@@ -477,9 +485,11 @@ export default {
       coinList: [],
       loadingIndex: null,
       mesCount: 0,
+      istrans:true,
       themeList:[
         {title:'浅色',code:'light'},{title:'深色',code:'dark'}
-      ]
+      ],
+
     };
   },
 onShow(){
@@ -503,6 +513,14 @@ onPageScroll(e) {
       }
     } else {
       this.statusbarPadding = 0;
+    }
+    console.log(scrollTop);
+    if(scrollTop>=50){
+      console.log(false);
+      this.istrans=false
+    }else{
+      console.log(true);
+      this.istrans=true
     }
   },
 //   created() {  console.log(444);
@@ -711,8 +729,8 @@ onPageScroll(e) {
   .nav-img {
     position: relative;
     image {
-      width: 48upx;
-      height: 48upx;
+      width: 44upx;
+      height: 44upx;
     }
     .mesCount {
       position: absolute;
@@ -733,6 +751,12 @@ onPageScroll(e) {
       }
     }
   }
+  .nav-img:last-of-type{
+    image{
+      height:48upx ;
+      width: 48upx;
+    }
+  }
   .top-bg {
     width: 100%;
     background-image: url("../../../static/img/mine/top-bg.png");
@@ -741,6 +765,8 @@ onPageScroll(e) {
     border-radius: 0 0 40upx 40upx;
     display: flex;
     flex-direction: column;
+    padding-top: calc((var(--status-bar-height) + 88upx));
+    background-size: cover;
     .personInfo {
       display: flex;
       flex-direction: column;
