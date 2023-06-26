@@ -33,7 +33,7 @@
       <view class="page-tips">{{ $t("mine.timeZoneChange") }}</view>
     </view>
     <view class="timeZone-content">
-      <custom-skeleton :show="timeZoneShow" :isDefault="false">
+      <!-- <custom-skeleton :show="timeZoneShow" :isDefault="false">
         <template>
           <view
             :class="['Time-List-Item']"
@@ -50,29 +50,29 @@
             </view>
           </view>
         </template>
-      </custom-skeleton>
+      </custom-skeleton> -->
       <common-scroll
         v-if="!timeZoneShow"
-        :list="list"
+        :propList="list"
         :defaultSelect="defaultSelect"
         :commonType="'Replace'"
       >
         <template v-slot:TimeZone="{ StyleType, item, index }">
           <view
             :class="[
-              'Time-List-Item',
+              'Time-List-Item press',
               `bg-${StyleType}`,
-              index == 0 ? 'isActive' : '',
+              selectIndex == item.id ? ' isActive ' : '',
             ]"
             @click="handleSelect({ params: item, index })"
           >
-            <view :class="['Time-Item-left', 'Time-Item',index == 0 ? 'press' : '',]">
+            <view :class="['Time-Item-left', 'Time-Item',]">
               <p class="tips fz14">{{ $t(`area.${item.city}`) }}</p>
-              <p>{{ $t(`city.${item.country}`) }}</p>
+              <p class="fz10">{{ $t(`city.${item.country}`) }}</p>
             </view>
-            <view :class="['Time-Item-right', 'Time-Item',index == 0 ? 'press' : '',]">
+            <view :class="['Time-Item-right', 'Time-Item ']">
               <p class="tips fz14">GMT{{ $transNumber(item.differ) }}:00</p>
-              <p>06-05 (星期四)</p>
+              <p class="fz10">06-05 (星期四)</p>
             </view>
           </view>
         </template>
@@ -95,6 +95,7 @@ export default {
       inputClearValue: "",
       timeZoneShow: true,
       isFocuse: false,
+      selectIndex:0
     };
   },
   mounted() {
@@ -122,13 +123,14 @@ export default {
     handleSelect(payload) {
       const { userInfo } = this.$store.state.user;
       const {
-        params: { differ },
+        params: { differ,id },
         index,
       } = payload;
-      const arr = JSON.parse(JSON.stringify(this.list));
-      arr[index] = arr[0];
-      arr[0] = payload.params;
-      this.list = arr;
+      // const arr = JSON.parse(JSON.stringify(this.list));
+      // arr[index] = arr[0];
+      // arr[0] = payload.params;
+      // this.list = arr;
+      this.selectIndex=id;
       const timer = differ > 0 ? "+" + differ : differ;
       userInfo.timezone = timer;
       this.$store.commit("user/SET_USERINFO", userInfo);
@@ -259,7 +261,6 @@ export default {
       line-height: 24upx;
       margin-bottom: 14upx;
       margin-top: 14upx;
-      font-size: 20upx;
       line-height: 14px;
       font-weight: 400;
       color: $uni-text-color-grey;

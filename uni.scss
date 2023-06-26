@@ -276,7 +276,10 @@ aside {
 .multiselect--active {
   z-index: 1000 !important;
 }
-
+.fz10{
+  font-size: 10px;
+  transform:scale(0.83);
+}
 .fz11 {
   font-size: 22upx;
   line-height: 22upx;
@@ -1021,7 +1024,7 @@ input[type="number"] {
     background-position: 50%;
     transform: scale(10);
     opacity: 0;
-    transition: transform 0.5s, opacity 1s;
+    transition: transform 0.3s, opacity 1s;
   }
   &:active:after {
     transform: scale(0);
