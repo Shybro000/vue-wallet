@@ -2,40 +2,50 @@
   <view class="page-wrap">
     <custom-navbar :title="$t('mine.timeZoneSelection')"> </custom-navbar>
     <view class="timeZone-search">
-      <view class="timeZone-input">
-        <image
-          class="timeZone-image"
-          mode="widthFix"
-          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjNjY2Ij48cGF0aCBkPSJNOS4xMiAwYzUuMDM3IDAgOS4xMiA0LjA0IDkuMTIgOS4wMjJhOC45NDQgOC45NDQgMCAwIDEtMi4xOTkgNS44NjZsMy43MTIgMy42NzJjLjMzLjMzMi4zMy44NjQgMCAxLjE5NmEuOTczLjk3MyAwIDAgMS0uNjM0LjI0NC44NTcuODU3IDAgMCAxLS42LS4yNDRsLTMuNzA5LTMuNjlhOS4xNTcgOS4xNTcgMCAwIDEtNS42OSAxLjk3OGMtNS4wMzcgMC05LjEyLTQuMDQtOS4xMi05LjAyMkMwIDQuMDM5IDQuMDgzIDAgOS4xMiAwem0wIDEuNjhjLTQuMDk2LjAxNS03LjQwNSAzLjMwOS03LjM5NSA3LjM2LjAxIDQuMDUyIDMuMzM1IDcuMzMgNy40MyA3LjMyNSA0LjA5Ni0uMDA1IDcuNDE0LTMuMjkgNy40MTQtNy4zNDJhNy4zMDkgNy4zMDkgMCAwIDAtMi4xODUtNS4yQTcuNDcgNy40NyAwIDAgMCA5LjEyIDEuNjh6Ii8+PC9zdmc+"
-        ></image>
-        <input
-          name="filter"
-          placeholder-class="input-placeholder"
-          type="text"
-          :placeholder="$t('mine.searchCountryCity')"
-          @input="handleFilterArray"
-          :value="inputClearValue"
-        />
-        <image
+      <view class="search-view">
+        <view class="timeZone-input">
+          <image
+            class="timeZone-image"
+            mode="widthFix"
+            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjNjY2Ij48cGF0aCBkPSJNOS4xMiAwYzUuMDM3IDAgOS4xMiA0LjA0IDkuMTIgOS4wMjJhOC45NDQgOC45NDQgMCAwIDEtMi4xOTkgNS44NjZsMy43MTIgMy42NzJjLjMzLjMzMi4zMy44NjQgMCAxLjE5NmEuOTczLjk3MyAwIDAgMS0uNjM0LjI0NC44NTcuODU3IDAgMCAxLS42LS4yNDRsLTMuNzA5LTMuNjlhOS4xNTcgOS4xNTcgMCAwIDEtNS42OSAxLjk3OGMtNS4wMzcgMC05LjEyLTQuMDQtOS4xMi05LjAyMkMwIDQuMDM5IDQuMDgzIDAgOS4xMiAwem0wIDEuNjhjLTQuMDk2LjAxNS03LjQwNSAzLjMwOS03LjM5NSA3LjM2LjAxIDQuMDUyIDMuMzM1IDcuMzMgNy40MyA3LjMyNSA0LjA5Ni0uMDA1IDcuNDE0LTMuMjkgNy40MTQtNy4zNDJhNy4zMDkgNy4zMDkgMCAwIDAtMi4xODUtNS4yQTcuNDcgNy40NyAwIDAgMCA5LjEyIDEuNjh6Ii8+PC9zdmc+"
+          ></image>
+          <input
+            name="filter"
+            placeholder-class="input-placeholder"
+            type="text"
+            :placeholder="$t('mine.searchCountryCity')"
+            @input="handleFilterArray"
+            :value="inputClearValue"
+            @focus="isFocuse = true"
+          />
+          <!-- <image
           v-if="showClearIcon"
           @click="clearIcon"
           class="clear-icon"
           mode="widthFix"
           src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuMjA0IDE4LjQ3NGM0LjYzMiAwIDguNDY3LTMuODM1IDguNDY3LTguNDY3IDAtNC42MjQtMy44NDMtOC40NjctOC40NzUtOC40NjctNC42MjQgMC04LjQ1OSAzLjg0My04LjQ1OSA4LjQ2NyAwIDQuNjMyIDMuODQzIDguNDY3IDguNDY3IDguNDY3em0yLjk3Mi00Ljc4MmEuNzAyLjcwMiAwIDAgMS0uNDk4LS4yMDdsLTIuNDgyLTIuNDktMi40NzQgMi40OWEuNjcuNjcgMCAwIDEtLjQ5OC4yMDcuNzAzLjcwMyAwIDAgMS0uNjk3LS43MDVjMC0uMTkxLjA3NC0uMzU3LjIwNy0uNDgybDIuNDgyLTIuNDktMi40ODItMi40OWEuNjMzLjYzMyAwIDAgMS0uMjA3LS40ODJjMC0uMzgxLjMxNS0uNjg5LjY5Ny0uNjg5LjIgMCAuMzU3LjA3NS40ODEuMjA4bDIuNDkgMi40ODIgMi41MDgtMi40OWEuNjMzLjYzMyAwIDAgMSAuNDgxLS4yMTZjLjM5IDAgLjY5Ny4zMTUuNjk3LjY5NyAwIC4xOTEtLjA1OC4zNDktLjIwNy40ODJsLTIuNDkgMi40OTggMi40ODEgMi40NzRhLjY4My42ODMgMCAwIDEgLjIwOC40OThjMCAuMzktLjMwNy43MDUtLjY5Ny43MDV6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4="
-        ></image>
+        ></image> -->
+        </view>
+        <view v-if="isFocuse" @click="clearIcon" class="search-cancle fz14"
+          >Cancle</view
+        >
       </view>
+      <view class="page-tips">{{ $t("mine.timeZoneChange") }}</view>
     </view>
     <view class="timeZone-content">
-      <view class="page-tips">{{ $t("mine.timeZoneChange") }}</view>
       <custom-skeleton :show="timeZoneShow" :isDefault="false">
         <template>
-          <view :class="['Time-List-Item']" v-for="(item, index) in new Array(4)" :key="index">
+          <view
+            :class="['Time-List-Item']"
+            v-for="(item, index) in new Array(4)"
+            :key="index"
+          >
             <view :class="['Time-Item-left', 'Time-Item']">
-              <p class="tips fz16"></p>
+              <p class="tips"></p>
               <p></p>
             </view>
             <view :class="['Time-Item-right', 'Time-Item']">
-              <p class="tips fz16"></p>
+              <p class="tips"></p>
               <p></p>
             </view>
           </view>
@@ -49,15 +59,19 @@
       >
         <template v-slot:TimeZone="{ StyleType, item, index }">
           <view
-            :class="['Time-List-Item', `bg-${StyleType}`]"
+            :class="[
+              'Time-List-Item',
+              `bg-${StyleType}`,
+              index == 0 ? 'isActive' : '',
+            ]"
             @click="handleSelect({ params: item, index })"
           >
-            <view :class="['Time-Item-left', 'Time-Item', index == 0 ? 'isActive' : '']">
-              <p class="tips fz16">{{ $t(`area.${item.city}`) }}</p>
+            <view :class="['Time-Item-left', 'Time-Item',index == 0 ? 'press' : '',]">
+              <p class="tips fz14">{{ $t(`area.${item.city}`) }}</p>
               <p>{{ $t(`city.${item.country}`) }}</p>
             </view>
-            <view :class="['Time-Item-right', 'Time-Item', index == 0 ? 'isActive' : '']">
-              <p class="tips fz16">GMT{{ $transNumber(item.differ) }}:00</p>
+            <view :class="['Time-Item-right', 'Time-Item',index == 0 ? 'press' : '',]">
+              <p class="tips fz14">GMT{{ $transNumber(item.differ) }}:00</p>
               <p>06-05 (星期四)</p>
             </view>
           </view>
@@ -80,6 +94,7 @@ export default {
       showClearIcon: false,
       inputClearValue: "",
       timeZoneShow: true,
+      isFocuse: false,
     };
   },
   mounted() {
@@ -125,6 +140,7 @@ export default {
     clearIcon() {
       this.inputClearValue = "";
       this.showClearIcon = false;
+      this.isFocuse = false;
       const showCountryList = JSON.parse(JSON.stringify(this.allTimeZone));
       this.list = showCountryList;
     },
@@ -139,7 +155,9 @@ export default {
       this.showClearIcon = event.detail.value.length > 0;
     },
     handleQuery(arr, value) {
-      let result = arr.filter((v) => Object.values(v).some((v) => new RegExp(value + "").test(v)));
+      let result = arr.filter((v) =>
+        Object.values(v).some((v) => new RegExp(value + "").test(v))
+      );
       return this.handleUnique(result);
     },
     handleUnique(arr) {
@@ -152,47 +170,75 @@ export default {
 
 <style lang="scss">
 .page-wrap {
+  position: relative;
   .timeZone-search {
     box-sizing: border-box;
-    padding: 0 20upx;
-    margin: 20upx 0;
-    .timeZone-input {
-      box-sizing: border-box;
-      width: 100%;
-      height: 60upx;
-      padding: 0 20upx;
-      border-radius: 40upx;
-      background: #fff;
+    margin: 15upx 0;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    .search-view {
       display: flex;
-      flex-direction: row;
-      justify-content: start;
+      justify-content: space-between;
       align-items: center;
-      input {
-        padding-left: 30upx;
-        padding-right: 30upx;
-        width: 100%;
+      .search-cancle {
+        font-family: PlusJakartaText-Regular;
+        color: $uni-text-color;
+        letter-spacing: 0;
+        text-align: center;
+        line-height: 36upx;
+        font-weight: 400;
+        margin-right: 40upx;
       }
-      .input-placeholder {
-        flex-direction: row;
+      .timeZone-input {
+        box-sizing: border-box;
+        margin: 0 40upx;
+        height: 80upx;
+        flex: 1;
+        padding: 0 28upx;
+        border-radius: 16upx;
+        background: #fff;
         display: flex;
+        flex-direction: row;
+        justify-content: start;
         align-items: center;
-        font-size: 28upx;
-        opacity: 0.6;
-        justify-content: flex-start;
-      }
-      .timeZone-image {
-        width: 40upx;
-        height: 40upx;
-      }
-      .clear-icon {
-        width: 50upx;
+        input {
+          padding-left: 30upx;
+          padding-right: 30upx;
+          width: 100%;
+        }
+        .input-placeholder {
+          flex-direction: row;
+          display: flex;
+          align-items: center;
+          font-size: 28upx;
+          opacity: 0.6;
+          justify-content: flex-start;
+        }
+        .timeZone-image {
+          width: 40upx;
+          height: 40upx;
+        }
+        .clear-icon {
+          width: 50upx;
+        }
       }
     }
+
+    .page-tips {
+      margin: 16upx 0 18upx 40upx;
+      line-height: 36upx;
+      font-size: 24upx;
+      color: $uni-text-color;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
   }
-  .page-tips {
-    margin: 20upx 0 40upx 30upx;
-    font-size: 28upx;
-    line-height: 28upx;
+  .timeZone-content {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 40upx;
+    overflow: auto;
   }
   // 选择时间类型
 
@@ -201,59 +247,39 @@ export default {
     box-sizing: border-box;
     display: flex;
     justify-content: space-between;
+    overflow: hidden;
     flex-direction: row;
     align-items: center;
-    position: relative;
-    overflow: hidden;
     height: 120upx;
+    border-radius: 16upx;
     border-bottom: 2upx solid rgb(229, 231, 235);
+    margin: 24upx 0;
     padding: 0 30upx;
     .Time-Item {
-      font-size: 24upx;
       line-height: 24upx;
       margin-bottom: 14upx;
       margin-top: 14upx;
+      font-size: 20upx;
+      line-height: 14px;
+      font-weight: 400;
+      color: $uni-text-color-grey;
       .tips {
-        font-size: 32upx;
-        line-height: 32upx;
-        color: rgb(51, 51, 51);
+        line-height: 28upx;
+        font-weight: 400;
+        color: $uni-text-color;
       }
       p {
-        margin: 14upx 0;
-        color: rgb(153, 153, 153);
+        margin: 10upx 0;
       }
     }
-    .isActive {
-      .tips {
-        color: rgb(76, 158, 234);
-        font-weight: 600;
-      }
-      &:after {
-        content: "";
-        display: block;
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        background-image: radial-gradient(
-          circle,
-          rgba(59, 130, 246, 0.5) 10%,
-          rgba(0, 0, 0, 0) 10.01%
-        );
-        background-repeat: no-repeat;
-        background-position: 50%;
-        transform: scale(10);
-        opacity: 0;
-        transition: transform 0.5s, opacity 1s;
-      }
-      &:active:after {
-        transform: scale(0);
-        opacity: 0.7;
-        transition: 0s;
-      }
+  }
+  .isActive {
+    background: rgba(25, 116, 254, 0.08) !important;
+    border: 1upx solid rgba(25, 116, 254, 0.3);
+    p {
+      color: #1974fe !important;
     }
+   
   }
   .bg-primary {
     background-color: #fff;
