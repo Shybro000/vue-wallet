@@ -21,6 +21,9 @@
   -ms-user-select: none;
   user-select: none;
 }
+
+/*系统背景色*/
+$uni-page-color:#F7F7F7;
 /* 行为相关颜色 */
 $uni-color-primary: #1974fe;
 $uni-color-success: #4cd964;
@@ -272,6 +275,10 @@ aside {
 
 .multiselect--active {
   z-index: 1000 !important;
+}
+.fz10{
+  font-size:20px;
+	zoom:0.5;
 }
 .fz11 {
   font-size: 22upx;
@@ -924,6 +931,7 @@ aside {
 .page-wrap {
   box-sizing: border-box;
   min-height: 100vh;
+  background: $uni-page-color;
   // padding-top: env(safe-area-inset-top);
   // padding-bottom: env(safe-area-inset-bottom);
   .nav-img {
@@ -1016,7 +1024,7 @@ input[type="number"] {
     background-position: 50%;
     transform: scale(10);
     opacity: 0;
-    transition: transform 0.5s, opacity 1s;
+    transition: transform 0.3s, opacity 1s;
   }
   &:active:after {
     transform: scale(0);

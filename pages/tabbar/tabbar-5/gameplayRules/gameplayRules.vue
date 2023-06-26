@@ -49,11 +49,11 @@
   </view>
 </template>
 
-<script >
+<script>
 export default {
   data() {
     return {
-      ruleList: [],
+      ruleList: [{ title: 123123, id: 1 }],
       activeHandicap: {},
       content: [],
     };
@@ -85,25 +85,28 @@ export default {
     .match-scroll {
       height: 98upx;
       box-sizing: border-box;
-      padding: 0 10upx;
       width: 100%;
       align-items: center;
       display: flex;
       flex-direction: row;
       overflow-x: auto;
+      padding: 0 40upx;
+
       .handicap-content {
-        min-width: 30%;
-        border-radius: 28upx;
-        color: $uni-text-color;
+        border-radius: 16upx;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: $uni-text-color-title;
+        background: #efefef;
+        font-weight: 400;
         flex-shrink: 0;
-        height: 44upx;
-        line-height: 44upx;
-        margin: 0 10upx;
-        padding: 0 40upx;
+        margin-right: 24upx;
+        padding: 20upx 28upx;
       }
       .active-handicap {
-        background-color: $uni-color-primary;
-        color: #fff;
+        background: rgba(25, 116, 254, 0.08);
+        color: $uni-color-primary;
       }
       .my-skeleton {
         width: 20%;
@@ -116,7 +119,7 @@ export default {
     margin: 0;
     line-height: 1;
   }
- 
+
   .skeleton-content {
     width: 100%;
     min-height: 60vh;
