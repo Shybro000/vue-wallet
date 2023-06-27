@@ -179,7 +179,7 @@ export default {
       }
     }
     .Collapse-contents {
-      height: 88upx;
+      height: 90upx;
       padding: 0 20upx;
 
       .Collapse-contents-val {

@@ -85,7 +85,7 @@ export default {
   .navbar {
     width: 100%;
     overflow: hidden;
-    height: calc(var(--status-bar-height) + 88upx);
+    height: calc(var(--status-bar-height) + 90upx);
     &.trans {
       background-color: transparent;
     }
@@ -100,8 +100,8 @@ export default {
     // background-color: #ffffff;
     height: var(--status-bar-height);
     z-index: 999;
-    min-height: 88upx;
-    transition: all linear 0.25s;
+    min-height: 90upx;
+    transition: all linear 0.1s;
     // &.trans {
     //   background-color: transparent;
     // }
@@ -109,7 +109,7 @@ export default {
   .status-bar {
     height: var(--status-bar-height);
     width: 100%;
-    transition: all linear 0.25s;
+    transition: all linear 0.1s;
     background-color: $uni-bg-color;
     &.trans {
       background-color: transparent;
@@ -119,7 +119,7 @@ export default {
   .navbar-box {
     background-color: $uni-bg-color;
     width: 100%;
-    height: 88upx;
+    height: 90upx;
     padding: 0 32upx;
     box-sizing: border-box;
     z-index: 1000;
@@ -128,7 +128,7 @@ export default {
     justify-content: space-between;
     white-space: nowrap;
     flex-direction: row;
-    transition: all linear 0.25s;
+    transition: all linear 0.1s;
     &.trans {
       background-color: transparent;
     }
@@ -152,7 +152,7 @@ export default {
         font-weight: 500;
         color: $uni-text-color-inverse;
         line-height: 1;
-        transition: all linear 0.25s;
+        transition: all linear 0.1s;
         &.dark {
           color: $uni-text-color;
         }

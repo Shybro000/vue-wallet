@@ -968,7 +968,7 @@ export default {
     overflow: hidden;
     height: 116upx;
     width: 100%;
-    min-height: 88upx;
+    min-height: 90upx;
     background-color: $uni-bg-color;
     padding: 0 32upx;
     padding-left: 20upx;
@@ -1009,10 +1009,10 @@ export default {
       align-items: stretch;
       background-color: $uni-bg-color;
       display: flex;
-      height: 88upx;
+      height: 90upx;
       box-sizing: border-box;
       justify-content: space-between;
-      min-height: 88upx;
+      min-height: 90upx;
       flex-direction: row;
       overflow-x: auto;
       padding-left: 40upx;
@@ -1139,7 +1139,7 @@ export default {
             color: $uni-text-color;
           }
           .score-market {
-            height: 88upx;
+            height: 90upx;
             flex-direction: column;
             justify-content: center;
             align-items: center;

@@ -306,11 +306,11 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    height: 88upx;
+    height: 90upx;
     position: sticky;
     z-index: 10;
     width: 100%;
-    top: calc(var(--status-bar-height) + 88upx);
+    top: calc(var(--status-bar-height) + 90upx);
     background-color: $uni-bg-color;
     .tab-item {
       border-radius: 28upx;
@@ -328,7 +328,7 @@ export default {
     display: flex;
     flex-direction: column;
     margin: 20upx 20upx 166upx 20upx;
-    // padding-top: calc(var(--status-bar-height) + 88upx);
+    // padding-top: calc(var(--status-bar-height) + 90upx);
 
     .content-item {
       border-radius: 20upx;
