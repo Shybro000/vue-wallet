@@ -118,19 +118,17 @@
                 :key="child.currencyCode"
                 :class="child.active ? 'active' : ''"
               >
-                <view class="coins-item-lLine"></view>
-                <view class="coins-item-rLine"></view>
                 <view class="coins-item-content">
                   <view class="coins-item-content-l">
                     <image :src="child.icon"></image>
                     <view class="coins-item-content-l-tip">
-                      <view class="tip-top fz12">
+                      <view class="tip-top fz14">
                         {{ child.currencyName }}
                         <view v-if="child.currencyCode" class="tip-top-tips fz12"
                           >({{ child.currencyCode }})
                         </view>
                       </view>
-                      <view class="tip-bottom fz12">{{ child.amount }}</view>
+                      <view class="tip-bottom fz14">{{ child.amount }}</view>
                     </view>
                   </view>
                 </view>
@@ -717,10 +715,12 @@ onPageScroll(e) {
                   height: 24upx;
                 }
                 .text {
+                  flex: 1;
                   margin-left: 4upx;
                   overflow: hidden;
                   text-overflow: ellipsis;
                   white-space: nowrap;
+                  margin-left: 4upx;
                 }
               }
             }
@@ -746,39 +746,39 @@ onPageScroll(e) {
           height: 0;
           overflow: hidden;
           transition: linear height 0.2s;
-          width: 94%;
+          width: 100%;
           position: absolute;
           top: 120upx;
           background-color: $uni-bg-color;
           z-index: 999;
-          border-radius: 40upx;
+          border-radius: 16upx;
           box-shadow: 0 8upx 16upx 0 rgba(0, 0, 0, 0.1);
           padding: 0upx;
           box-sizing: border-box;
           // margin: 0 auto;
-          left: 3%;
           .coins-item {
             position: relative;
             height: 90upx;
             display: flex;
             align-items: center;
             width: 100%;
-            box-shadow: 0 2upx 8upx 0 rgba(0, 0, 0, 0.1);
-            border-radius: 20upx;
+            border-radius: 16upx;
             margin-bottom: 20upx;
+            background-color: #fafafa;
+            height: 128upx;
             .coins-item-content {
               width: 100%;
               display: flex;
               justify-content: space-between;
-              padding-left: 20upx;
-              padding-right: 20upx;
+              padding: 0 28upx;
               box-sizing: border-box;
               .coins-item-content-l {
                 display: flex;
                 align-items: center;
                 image {
-                  width: 60upx;
-                  height: 60upx;
+                  width: 40upx;
+                  height: 40upx;
+                  margin-right: 20upx;
                 }
                 .coins-item-content-l-tip {
                   margin-left: 15upx;
@@ -815,16 +815,21 @@ onPageScroll(e) {
               }
             }
             &.active {
-              background-color: $uni-color-primary;
-              color: white;
+              background-color: rgba(25,116,254,0.08);;
+              border: 0.5px solid rgba(25,116,254,0.30);
+              box-sizing: border-box;
+              // color: white;
               .tip-top-tips {
-                color: white !important;
+                // color: white !important;
               }
             }
           }
+          .coins-item:last-of-type{
+            margin-bottom: 0;
+          }
           &.active {
             height: auto;
-            padding: 20upx;
+            padding: 32upx;
           }
         }
       }
