@@ -87,10 +87,12 @@
               </view>
 
               <view class="btn">
-                <common-button type="default">{{
-                  $t("mine.applyNow")
+                <common-button type="default" @click="handlePush">{{
+                  $t("mine.Apply Now")
                 }}</common-button>
-                <common-button type="default">进入代理系统</common-button>
+                <common-button type="default">{{
+                  $t("mine.Affliate System")
+                }}</common-button>
               </view>
             </view>
             <view class="franchise-title">
@@ -355,6 +357,11 @@ export default {
         uni.setClipboardData({
           data: payload,
         });
+    },
+    handlePush() {
+      uni.navigateTo({
+        url: "/pages/tabbar/tabbar-5/cooperation/push/push",
+      });
     },
   },
 };

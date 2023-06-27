@@ -17,7 +17,6 @@ export default {
   props: {
     color: { type: String, default: "text" },
     type: { type: String, default: "primary" },
-    color: { type: String, default: "text" },
     disabled: { type: Boolean, default: false },
     loading: { type: Boolean, default: false },
   },
