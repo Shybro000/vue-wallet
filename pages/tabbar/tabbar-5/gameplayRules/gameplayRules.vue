@@ -105,7 +105,7 @@ export default {
         padding: 20upx 28upx;
       }
       .active-handicap {
-        background: rgba(25, 116, 254, 0.08);
+        background: $uni-bg-color-div;
         color: $uni-color-primary;
       }
       .my-skeleton {

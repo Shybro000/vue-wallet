@@ -15,82 +15,97 @@
         <view
           v-for="item in CurrencyList"
           :key="item"
-          :class="['header-selection fz14', activeType == item ? 'selected' : '']"
+          :class="[
+            'header-selection fz14',
+            activeType == item ? 'selected' : '',
+          ]"
           @click="handleSelection(item)"
           >{{ $t(`mine.` + item) }}</view
         >
       </view>
       <view class="cooperation-body" v-if="activeType == 'BTC'">
         <view class="franchise-body">
-          <view class="tips fz20">「终身获益」于玩家「一切投注」！</view>
-          <image
+          <view class="tips fz20">
+            <view class="tips-left">
+              <view class="tips-onTitle fz21">
+                Earn for life
+                <view class="border"></view>
+              </view>
+              <view class="tips-bnTitle fz21">
+                on your player bets !
+                <view class="border"></view>
+              </view>
+            </view>
+            <view class="tips-right"> </view>
+          </view>
+          <!-- <image
             class="bg-img"
             src="https://vd001-universe-portal-wap.czcbnnm.com/static/media/cooperationBg.e0969b3d213a1a3133b1.png"
             mode="widthFix"
             :lazy-load="true"
-          ></image>
-          <image
-            class="left-img"
-            src="https://vd001-universe-portal-wap.czcbnnm.com/static/media/leftBg.e5b1a8223a8e87733d98.png"
-            mode="widthFix"
-            :lazy-load="true"
-          ></image>
-          <image
-            class="right-img"
-            src="https://vd001-universe-portal-wap.czcbnnm.com/static/media/rightBg.add057e482284b4c641a.png"
-            mode="widthFix"
-            :lazy-load="true"
-          ></image>
-          <view class="content">
-            <view class="val">
-              <view class="step">
-                <image
-                  class="step-icon"
-                  mode="widthFix"
-                  :lazy-load="true"
-                  src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMzQuODcyIDEzLjI1OWwtOC40MzctOC40OTdhMy45ODUgMy45ODUgMCAwIDAtNS42MjUgMGwtMi43OCAyLjg3Mi0yLjgxMi0yLjg2YTQuMDQgNC4wNCAwIDAgMC01LjYyNSAwTDEuMTU2IDEzLjI3YTQuMDQ4IDQuMDQ4IDAgMCAwIDAgNS42NjVsMTQuMDI5IDE0LjA5OWEzLjk3NCAzLjk3NCAwIDAgMCA1LjYyNSAwbDIuMDk4LTIuMTI1IDMuNTA0LTMuNTQgOC40MzgtOC40OTdhNC4wNDIgNC4wNDIgMCAwIDAgLjAzOS01LjYwOGwtLjAxNy0uMDA1em0tOS4xMjQgMTIuMDE0bC0yLjgxMi0yLjgzMmEuOTk2Ljk5NiAwIDAgMC0xLjMwNC4wOTdjLS4zNTEuMzUzLS4zOTIuOTEyLS4wOTcgMS4zMTNsMi44MTMgMi44MzMtMi4xMSAyLjEwNy0yLjgxMi0yLjgzMmEuOTk2Ljk5NiAwIDAgMC0xLjI5NC4xMDdjLS4zNDYuMzUtLjM5LjkwMi0uMTAxIDEuMzAzbDIuODEyIDIuODMyLTEuNDA2IDEuNDMzYTEuOTk4IDEuOTk4IDAgMCAxLTIuODEyIDBMMi42MTggMTcuNTNhMi4wMzIgMi4wMzIgMCAwIDEgMC0yLjgzM2w4LjQwNC04LjQ5NmExLjk5MyAxLjk5MyAwIDAgMSAyLjgxMyAwbDIuODEyIDIuODMyLTQuMjQxIDQuMjI2YTEuMDAyIDEuMDAyIDAgMCAwIDAgMS40MDRsLjY5Ny43MDlhNC45NzYgNC45NzYgMCAwIDAgNy4wMDMgMGwxLjQwMS0xLjQxMSA3Ljc3NCA3Ljc3Ny0zLjUzMyAzLjUzNXptNy43MjMtNy43NzdsLTIuODEyIDIuODMyLTguNDM4LTguNDk3YS45OS45OSAwIDAgMC0xLjQgMGwtMi4xMSAyLjExM2EyLjk4MyAyLjk4MyAwIDAgMS00LjIxMyAwbDQuMjEzLTQuMjQzIDMuNTI3LTMuNTE3YTEuOTkzIDEuOTkzIDAgMCAxIDIuODEzIDBsOC40MzcgOC40OTZjLjc3Ni43ODMuNzc2IDIuMDUgMCAyLjgzM2wtLjAxNy0uMDE3eiIgZmlsbD0iIzBDMTg2QyIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+"
-                ></image>
-                <view class="content-title">
-                  <view class="fz14">第一步</view>
-                  <view class="fz13 ftTips">即刻获取加盟</view>
+          ></image> -->
+          <view class="franchise-body-content">
+            <image
+              class="right-img"
+              src="../../../../static/img/cooperation/god.png"
+              mode="widthFix"
+              :lazy-load="true"
+            ></image>
+            <view class="content">
+              <view class="val">
+                <view class="step">
+                  <view class="step-top">
+                    <view class="step-view fz14">1</view>
+                    <view class="fz14">Step 1</view>
+                  </view>
+                  <view class="content-title">
+                    <view class="fz14 ftTips">Get Affiliate Now</view>
+                  </view>
+                </view>
+                <view class="step">
+                  <view class="step-top">
+                    <view class="step-view fz14">2</view>
+                    <view class="fz14">Step 2</view>
+                  </view>
+                  <view class="content-title">
+                    <view class="fz14 ftTips"
+                      >Get Affiliation Promotion Link</view
+                    >
+                  </view>
+                </view>
+                <view class="step">
+                  <view class="step-top">
+                    <view class="step-view fz14">3</view>
+                    <view class="fz14">Step 3</view>
+                  </view>
+                  <view class="content-title">
+                    <view class="fz14 ftTips"
+                      >Promote 8Xbet on the Internet</view
+                    >
+                  </view>
                 </view>
               </view>
-              <view class="step">
-                <image
-                  class="step-icon"
-                  mode="widthFix"
-                  :lazy-load="true"
-                  src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTYuOTIgMS4zNWMxLjk0MyAwIDMuNjYgMS4xOCA0LjM5NCAyLjkxNmwuMTE5LjMxIDYuOTk2IDEuMDI2LjA2Ny0uMDY0YTMuNjgzIDMuNjgzIDAgMCAxIDEuNzg0LS44ODVsLjMzNy0uMDQ3LjM0My0uMDE2YTMuNjk4IDMuNjk4IDAgMCAxIDMuNjkgMy42OWMwIDEuMjQ1LS42MyAyLjM4NS0xLjYzOSAzLjA2NGwtLjA0OC4wMjgtLjIwNSAyLjYzMmEuOTkuOTkgMCAwIDEtLjI3Ny42NThsLS4xMzguMTItLjEzMy4wNzlhLjk5Ljk5IDAgMCAxLTEuMDEzLS4wNzcuOTc0Ljk3NCAwIDAgMS0uMzg1LS41NzJsLS4wMzEtLjE5Mi4wMDItLjE0Ni4xNDYtMS45MDYtLjMxNC0uMDE0YTMuNjU5IDMuNjU5IDAgMCAxLS40NS0uMDdsLS4yMi0uMDU3LS4wMzgtLjAxNC02LjM5NyA2LjM5Ni4xMDMuMjEzYy4wNzcuMTg4LjEzNy4zODQuMTc3LjU4NGwuMDQ1LjMwNC4wMTUuMzFjMCAuMjkyLS4wNC41NzgtLjExOC44NTNsLS4wOS4yNzEtLjA0OC4xMDUgNC4xOSAyLjUxNS4wMTktLjAxYy4yNzgtLjE1Ny41NzktLjI3Ljg5My0uMzM2bC4zMTgtLjA1LjMyNi0uMDE4LjI3OC4wMTIuMjc0LjAzNy4xODguMDQxLjQzMy01LjY0N2EuOTkuOTkgMCAwIDEgLjYyNi0uODYzbC4xNTYtLjA0Ni4xNjUtLjAyMWEuOTkuOTkgMCAwIDEgLjc1OC4zMDcuOTYuOTYgMCAwIDEgLjIzNC40MjZsLjAzNC4xODN2LjE1N2wtLjUyNSA2LjgyNS4wNjIuMDkyYy4yMDIuMzI3LjM0Mi42ODguNDEzIDEuMDY3bC4wNC4yODcuMDE0LjI5M2EzLjE1OSAzLjE1OSAwIDAgMS0zLjE1IDMuMTUgMy4xMjcgMy4xMjcgMCAwIDEtMS42MTktLjQ1bC0uMDM3LS4wMjUtMTAuMzkxIDMuNDY1LS4wMTcuMDA5LS4wNjcuMjQzYTMuMTY5IDMuMTY5IDAgMCAxLTIuNDUgMi4xMTFsLS4yNjcuMDM1LS4yNzIuMDEyYTMuMTU5IDMuMTU5IDAgMCAxLTMuMTUtMy4xNTFjLjAwMS0uNDM4LjA5Mi0uODY0LjI3LTEuMjY1bC4xNDItLjI4Ni0uMDA3LS4wMTgtNS42NDUtOS40MS0uMjA5LjA0NC0uMTQzLjAyLS4xNDUuMDE0LS4yOTMuMDEyYTMuNyAzLjcgMCAwIDEtMy42OS0zLjY5IDMuNjk4IDMuNjk4IDAgMCAxIDMuNjktMy42OWMuMjQzIDAgLjQ4My4wMjQuNzI0LjA3M2wuMzYzLjA5Mi4wNDIuMDE1IDYuMzQzLTUuNDM2YTUuMzU4IDUuMzU4IDAgMCAxLS4zMDItMS4xbC0uMDQ1LS4zNzQtLjAxNS0uMzhhNC43NzggNC43NzggMCAwIDEgNC43Ny00Ljc3em0tMi43IDI4Ljk4Yy0uNjUzIDAtMS4xNy41MTctMS4xNyAxLjE3IDAgLjY1Mi41MTggMS4xNyAxLjE3IDEuMTcuNjUyIDAgMS4xNy0uNTE4IDEuMTctMS4xNyAwLS42NTMtLjUxNy0xLjE3LTEuMTctMS4xN3pNOC4wMzIgMTkuMDY3bC0uMDMyLjA1YTMuNzI5IDMuNzI5IDAgMCAxLS4yMi4yNjhsLS4yLjIgNS40MSA5LjAxOS4xMDYtLjA0NWMuMjY1LS4xMDIuNTQ1LS4xNjguODMzLS4xOTVsLjI5MS0uMDE0YzEuMTQgMCAyLjE2OS42MTcgMi43MjggMS41ODJsLjE0Ny4yODggOS4yNzEtMy4wOS0uMDMyLS4wOWEzLjEyMiAzLjEyMiAwIDAgMS0uMTI4LS42MmwtLjAxNi0uMzIxYy4wMDEtLjM5LjA3My0uNzY5LjIxLTEuMTIzbC4wNDQtLjEwNS00LjE5Mi0yLjUxNS0uMDE2LjAxMmMtLjM3Mi4yMDktLjc4My4zNC0xLjIxMi4zODVsLS4zMjQuMDE3YTMuMTYxIDMuMTYxIDAgMCAxLTMuMTA5LTIuNjRsLS4wMjUtLjE5Ny05LjUzNC0uODY2ek0yOS4zNCAyNC45M2MtLjY1MyAwLTEuMTcuNTE3LTEuMTcgMS4xNyAwIC42NTIuNTE4IDEuMTcgMS4xNyAxLjE3LjY1MiAwIDEuMTctLjUxOCAxLjE3LTEuMTcgMC0uNjUzLS41MTctMS4xNy0xLjE3LTEuMTd6bS04LjY0LTYuNDhjLS42NTMgMC0xLjE3LjUxNy0xLjE3IDEuMTcgMCAuNjUyLjUxOCAxLjE3IDEuMTcgMS4xNy42NTIgMCAxLjE3LS41MTggMS4xNy0xLjE3IDAtLjY1My0uNTE3LTEuMTctMS4xNy0xLjE3ek01LjA0IDE1LjIxYy0uOTUgMC0xLjcxLjc2LTEuNzEgMS43MXMuNzYgMS43MSAxLjcxIDEuNzEgMS43MS0uNzYgMS43MS0xLjcxLS43Ni0xLjcxLTEuNzEtMS43MXptMTYuNjIxLTguNTk3bC0uMDA4LjFhNC43ODggNC43ODggMCAwIDEtNC4xMTIgNC4xMzVsLS4zMS4wMzItLjMxMS4wMWE0Ljc1MSA0Ljc1MSAwIDAgMS0zLjA4NS0xLjEzN2wtLjE3MS0uMTU1LTUuNzk0IDQuOTY0LjA3Mi4wODNjLjQ0LjU2MS43MTQgMS4yNC43NzUgMS45NjNsLjAxMy4zMTItLjAwOS4yMjMgOS4yOS44NDMuMTI2LS4xOTJhMy4xNTggMy4xNTggMCAwIDEgMi4yODMtMS4zMWwuMjgtLjAxNGMuNDE3IDAgLjgyMy4wODIgMS4yMS4yNDRsLjE5NC4wOTMuMDIxLS4wMTkgNi4wNzQtNi4wNy0uMS0uMTEzYTMuNjc2IDMuNjc2IDAgMCAxLS44MTUtMi4wMDVsLS4wMTQtLjMyYzAtLjIzNy4wMjMtLjQ3Mi4wNy0uNzA4bC4wMjktLjEyMi01LjcwOC0uODM3em05LjI5OS0uMDQzYy0uOTUgMC0xLjcxLjc2LTEuNzEgMS43MXMuNzYgMS43MSAxLjcxIDEuNzEgMS43MS0uNzYgMS43MS0xLjcxLS43Ni0xLjcxLTEuNzEtMS43MXpNMTYuOTIgMy4zM2EyLjc4MiAyLjc4MiAwIDAgMC0yLjc5IDIuNzkgMi43ODIgMi43ODIgMCAwIDAgMi43OSAyLjc5IDIuNzgyIDIuNzgyIDAgMCAwIDIuNzktMi43OSAyLjc4MiAyLjc4MiAwIDAgMC0yLjc5LTIuNzl6IiBmaWxsPSIjMEMxODZDIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4="
-                ></image>
-                <view class="content-title">
-                  <view class="fz14">第二步</view>
-                  <view class="fz13 ftTips">领取加盟宣传链接</view>
-                </view>
-              </view>
-              <view class="step">
-                <image
-                  class="step-icon"
-                  mode="widthFix"
-                  :lazy-load="true"
-                  src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjIuNzQyIDI4LjgwN2ExLjEzNSAxLjEzNSAwIDAgMSAuMTY3IDIuMjU3bC0uMTY3LjAxMmgtOS40ODRhMS4xMzUgMS4xMzUgMCAwIDEtLjE2Ny0yLjI1N2wuMTY3LS4wMTJoOS40ODR6bTUuNjYyLTE5Ljk1Yy41MS0uMzYzIDEuMTUyLS4xMyAxLjQxNi40NTMuNTgxIDEuMzQuOTIgMi44MzMuOTkyIDQuMzY1bC4wMTUuNTc3di4yNzhsLjA2LjAzM2MyLjA4MyAxLjI0MiAzLjQ5IDMuODAyIDMuNzQ3IDYuNzI0bC4wMzEuNDY1LjAxMS40NDdjLS4wNTggNC42MDQtMi44OCA4LjM0Ni02LjQzMiA4LjQ5N2wtLjMyNC4wMDMtLjUwOS0uMDAzYy0uNTMyLS4wNjYtLjg4Ny0uNTgtLjg4Ny0xLjE1MyAwLS41MS4yOC0uOTcyLjc1Ny0xLjExOGwuMTg5LS4wMzloLjQ2YzIuNTM4LjA1NyA0LjY5Mi0yLjY4MiA0Ljc0NS02LjE3MS0uMDI0LTIuNy0xLjM0My01LjA1NC0zLjIyNS01Ljg0Ny0uNDQ2LS4xODMtLjY5NC0uNjktLjY0NS0xLjIwMS4wMjYtLjI5OC4wMzgtLjU5OC4wMzgtLjg5Ny0uMDAyLTEuMzc2LS4yNzQtMi43MjYtLjc4OC0zLjkxM2ExLjMzOCAxLjMzOCAwIDAgMS0uMDgxLS44Yy4wNDYtLjIyNi4xNS0uNDMuMy0uNTg3bC4xMy0uMTE0em0tMjMuMzIgMTlhLjgyOC44MjggMCAwIDEgMS4yMy0uMTZjLjI4NS4yNTIuODQuNDc4IDEuNjU0LjY1OWwuNDYzLjA5MS4yNzguMDNjLjM1Mi4wNC42Mi4yOTYuNzIzLjYyNmwuMDMzLjE0NS4wMTEuMTUxYzAgLjQxLS4yNDguNzgtLjY1OC44OTVsLS4xNjEuMDNoLS4zMTFjLTEuMTI1LjAwNS0yLjIxNi0uNDIzLTMuMTA1LTEuMjFhLjk3Ni45NzYgMCAwIDEtLjI1Mi0xLjA3NmwuMDc2LS4xNTQuMDE4LS4wMjh6bTkuODM4LTIxLjM4NGMyLjU1Mi0xLjg5NiA1Ljc2LTIuMDYzIDguNDUyLS40MzUuNDYuMjg5LjYyNy45MTguNDA1IDEuNDMyLS4yNDIuNTU3LS44NjcuODAyLTEuMzg4LjQ5M2E1LjU3OSA1LjU3OSAwIDAgMC0yLjkyNy0uODNjLTIuNTgxLS4wMTQtNC45MzIgMS44NzUtNS45MiA0Ljc5OWExLjA2MyAxLjA2MyAwIDAgMS0uNjU4LjY4Ljk2OC45NjggMCAwIDEtLjkyMi0uMjEzYy0uNTE3LS40OC0xLjE0My0uNzM1LTEuNzkzLS43MzMtMS40NzQtLjAzLTIuNzM4IDEuMzQxLTIuODkxIDMuMTQ2bC0uMDE1LjI4OC0uMDAxLjNjLjAzOC40ODctLjIyLjk1Ni0uNjU3IDEuMTI2LTEuOTE4Ljc0Ny0zLjI0NyAyLjkxLTMuMjcyIDUuMzhhNi4zNTggNi4zNTggMCAwIDAgLjcyNiAyLjk5NmMuMTIzLjIzLjE2OC41LjEyNi43OC0uMDUxLjI4LS4xOTkuNTI5LS40MjEuNjk1YS45My45MyAwIDAgMS0uNTM2LjE4NWMtLjM3Ni4wMTctLjcxNy0uMTk2LS45MDItLjUzOWE4Ljc4MyA4Ljc4MyAwIDAgMS0xLjAwNC00LjEyYy4wMi0zLjA3IDEuNTM4LTUuODQ0IDMuODg4LTcuMTE1bC4wNjQtLjAzMy4wMDMtLjA0MmMuMTk3LTIuNzQgMi4wMTctNC45MzUgNC4zMjgtNS4yMjVsLjI5MS0uMDI2LjI4NC0uMDA2Yy40OTUtLjAwMi45ODUuMDgyIDEuNDU0LjI0OWwuMzQ3LjE0LjE4LjA5LjIyMi0uNDQ1YTkuNDA4IDkuNDA4IDAgMCAxIDEuNzk2LTIuMzg3bC4zNi0uMzI2LjM4LS4zMDR6IiBmaWxsPSIjMEMxODZDIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4="
-                ></image>
-                <view class="content-title">
-                  <view class="fz14">第三步</view>
-                  <view class="fz13 ftTips">在互联网上宣传</view>
-                </view>
-              </view>
-            </view>
 
-            <view class="btn">
-              <common-button>{{ $t("mine.applyNow") }}</common-button>
-              <common-button class="btn-margin">进入代理系统</common-button>
+              <view class="btn">
+                <common-button type="default">{{
+                  $t("mine.applyNow")
+                }}</common-button>
+                <common-button type="default">进入代理系统</common-button>
+              </view>
             </view>
-          </view>
-        </view>
-        <view class="franchise-title">
-          <view class="fz14 tips">完成以上三步，超高佣金，触手可得！</view>
-          <view class="fz13 content">
-            8Xbet在业界享誉10余载，拥有绝佳口碑！根据代理业主每月体育博彩、真人荷官、老虎机、彩票、捕鱼游戏的净收入按百分比计算佣金
+            <view class="franchise-title">
+              <view class="fz12"
+                >Complete three easy steps to start earning high
+                commission!</view
+              >
+              <view class="fz10">
+                8Xbet has been well-known in the industry for more than 10 years
+                and has an excellent reputation! Calculate the commission as a
+                percentage based on the monthly net income of the agent owner
+                from sports betting, live dealers, slot machines, lotteries, and
+                fishing games.
+              </view>
+            </view>
           </view>
         </view>
       </view>
@@ -105,7 +120,8 @@
         </view>
         <view class="produce-content">
           <view v-for="item in produceList" :key="item.name" class="item">
-            <image mode="heightFix" :src="item.img" class="produce-icon"></image>m
+            <image mode="heightFix" :src="item.img" class="produce-icon"></image
+            >m
 
             <view class="fz14">{{ item.name }}</view>
           </view>
@@ -129,10 +145,15 @@
         </view>
       </view>
       <view class="cooperation-plan" v-if="activeType == 'VND'">
-        <view v-for="(item, index) in planList" :key="item.title" class="plan-item">
-          <view :class="['plan-header', index == 0 ? 'header0 fz18' : 'fz16']">{{
-            item.title
-          }}</view>
+        <view
+          v-for="(item, index) in planList"
+          :key="item.title"
+          class="plan-item"
+        >
+          <view
+            :class="['plan-header', index == 0 ? 'header0 fz18' : 'fz16']"
+            >{{ item.title }}</view
+          >
           <view v-if="item.child" class="plan-commission fz14">
             <view class="commission-head">
               <view>当月有效会员</view>
@@ -149,7 +170,9 @@
               <view>{{ childItem.commissionRate }}</view>
             </view>
           </view>
-          <view class="plan-content fz12" v-if="!item.child">{{ item.content }}</view>
+          <view class="plan-content fz12" v-if="!item.child">{{
+            item.content
+          }}</view>
         </view>
       </view>
       <view class="cooperation-join" v-if="activeType == 'nVND'">
@@ -179,15 +202,23 @@
       </view>
       <view class="cooperation-connect" v-if="activeType == 'THB'">
         <view class="connect-header fz18">联系我们</view>
-        <view class="title">亚洲代理电话：0063-9171485555 欧洲代理电话：0044-7897897777</view>
+        <view class="title"
+          >亚洲代理电话：0063-9171485555 欧洲代理电话：0044-7897897777</view
+        >
         <view class="connect-content">
-          <view class="connect-item" v-for="item in connectList" :key="item.title">
+          <view
+            class="connect-item"
+            v-for="item in connectList"
+            :key="item.title"
+          >
             <image :src="item.img" mode="widthFix" class="connect-icon"></image>
             <view class="connect-body">
               <view class="tips">{{ item.title }}</view>
               <view class="connect-title">{{ item.phone }}</view>
             </view>
-            <view class="copy fz16" @click="handleCopy(item.phone)">{{ $t("mine.copy") }}</view>
+            <view class="copy fz16" @click="handleCopy(item.phone)">{{
+              $t("mine.copy")
+            }}</view>
           </view>
         </view>
       </view>
@@ -209,8 +240,12 @@
           :key="i"
           :class="currentCurencyIndex == i ? 'active' : ''"
         >
-          <image class="curency-icon" src="https://fe-source.czcbnnm.com/frontend/prod/fe-images/currency/kVND.png"></image>
-          {{ child.name }}<view class="curency-tip fz13">({{ child.code }})</view>
+          <image
+            class="curency-icon"
+            src="https://fe-source.czcbnnm.com/frontend/prod/fe-images/currency/kVND.png"
+          ></image>
+          {{ child.name
+          }}<view class="curency-tip fz13">({{ child.code }})</view>
         </view>
       </view>
     </common-popup>
@@ -294,7 +329,7 @@ export default {
           phone: "639171485555",
         },
       ],
-	  currencyColumns:[],
+      currencyColumns: [],
       activeJoinMenu: "",
       activeType: "",
       modelState: false,
@@ -310,9 +345,7 @@ export default {
     onClickRight() {
       this.curencyShow = true;
     },
-	handleSetCurency(){
-
-	},
+    handleSetCurency() {},
     handleSelectJoinMenu(params) {
       this.activeJoinMenu = params;
     },
@@ -338,7 +371,7 @@ export default {
   }
   .cooperation-content {
     width: 100%;
-    background: $uni-bg-color;
+    height: 100%;
     .cooperation-header {
       width: 100%;
       display: flex;
@@ -350,40 +383,87 @@ export default {
       justify-content: space-between;
       align-items: center;
       .header-selection {
-        width: 160upx;
-        min-width: 160upx;
+        background: $uni-bg-color-gray;
+        border-radius: 16upx;
         align-items: center;
         display: flex;
         justify-content: center;
         transition-duration: 0.15s;
         text-align: center;
         white-space: nowrap;
-        margin: 0 10upx;
+        margin-right: 16upx;
         box-sizing: border-box;
-        padding: 24upx 16upx;
-        height: 60upx;
-        border-radius: 28upx;
+        padding: 20upx 28upx;
+        color: $uni-text-color-title;
+        font-weight: 400;
       }
       .selected {
-        background: $uni-color-primary;
-        color: $uni-text-color-inverse;
-        font-weight: 600;
+        background: $uni-bg-color-div;
+        color: $uni-color-primary;
       }
     }
     .cooperation-body {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
 
       .franchise-body {
-        padding-top: 80upx;
+        width: 100%;
+        height: 100%;
         display: flex;
         flex-direction: column;
         position: relative;
+        margin-top: 82upx;
         .tips {
           width: 100%;
+          height: 390upx;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
           text-align: center;
           color: $uni-text-color;
           font-weight: 600;
+          position: relative;
+          .tips-left {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding-left: 40upx;
+            .tips-onTitle,
+            .tips-bnTitle {
+              position: relative;
+              font-weight: 700;
+              line-height: 55upx;
+              color: $uni-text-color;
+              .border {
+                width: 220upx;
+                height: 8upx;
+                background: $uni-color-primary;
+                opacity: 0.19;
+                position: absolute;
+                bottom: 10upx;
+                right: 0;
+              }
+            }
+            .tips-bnTitle {
+              margin-top: 34upx;
+              .border {
+                right: 20upx;
+              }
+            }
+          }
+          .tips-right {
+            width: 286upx;
+            height: 100%;
+            background-image: url("../../../../static/img/cooperation/mesi.png");
+            background-size: cover;
+            position: absolute;
+            right: 0;
+            top: -58upx;
+          }
         }
         .bg-img {
           max-width: 100%;
@@ -402,76 +482,116 @@ export default {
           height: auto;
           z-index: 3;
         }
+      }
+      .franchise-body-content {
+        width: 100%;
+        position: absolute;
+        // min-height: 1390upx;
+        top: 45upx;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-image: url("../../../../static/img/cooperation/bg.png");
+        background-size: cover;
         .right-img {
-          width: 180upx;
+          width: 120upx;
+          height: 214upx;
           position: absolute;
-          top: 44%;
+          top: 240upx;
           right: 0;
           z-index: 3;
           max-width: 100%;
-          height: auto;
         }
         .content {
-          margin: 260upx 90upx 0 90upx;
+          width: 100%;
+          margin-top: 252upx;
           z-index: 2;
           border-radius: 20upx;
-          background: $uni-bg-color;
-          padding: 0 32upx;
-          box-shadow: 2upx 2upx 12upx 0 rgba(0, 0, 0, 0.1);
           display: flex;
           flex-direction: column;
+          overflow: hidden;
           justify-content: space-between;
           .val {
-            padding-left: 18%;
+            padding-left: 116upx;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            margin-top: 40upx;
+            color: $uni-text-color-inverse;
 
             .step {
-              display: flex;
-              &:not(:first-of-type) {
-                margin-top: 70upx;
+              width: 100%;
+              height: 186upx;
+              margin-bottom: 16upx;
+
+              .step-top {
+                display: flex;
+                align-items: center;
+                .step-view {
+                  width: 50upx;
+                  height: 50upx;
+                  color: $uni-text-color-inverse;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  font-weight: 400;
+                  line-height: 28upx;
+                  border-radius: 50%;
+                  background: rgba(255, 255, 255, 0.4);
+                  margin-right: 28upx;
+                }
               }
-              .step-icon {
-                width: 72upx;
-                height: 72upx;
-              }
+
               .content-title {
-                margin-left: 46upx;
+                width: 100%;
+                height: 120upx;
+                margin: 16upx 0 0 24upx;
+                border-left: 2upx dashed rgba(255, 255, 255, 0.4);
+                padding-left: 53upx;
+                box-sizing: border-box;
 
                 .ftTips {
-                  line-height: 32upx;
+                  line-height: 40upx;
+                  font-weight: 400;
                 }
               }
             }
+            .step:last-of-type .content-title {
+              border-left: 0;
+            }
+            .step:last-of-type {
+              height: 150upx;
+            }
           }
           .btn {
-            margin-top: 28upx;
+            padding: 0 40upx;
             & :first-of-type {
-              top: 40upx;
-              margin-bottom: 0;
+              margin-bottom: 28upx;
             }
             & :last-of-type {
-              top: 80upx;
             }
           }
         }
       }
       .franchise-title {
-        padding: 94upx 40upx 52upx 40upx;
+        // padding: 94upx 40upx 52upx 40upx;
         display: flex;
         flex-direction: column;
         align-items: center;
-        .tips {
-          color: $uni-text-color;
-          line-height: 40upx;
-        }
-        .content {
-          color: $uni-text-color-grey;
+        color: $uni-text-color-inverse;
+        font-weight: 400;
+        padding: 0 40upx;
+
+        & :first-child {
+          line-height: 36upx;
           text-align: center;
-          margin-top: 8upx;
-          line-height: 32upx;
+          box-sizing: border-box;
+          padding: 30upx 0;
+          padding-top: 0;
+        }
+        & :last-child {
+          line-height: 64upx;
+          text-align: left;
+          padding-bottom: 50upx;
         }
       }
     }

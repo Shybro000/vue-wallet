@@ -5,7 +5,7 @@
     <custom-skeleton :isDefault="true" :show="showSkeleton"></custom-skeleton>
     <common-scroll
       v-if="!showSkeleton"
-      :list="list"
+       :propList="list"
       @commonFn="handleSelect"
       :defaultSelect="defaultSelect"
       :commonType="'Select'"

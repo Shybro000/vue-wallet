@@ -23,12 +23,13 @@
 }
 
 /*系统背景色*/
-$uni-page-color:#F7F7F7;
+$uni-page-color: #f7f7f7;
 /* 行为相关颜色 */
 $uni-color-primary: #1974fe;
 $uni-color-success: #4cd964;
 $uni-color-warning: #f0ad4e;
 $uni-color-error: #dd524d;
+$uni-color-fff: #fff;
 
 /* 文字基本颜色 */
 $uni-text-color: #333; //基本色
@@ -45,8 +46,8 @@ $uni-bg-color: #ffffff;
 $uni-bg-color-grey: #f8f8f8;
 $uni-bg-color-hover: #f1f1f1; //点击状态颜色
 $uni-bg-color-mask: rgba(0, 0, 0, 0.4); //遮罩颜色
-$uni-bg-color-gray: rgb(221, 221, 221); //辅助灰色,disabled
-
+$uni-bg-color-gray: #efefef; //辅助灰色,disabled
+$uni-bg-color-div: rgba(25, 116, 254, 0.08);
 /* 边框颜色 */
 $uni-border-color: #c8c7cc;
 $uni-border-color-grey: #dddddd; //灰色
@@ -183,8 +184,8 @@ aside {
   display: block;
   line-height: 64upx;
   font-size: 32upx;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
-    "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   color: #2c3e50;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -276,9 +277,9 @@ aside {
 .multiselect--active {
   z-index: 1000 !important;
 }
-.fz10{
-  font-size:20px;
-	zoom:0.5;
+.fz10 {
+  font-size: 20px;
+  zoom: 0.5;
 }
 .fz11 {
   font-size: 22upx;
@@ -1019,7 +1020,11 @@ input[type="number"] {
     top: 0;
     left: 0;
     pointer-events: none;
-    background-image: radial-gradient(circle, $uni-color-primary 10%, white 10.01%);
+    background-image: radial-gradient(
+      circle,
+      $uni-color-primary 10%,
+      white 10.01%
+    );
     background-repeat: no-repeat;
     background-position: 50%;
     transform: scale(10);
