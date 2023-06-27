@@ -61,16 +61,6 @@ export default {
       uni.navigateBack();
     },
   },
-
-  watch: {
-    transparent: {
-      handler(value) {
-        console.log(value);
-      },
-      immediate: true,
-      deep: true,
-    },
-  },
 };
 </script>
 
