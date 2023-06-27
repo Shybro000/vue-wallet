@@ -346,7 +346,7 @@ export default {
             border-style: none;
             box-sizing: border-box;
             display: flex;
-            height: 88upx;
+            height: 90upx;
             justify-content: center;
             min-width: 140upx;
             outline: none;

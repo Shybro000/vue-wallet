@@ -519,7 +519,7 @@ export default {
       display: flex;
       justify-content: space-between;
       flex-direction: row;
-      height: 88upx;
+      height: 90upx;
       position: relative;
       width: 100%;
       .content-body:first-of-type {
@@ -680,10 +680,10 @@ export default {
               border: none;
               border-radius: 24upx;
               color: #fff;
-              height: 88upx;
+              height: 90upx;
               outline: none;
               text-align: center;
-              line-height: 88upx;
+              line-height: 90upx;
               width: 100%;
             }
           }
@@ -712,7 +712,7 @@ export default {
             border-radius: 10upx;
             color: #333333;
             display: flex;
-            height: 88upx;
+            height: 90upx;
             flex-direction: row;
             justify-content: center;
             width: 100%;
@@ -747,7 +747,7 @@ export default {
       width: 100%;
       align-items: center;
       display: flex;
-      height: 88upx;
+      height: 90upx;
       flex-direction: row;
       overflow-x: auto;
       padding: 0 20upx;

@@ -375,7 +375,7 @@ export default {
     .cooperation-header {
       width: 100%;
       display: flex;
-      height: 88upx;
+      height: 90upx;
       flex-wrap: nowrap;
       box-sizing: border-box;
       padding: 0 30upx;

@@ -375,7 +375,7 @@ export default {
       uni.clearStorageSync();
       this.$store.commit("user/SET_USERINFO", {});
       uni.switchTab({
-        url: "/pages/tabbar/tabbar-1/tabbar-1",
+        url: "/pages/tabbar/tabbar-5/tabbar-5",
       });
     },
     handleRequestUserInfo() {
