@@ -6,9 +6,8 @@
         <view class="page-content" :class="size == 'lg' ? 'lg' : size == 'sm' ? 'sm' : 'ls'">
           <view v-if="line" class="head-line"></view>
           <view class="head">
-            <view @click="closePopup" class="head-item handler fz15">取消</view>
+            <!-- <view @click="closePopup" class="head-item handler fz15">取消</view> -->
             <view class="head-item title fz17">{{ title }}</view>
-            <view class="head-item"></view>
           </view>
           <slot></slot>
         </view>
@@ -97,7 +96,7 @@ export default {
   display: flex;
   justify-content: flex-end;
   flex-direction: column;
-
+  background: inherit;
   .page-content {
     display: flex;
     flex-direction: column;
@@ -131,7 +130,7 @@ export default {
       height: 116upx;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       color: rgba(51, 51, 51, 1);
       width: 100%;
       .head-item {

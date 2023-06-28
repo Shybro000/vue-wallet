@@ -31,7 +31,12 @@
         </view>
       </template>
     </common-modal>
-    <common-popup size="lg" :duration="500" :show.sync="currencyShow" title="筛选币种">
+    <common-popup
+      size="lg"
+      :duration="500"
+      :show.sync="currencyShow"
+      title="Select Currency"
+    >
       <view class="currency-wrap">
         <view
           @click="handleSetCurrency(child, i)"
@@ -40,8 +45,17 @@
           :key="i"
           :class="currencyIndex == i ? 'active' : ''"
         >
-          <image class="currency-icon" :src="child.icon"></image>
-          {{ child.name }}<view class="currency-tip fz13">({{ child.code }})</view>
+          <image class="currency-icon" mode="widthFix" :src="child.icon"></image>
+          <view class="currency-content"
+            ><view> {{ child.name }}</view>
+            <view class="currency-tip fz13">({{ child.code }})</view></view
+          >
+          <image
+            class="selected-icon"
+            mode="widthFix"
+            v-if="currencyIndex == i"
+            :src="selectedImg"
+          />
         </view>
       </view>
     </common-popup>
@@ -143,45 +157,6 @@ export default {
     }
   }
 
-  .currency-wrap {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding: 40upx;
-    overflow: scroll;
-    .currency-item {
-      display: flex;
-      align-items: center;
-      margin: 0 48upx 20upx 48upx;
-      padding: 32upx 20upx;
-      border-radius: 24upx;
-      box-shadow: rgba(0, 0, 0, 0.1) 0upx 4upx 8upx;
-      transition: linear all 0.1s;
-      .currency-icon {
-        width: 56upx;
-        height: 56upx;
-        margin-right: 20upx;
-      }
-      .currency-tip {
-        color: rgb(153, 153, 153);
-        margin-left: 10upx;
-      }
-      &.active {
-        background-color: $uni-color-primary;
-        color: white;
-        .currency-tip {
-          color: white;
-          margin-left: 10upx;
-        }
-      }
-      .lang-con {
-        height: 56upx;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
-  }
+ 
 }
 </style>

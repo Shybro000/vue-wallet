@@ -8,7 +8,7 @@
           <view :class="state >= 1 ? 'isStep' : ''"></view>
           <view :class="state >= 2 ? 'isStep' : ''"></view>
         </view>
-        <view class="content">
+        <view class="content" v-if="state === 0">
           <view class="tips">
             <view class="title fz12"> SMS Verification </view>
             <view class="tips-input">
@@ -17,7 +17,7 @@
                 class="input"
                 placeholder="Phone number"
                 placeholder-class="number fz14"
-                v-model="formData.number"
+                v-model="formData0.number"
               />
             </view>
           </view>
@@ -28,7 +28,7 @@
                 class="input"
                 placeholder="Verification Code"
                 placeholder-class="number fz14"
-                v-model="formData.code"
+                v-model="formData0.code"
               />
               <common-button class="input-btn fz12" @click="handleSendCode"
                 >Send</common-button
@@ -36,43 +36,403 @@
             </view>
           </view>
         </view>
+        <view class="content" v-if="state === 1">
+          <view class="head-title fz14">Create Account</view>
+          <view class="tips">
+            <view class="title fz12"> SMS Verification </view>
+            <custom-input
+              title="Account"
+              v-model="formData.account"
+            ></custom-input>
+          </view>
+          <view class="tips">
+            <view class="title fz12"> Login Password </view>
+            <custom-input
+              title="Login Password"
+              eye
+              @focus="inputFocus"
+              @blur="inputBlur"
+              type="password"
+              v-model="formData.password"
+              :error="newPasswordError"
+              tip="请妥善保管您的密码，以避免外流产生风险"
+              errorTip="顺序数字和字母超过5位"
+            >
+              <template v-slot:extra>
+                <view class="progress-wrap" :class="extraShow ? '' : 'hide'">
+                  <view class="progress">
+                    <view
+                      class="progress-content"
+                      :class="
+                        tipDataL == 1
+                          ? 'progress-red'
+                          : tipDataL == 2
+                          ? 'progress-yellow'
+                          : tipDataL == 3
+                          ? 'progress-green'
+                          : ''
+                      "
+                    ></view>
+                  </view>
+                  <view class="tips-wrap">
+                    <view class="tips-item">
+                      <image
+                        :src="tipData.tip1flag ? checkedImg : notCheckedImg"
+                      ></image>
+                      <view class="tips-text fz12">at least 8 characters</view>
+                    </view>
+                    <view class="tips-item">
+                      <image
+                        :src="tipData.tip2flag ? checkedImg : notCheckedImg"
+                      ></image>
+
+                      <view class="tips-text fz12"
+                        >Combination of alphanumeric.Not include symbols</view
+                      >
+                    </view>
+                    <view class="tips-item">
+                      <image
+                        :src="tipData.tip3flag ? checkedImg : notCheckedImg"
+                      ></image>
+                      <view class="tips-text fz12"
+                        >at least 3 different characters</view
+                      >
+                    </view>
+                  </view>
+                </view>
+              </template>
+            </custom-input>
+          </view>
+          <view class="tips">
+            <view class="title fz12"> Confirm Password </view>
+            <custom-input
+              title="Confirm Password"
+              eye
+              type="password"
+              v-model="formData.confirmPwd"
+              :error="confirmPwdError"
+              errorTip="再次输入密码-两次输入不一致"
+            ></custom-input>
+          </view>
+          <view class="tips">
+            <view class="title fz12">Set a 6-digit withdrawal password</view>
+            <custom-input
+              title="Set a 6-digit withdrawal password"
+              eye
+              type="password"
+              v-model="formData.digitPassword"
+              :error="digitError"
+              :maxlength="6"
+              errorTip="Set 6-digit for numbers please"
+            ></custom-input>
+          </view>
+          <view class="tips">
+            <view class="title fz12">Confirm Withdrawal Password</view>
+            <custom-input
+              title="Confirm Withdrawal Password"
+              eye
+              type="password"
+              v-model="formData.confirmDrawPwd"
+              :maxlength="6"
+              :error="digitPwdError"
+              errorTip="再次输入提款密码-两次输入不一致"
+            ></custom-input>
+          </view>
+          <view class="tips">
+            <view class="title fz12"> Currency</view>
+            <view @click="currencyShow = true" class="form-item">
+              <custom-input
+                title="Please choose Currency"
+                v-model="formData.currency"
+                :disabled="true"
+              >
+                <template v-slot:rightIcon>
+                  <image
+                    mode="widthFix"
+                    class="icon"
+                    :src="downImg"
+                  ></image> </template
+              ></custom-input>
+            </view>
+          </view>
+        </view>
+        <view class="content" v-if="state === 2">
+          <view class="head-title">Enter Information</view>
+          <view class="tips">
+            <view class="title fz12"> Real Name （Required）</view>
+            <custom-input
+              title="Real Name"
+              :required="true"
+              v-model="formData1.name"
+            ></custom-input>
+          </view>
+          <view class="tips">
+            <view class="title fz12"> Email （Required） </view>
+            <custom-input
+              title="Email （Required） "
+              :required="true"
+              v-model="formData1.email"
+            ></custom-input>
+          </view>
+          <view class="tips">
+            <view @click="currencyShow = true" class="line-item form-item">
+              <custom-input
+                title="Line"
+                v-model="formData1.Line"
+                :disabled="true"
+              >
+                <template v-slot:rightIcon>
+                  <image
+                    mode="widthFix"
+                    class="icon"
+                    :src="downImg"
+                  ></image> </template
+              ></custom-input>
+              <common-button class="btn">Add</common-button>
+            </view>
+          </view>
+          <view class="tips">
+            <view class="uni-textarea">
+              <textarea
+                v-model="formData1.exit"
+                placeholder-style="color: #999999;"
+                placeholder="Please describe your methods of promotion(optional)"
+              />
+            </view>
+          </view>
+          <view class="tips">
+            <view class="tips-select">
+              <image
+                class="select-icon"
+                @click="formData1.Agreement = !formData1.Agreement"
+                :src="formData1.Agreement ? checkedImg : notCheckedImg"
+              ></image>
+              <view class="agreement fz14"
+                >I am at least 18 years of age and I have read the terms &
+                conditions.<span>Account Opening Agreement</span></view
+              >
+            </view>
+          </view>
+        </view>
       </view>
     </view>
+    <common-popup
+      size="lg"
+      :duration="500"
+      :show.sync="currencyShow"
+      title="Select Currency"
+    >
+      <view class="currency-wrap">
+        <view
+          @click="handleSetCurrency(child, i)"
+          class="currency-item fz15"
+          v-for="(child, i) in currencyColumns"
+          :key="i"
+          :class="currencyIndex == i ? 'active' : ''"
+        >
+          <image
+            class="currency-icon"
+            mode="widthFix"
+            :src="child.icon"
+          ></image>
+          <view class="currency-content"
+            ><view> {{ child.name }}</view>
+            <view class="currency-tip fz13">({{ child.code }})</view></view
+          >
+          <image
+            class="selected-icon"
+            mode="widthFix"
+            v-if="currencyIndex == i"
+            :src="selectedImg"
+          />
+        </view>
+      </view>
+    </common-popup>
     <view class="btn">
-      <common-button @click="handleCopy" :disabled="isDisabled"
-        >Next</common-button
-      >
+      <common-button @click="handleNext" :disabled="isDisabled">{{
+        state == 2 ? "Create Account" : "Next"
+      }}</common-button>
     </view>
   </view>
 </template>
 
 <script>
+import { requestCurrencyList } from "../../../../../api/app";
+import customInput from "../../../../../component/custom-input/custom-input.vue";
+const notCheckedImg = require("../../../../../static/img/checkbox/not_select.png");
+const checkedImg = require("../../../../../static/img/checkbox/select.png");
+const selectedImg = require("../../../../../static/img/checkbox/selected.png");
+const downImg = require("../../../../../static/img/common/downArrow.png");
 export default {
+  components: { customInput },
   data() {
     return {
+      currencyColumns: [],
+      currencyShow: false,
       state: 0,
-      formData: {
+      formData0: {
         number: "",
         code: "",
       },
+      formData: {
+        account: "",
+        password: "",
+        confirmPwd: "",
+        currency: "",
+        confirmDrawPwd: "",
+        digitPassword: "",
+      },
+      formData1: {
+        name: "",
+        email: "",
+        exit: "",
+        Line: "",
+        Agreement: false,
+      },
+      tipData: {
+        tip1flag: null,
+        tip2flag: null,
+        tip3flag: null,
+      },
+      tipDataL: 0,
+      currencyIndex: "",
+      extraShow: false,
+      newPasswordError: false,
       isDisabled: true,
+      checkedImg: checkedImg,
+      selectedImg: selectedImg,
+      notCheckedImg: notCheckedImg,
+      confirmPwdError: false,
+      digitError: false,
+      digitPwdError: false,
+      downImg: downImg,
     };
   },
+  mounted() {
+    const { language } = uni.getSystemInfoSync();
+    requestCurrencyList({ lang: language.replace("-", "_") }).then((res) => {
+      const { code, data } = res;
+      if (code != 200) return;
+      this.currencyColumns = data;
+    });
+  },
   watch: {
+    formData0: {
+      handler(newVal) {
+        this.handleCommonBtnDisabled(newVal);
+      },
+      immediate: true,
+      deep: true,
+    },
     formData: {
       handler(newVal) {
-        const state = Object.values(newVal).every((v) => v !== "");
-        this.isDisabled = !state;
+        this.handleCommonBtnDisabled(newVal);
+
+        if (newVal.password.length >= 8) {
+          this.tipData.tip1flag = true;
+        } else {
+          this.tipData.tip1flag = false;
+        }
+        /* 只有英文和数字，没有特殊符号 */
+        const reg1 = /^[a-zA-Z0-9]+$/;
+        if (reg1.test(newVal.password) && newVal.password.length > 1) {
+          this.tipData.tip2flag = true;
+        } else {
+          this.tipData.tip2flag = false;
+        }
+        /* 至少包含三个不同字符 */
+        if (newVal.password.length >= 3) {
+          let set = new Set(newVal.password);
+          if (set.size >= 3) {
+            this.tipData.tip3flag = true;
+          } else {
+            this.tipData.tip3flag = false;
+          }
+        } else {
+          this.tipData.tip3flag = false;
+        }
+        /* 顺序数字是否超过五位 */
+        if (newVal.password.length >= 5) {
+          let flag = this.hasConsecutiveChars(newVal.password);
+          this.newPasswordError = flag;
+        }
+
+        if (
+          newVal.confirmPwd &&
+          newVal.password &&
+          newVal.confirmPwd.length > 2
+        ) {
+          if (newVal.confirmPwd != newVal.password) {
+            this.confirmPwdError = true;
+          } else {
+            this.confirmPwdError = false;
+          }
+        }
+        // 提款密码 只能是数字
+        const reg2 = /^[0-9]+$/;
+        if (newVal.digitPassword.length > 1) {
+          this.digitError =
+            !reg2.test(newVal.digitPassword) || newVal.digitPassword.length < 6;
+        }
+        // 提款密码 是否一致
+        if (newVal.confirmDrawPwd.length > 1) {
+          this.digitPwdError = newVal.digitPassword != newVal.confirmDrawPwd;
+        }
+      },
+      immediate: true,
+      deep: true,
+    },
+    formData1: {
+      handler(newVal) {
+        this.handleCommonBtnDisabled(newVal);
       },
       immediate: true,
       deep: true,
     },
   },
   methods: {
+    handleCommonBtnDisabled(payload) {
+      const state = Object.values(payload).every((v) => v !== false);
+      this.isDisabled = !state;
+    },
+    handleSetCurrency(payload, index) {
+      this.currencyIndex = index;
+      this.formData.currency = payload.code;
+      this.currencyShow = false;
+    },
+    inputFocus() {
+      this.extraShow = true;
+    },
+    inputBlur() {
+      this.extraShow = false;
+    },
+    hasConsecutiveChars(str) {
+      const regex = /([a-zA-Z0-9]){5,}/g;
+      const matches = str.match(regex);
+      if (matches) {
+        for (let i = 0; i < matches.length; i++) {
+          const match = matches[i];
+          for (let j = 0; j < match.length - 4; j++) {
+            if (match.charCodeAt(j + 4) - match.charCodeAt(j) === 4) {
+              return true;
+            }
+          }
+        }
+      }
+      return false;
+    },
     handleSendCode() {},
-    handleCopy() {
-      this.state += 1;
-      console.log(this.formData);
+    handleNext() {
+      if (this.state == 2) {
+        const list = {
+          ...this.formData,
+          ...this.formData0,
+          ...this.formData1,
+        };
+        console.log(list);
+      } else {
+        this.state += 1;
+      }
     },
   },
 };
@@ -115,9 +475,74 @@ export default {
         border-radius: 16upx;
         background: $uni-bg-color;
         padding: 32upx;
+        .head-title {
+          line-height: 40upx;
+          font-weight: 400;
+          margin-bottom: 40upx;
+        }
         .tips {
+          .uni-textarea {
+            border: 1upx solid $uni-color-ccc;
+            border-radius: 16upx;
+            box-sizing: border-box;
+            padding: 28upx;
+            /deep/ .uni-textarea-placeholder {
+              box-sizing: border-box;
+              width: 550upx;
+            }
+          }
+          .tips-select {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            .select-icon {
+              width: 44upx;
+              height: 44upx;
+              margin-right: 24upx;
+            }
+            .agreement {
+              width: 538upx;
+              color: $uni-text-color-grey;
+              line-height: 36upx;
+              font-weight: 400;
+              span {
+                color: $uni-color-primary;
+              }
+            }
+          }
+
           &:nth-of-type(2n + 1) {
             margin-bottom: 40upx;
+          }
+          .line-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            .input-container {
+              width: 380upx;
+            }
+            .btn {
+              width: 202upx;
+              height: 92upx;
+              margin-bottom: 30upx;
+            }
+          }
+          .form-item {
+            .icon {
+              width: 24upx;
+            }
+          }
+
+          .input-container {
+            /deep/ .input-warp {
+              height: 92upx;
+              border-radius: 16upx;
+              .icon-wrap {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+              }
+            }
           }
           .title {
             line-height: 36upx;
@@ -134,11 +559,11 @@ export default {
             align-items: center;
             height: 92upx;
             border-radius: 16upx;
-            border: 1upx solid #cccccc;
+            border: 1upx solid $uni-color-ccc;
             .input {
               width: 450upx;
               height: 40upx;
-              border-left: 2upx solid #cccccc;
+              border-left: 2upx solid $uni-color-ccc;
               box-sizing: border-box;
               padding: 0 23upx;
             }
