@@ -1,32 +1,44 @@
 <template>
   <view class="page-wrap">
-    <custom-navbar title="个人信息" :isGoBack="false" :isNotice="true"> </custom-navbar>
+    <custom-navbar title="Profile" :isGoBack="false" :isNotice="true"> </custom-navbar>
     <view class="card-wrap">
-      <view @click="handleNavToAvatar" class="card-item">
-        <view class="card-l fz14">头像</view>
+      <view @click="handleNavToAvatar" class="card-item spe">
+        <view class="card-l fz14">Avatar</view>
         <view class="card-r fz14">
-          <image v-if="userInfo.avatar" :src="userInfo.avatar" class="avatar" />
-          <view v-else class="avatar">{{ userInfo.loginName.charAt(0) }}</view>
+          <view class="avatar_wrap">
+            <image v-if="userInfo.avatar" :src="userInfo.avatar" class="avatar" />
+            <view v-else class="avatar">{{ userInfo.loginName.charAt(0) }}</view>
+            <image class="edit_icon" src="../../../../../static/img/common/edit.png"></image
+          ></view>
         </view>
       </view>
       <picker @change="handleSelectSex" v-model="sex" :range="sexColumns">
         <view class="card-item border-item">
-          <view class="card-l fz14">性别</view>
-          <view class="card-r fz14">{{ userInfo.sex }}</view>
+          <view class="card-l fz14">Gender</view>
+          <view class="card-r fz14">
+            {{ userInfo.sex }}
+            <image src="../../../../../static/img/mine/arrow-r.png"></image>
+          </view>
         </view>
       </picker>
       <view class="card-item" @click="nameModalShow = true">
-        <view class="card-l fz14">姓名</view>
+        <view class="card-l fz14">Name</view>
         <view class="card-r fz14">
-          <view v-if="userInfo.username">{{ userInfo.username }}</view>
-          <view v-else class="name">未设置</view>
+          <view>
+            <view v-if="userInfo.username">{{ userInfo.username }}</view>
+            <view v-else>Not Set</view></view
+          >
+          <image src="../../../../../static/img/mine/arrow-r.png"></image>
         </view>
       </view>
       <view class="card-item border-item" @click="handleNavToSetName">
-        <view class="card-l fz14">昵称</view>
+        <view class="card-l fz14">Nickname</view>
         <view class="card-r fz14">
-          <view v-if="userInfo.nickname">{{ userInfo.nickname }}</view>
-          <view v-else class="name">未设置</view>
+          <view>
+            <view v-if="userInfo.nickname">{{ userInfo.nickname }}</view>
+            <view v-else>Not Set</view></view
+          >
+          <image src="../../../../../static/img/mine/arrow-r.png"></image>
         </view>
       </view>
       <picker
@@ -38,10 +50,13 @@
         :disabled="!!userInfo.birthday"
       >
         <view class="card-item">
-          <view class="card-l fz14">生日</view>
+          <view class="card-l fz14">Birthday</view>
           <view class="card-r fz14">
-            <view v-if="userInfo.birthday">已完善</view>
-            <view v-else class="name">未设置</view>
+            <view>
+              <view v-if="userInfo.birthday">Setted</view>
+              <view v-else class="name">Not Set</view></view
+            >
+            <image src="../../../../../static/img/mine/arrow-r.png"></image>
           </view>
         </view>
       </picker>
@@ -176,46 +191,71 @@ export default {
   .card-wrap {
     display: flex;
     flex-direction: column;
-    border-radius: 40upx;
-    padding: 0 20upx;
+    border-radius: 16upx;
+    padding: 32upx;
     background-color: $uni-bg-color;
-    margin: 20upx;
+    margin: 0 40upx;
+    margin-top: 32upx;
     .card-item {
-      padding: 30upx 0;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 50upx;
-      border-bottom: 2upx solid rgba(221, 221, 211, 1);
+      align-items: flex-start;
+      border-bottom: 1upx solid #f3f3f3;
+      padding: 30upx 0;
+      flex-direction: column;
       .card-l {
-        margin-left: 20upx;
+        color: $uni-text-color-grey;
       }
       .card-r {
-        margin-right: 40upx;
         display: flex;
         align-items: center;
-        justify-content: center;
-        .avatar {
-          height: 50upx;
-          width: 50upx;
-          border-radius: 50upx;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background-color: $uni-color-primary;
-          color: white;
-          font-size: 40upx;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 16upx;
+        .avatar_wrap {
+          position: relative;
+          .avatar {
+            height: 80upx;
+            width: 80upx;
+            border-radius: 80upx;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: $uni-color-primary;
+            color: white;
+            font-size: 40upx;
+            position: relative;
+          }
         }
-        .name {
-          color: $uni-color-primary;
+
+        .edit_icon {
+          height: 32upx;
+          width: 32upx;
+          position: absolute;
+          right: 0;
+          bottom: 0;
+        }
+        image {
+          width: 24upx;
+          height: 24upx;
+        }
+      }
+      &.spe {
+        padding-top: 0;
+        .card-l {
+          color: $uni-text-color;
+          margin-bottom: 20upx;
+        }
+        .card-r {
+          margin-top: 0;
         }
       }
     }
+
     .card-item:last-of-type {
       border: none;
     }
     .border-item {
-      border-bottom: 2upx solid rgba(221, 221, 211, 1) !important;
+      border-bottom: 1upx solid #f3f3f3 !important;
     }
   }
 }
