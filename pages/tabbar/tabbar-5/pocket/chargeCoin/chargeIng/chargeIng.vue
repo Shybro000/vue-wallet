@@ -1,9 +1,7 @@
 <template>
   <view class="page-wrap">
     <common-statusbar></common-statusbar>
-    <custom-navbar title="充值进行中" :isGoBack="false" :isNotice="true">
-
-    </custom-navbar>
+    <custom-navbar title="充值进行中" :isGoBack="false" :isNotice="true"> </custom-navbar>
     <view class="coins-wrap">
       <view class="title fz14 fw">打开并登录交易网站，复制充值讯息，完成转账</view>
       <view class="charge-wrap">
@@ -78,9 +76,7 @@
 </template>
 
 <script>
-import customSkeleton from "../../../../../../component/custom-skeleton/custom-skeleton.vue";
 export default {
-  components: { customSkeleton },
   data() {
     return {
       isLoading: true,
@@ -119,7 +115,6 @@ export default {
   display: flex;
   flex-direction: column;
   padding-bottom: 250upx;
-
 
   .coins-wrap {
     margin: 20upx;

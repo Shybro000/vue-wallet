@@ -30,8 +30,8 @@
     </view>
     <view class="activity-content">
       <view class="content-body" v-if="mobileList.length == 0">
-        <view :class="['icon','my-skeleton' ]"></view>
-        <view :class="['content-footer', ]">
+        <view :class="['icon', 'my-skeleton']"></view>
+        <view :class="['content-footer']">
           <view class="value">
             <view :class="['tips fz20', 'my-skeleton']"></view>
             <view :class="['title fz13', 'my-skeleton']"></view>
@@ -96,7 +96,7 @@ export default {
       moveLength: 0,
       timeZone: 0,
       mobileList: [
-      {
+        {
           currency: "nVND",
           forever: true,
           gameType: -1,
@@ -186,11 +186,6 @@ export default {
 <style lang="scss">
 .page-wrap {
   .nav-img {
-    width: 60upx;
-    height: 60upx;
-    image {
-      width: 100%;
-    }
   }
   .activity-header {
     overflow-x: auto;
@@ -261,7 +256,6 @@ export default {
         background-position: 50%;
         background-size: auto 100%;
       }
-     
     }
     .content-footer {
       width: 100%;

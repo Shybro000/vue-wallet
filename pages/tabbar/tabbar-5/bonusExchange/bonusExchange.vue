@@ -8,9 +8,6 @@
       <view class="top-tip">
         <view class="percent-warp fz14">
           目前红利与
-          <!-- <view class="coin cpr fz14"
-            >{{ currentCoin.currencyName }}{{ currentCoin.currencyCode ? `(${currentCoin.currencyCode})` : "" }}
-          </view> -->
           <view class="coin cpr fz14">{{ currentCoin.currencyName }} </view>
           的兑换比例为
         </view>
@@ -68,9 +65,7 @@ import {
   requestCheckBonus,
   requestExchangeBonus,
 } from "../../../../api/bonus.js";
-import commonButton from "../../../../component/common-button/common-button.vue";
 export default {
-  components: { commonButton },
   data() {
     return {
       percentArray: [100, 500, 1000, 5000, 10000, 50000],

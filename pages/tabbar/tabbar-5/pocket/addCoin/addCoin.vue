@@ -1,8 +1,7 @@
 <template>
-  <view v-loading="isLoading" class="page-wrap">
+  <view class="page-wrap">
     <common-statusbar></common-statusbar>
-    <custom-navbar title="新增币种" :isGoBack="false" :isNotice="true">
-    </custom-navbar>
+    <custom-navbar title="新增币种" :isGoBack="false" :isNotice="true"> </custom-navbar>
     <view class="search-wrap">
       <view class="search-content">
         <image

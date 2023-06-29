@@ -1,6 +1,13 @@
 <template>
-  <view class="page-wrap" :style="theme">
-    <custom-navbar :transparent="istrans" title="Me" :isGoBack="false" isFixed :isLeft="false">
+  <view class="page-wrap" :style="theme" v-if="loaded">
+    <custom-navbar
+      :transparent="istrans"
+      title="Me"
+      :titleBack="true"
+      :isGoBack="false"
+      isFixed
+      :isLeft="false"
+    >
       <template v-slot:leftTemp>
         <view @click="onClickLeft" class="nav-img">
           <image
@@ -111,7 +118,6 @@
           <view class="coins-wrap" :class="coinsShow ? 'active' : ''">
             <transition-group v-if="coinList.length != 0">
               <view
-                v-loading="loading && loadingIndex == i"
                 @click="handleSetCoin(child, i)"
                 class="coins-item"
                 v-for="(child, i) in filterList"
@@ -290,6 +296,7 @@ export default {
   },
 onShow(){
   uni.hideTabBar();
+  if(!this.loaded)return;
   if(!this.userInfo.id) return
   this.handleRequestMesCount();
   this.handleRequestCoinList();
@@ -332,6 +339,9 @@ onPageScroll(e) {
 // },
   mounted() {},
   computed: {
+     loaded() {
+      return this.$store.state.app.loaded;
+    },
     userInfo() {
       return this.$store.state.user.userInfo;
     },
@@ -529,8 +539,6 @@ onPageScroll(e) {
     align-items: center;
     justify-content: center;
     image {
-      width: 44upx;
-      height: 44upx;
       transition: linear all 0.2s;
     }
     .mesCount {
@@ -815,8 +823,8 @@ onPageScroll(e) {
               }
             }
             &.active {
-              background-color: rgba(25,116,254,0.08);;
-              border: 0.5px solid rgba(25,116,254,0.30);
+              background-color: rgba(25, 116, 254, 0.08);
+              border: 0.5px solid rgba(25, 116, 254, 0.3);
               box-sizing: border-box;
               // color: white;
               .tip-top-tips {
@@ -824,7 +832,7 @@ onPageScroll(e) {
               }
             }
           }
-          .coins-item:last-of-type{
+          .coins-item:last-of-type {
             margin-bottom: 0;
           }
           &.active {

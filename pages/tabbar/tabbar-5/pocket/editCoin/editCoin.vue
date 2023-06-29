@@ -6,7 +6,7 @@
       </template>
     </custom-navbar>
     <view class="coins-wrap">
-      <view class="coins-list" v-loading="isLoading">
+      <view class="coins-list">
         <view class="coins-list-item activeCoin">
           <view class="item-l">
             <view class="del"></view>
@@ -79,12 +79,8 @@ import {
   requestOrdinalWallet,
 } from "../../../../../api/pocket.js";
 // import draggable from "vuedraggable";
-import BasicDrag from "../../../../../component/basic-drag/index.vue";
 
 export default {
-  components: {
-    BasicDrag,
-  },
   data() {
     return {
       coinList: [],

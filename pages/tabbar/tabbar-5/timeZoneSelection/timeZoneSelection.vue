@@ -83,9 +83,7 @@
 
 <script>
 import { requestSetTimezone, requestTimezoneList } from "../../../../api/app";
-import customSkeleton from "../../../../component/custom-skeleton/custom-skeleton.vue";
 export default {
-  components: { customSkeleton },
   data() {
     return {
       list: [],

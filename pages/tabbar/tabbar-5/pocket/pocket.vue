@@ -30,7 +30,7 @@
             :chartData="chartData"
           />
         </view>
-        <view class="tips-wrap" v-if="coinList.length>0">
+        <view class="tips-wrap" v-if="coinList.length > 0">
           <view class="tips-item">
             <view class="tips-top">
               <image :src="coinList[0].icon"></image>
@@ -127,9 +127,7 @@
       </template>
       <template v-slot:footer>
         <view class="modal-footer-btn-wrap">
-          <view v-loading="isLoading" @click="handleSetCoin" class="modal-footer-btn fz17"
-            >确定</view
-          >
+          <view @click="handleSetCoin" class="modal-footer-btn fz17">确定</view>
           <view @click="modalShow = false" class="modal-footer-btn op fz17">取消</view>
         </view>
       </template>

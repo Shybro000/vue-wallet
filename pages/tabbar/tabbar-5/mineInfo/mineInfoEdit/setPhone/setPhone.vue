@@ -99,9 +99,7 @@
 
 <script>
 import { requestCountryCode, requestPhoneCode } from "../../../../../../api/app.js";
-import commonPopup from "../../../../../../component/common-popup/common-popup.vue";
 export default {
-  components: { commonPopup },
   data() {
     return {
       countryList: [

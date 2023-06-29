@@ -96,17 +96,11 @@ export default {
 <style lang="scss">
 .page-wrap {
   .nav-img {
-    width: 55upx;
-    height: 55upx;
     background-color: rgba(238, 238, 238, 1);
     border-radius: 50upx;
     display: flex;
     align-items: center;
     justify-content: center;
-    image {
-      width: 40upx;
-      height: 40upx;
-    }
   }
   .currency-wrap {
     display: flex;

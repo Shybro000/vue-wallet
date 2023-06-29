@@ -157,12 +157,9 @@ import {
   requestVIPLevel,
   requestGeTReward,
 } from "../../../../api/vip.js";
-import commonLine from "../../../../component/common-line/common-line.vue";
 let unclaimed_gift = require("../../../../static/img/common/unclaimed_gift.png");
 let unclaimed_coin = require("../../../../static/img/common/unclaimed_coin.png");
-
 export default {
-  components: { commonLine },
   data() {
     return {
       coinImg: unclaimed_coin,

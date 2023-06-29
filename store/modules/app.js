@@ -5,6 +5,7 @@ const state = {
   downloadShow: true,
   messagePayload: {},
   tabHotList: [{ hot: false }, { hot: false }, { hot: false }, { hot: false }, { hot: false }],
+  loaded: false,
 };
 
 const mutations = {
@@ -25,6 +26,9 @@ const mutations = {
   },
   SET_TABHOT_LIST: (state, tabHotList) => {
     state.tabHotList = tabHotList;
+  },
+  SET_LOADED: (state, loaded) => {
+    state.loaded = loaded;
   },
 };
 

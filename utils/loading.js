@@ -1,5 +1,5 @@
 import Vue from "vue";
-import loading from "../component/common-loading/common-loading.vue";
+import loading from "../components/common-loading/common-loading.vue";
 
 const LoadingComponents = Vue.extend(loading);
 

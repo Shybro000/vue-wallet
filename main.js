@@ -5,24 +5,24 @@ import i18n from "./locale/index";
 import _ from "lodash";
 import { router, RouterMount } from "./router.js";
 import { uniStorage } from "./utils/storage.js";
-import loading from "./utils/loading.js";
 import "./utils/helper.js";
 
 Vue.use(router);
 
-import customNavbar from "./component/custom-navbar/custom-navbar.vue";
-import customDivider from "./component/custom-divider/custom-divider.vue";
-import customTabbar from "./component/custom-tabbar/custom-tabbar.nvue";
-import commonFooter from "./component/common-footer/common-footer.vue";
-import customSkeleton from "./component/custom-skeleton/custom-skeleton.vue";
-import commonStatusbar from "./component/common-statusbar/common-statusbar.vue";
-import commonModal from "./component/common-modal/common-modal.vue";
-import customInput from "./component/custom-input/custom-input.vue";
-import commonLine from "./component/common-line/common-line.vue";
-import commonPopup from "./component/common-popup/common-popup.vue";
-import commonButton from "./component/common-button/common-button.vue";
-import commonScroll from "./component/common-scroll/common-scroll.nvue";
-import commonBottomPopup from "./component/common-bottomPopup/common-bottomPopup.vue";
+import customNavbar from "./components/custom-navbar/custom-navbar.vue";
+import customDivider from "./components/custom-divider/custom-divider.vue";
+import customTabbar from "./components/custom-tabbar/custom-tabbar.vue";
+import commonFooter from "./components/common-footer/common-footer.vue";
+import customSkeleton from "./components/custom-skeleton/custom-skeleton.vue";
+import commonStatusbar from "./components/common-statusbar/common-statusbar.vue";
+import commonModal from "./components/common-modal/common-modal.vue";
+import customInput from "./components/custom-input/custom-input.vue";
+import commonLine from "./components/common-line/common-line.vue";
+import commonPopup from "./components/common-popup/common-popup.vue";
+import commonButton from "./components/common-button/common-button.vue";
+import commonScroll from "./components/common-scroll/common-scroll.nvue";
+import commonBottomPopup from "./components/common-bottomPopup/common-bottomPopup.vue";
+import commonLoading from "./components/common-loading/common-loading.vue";
 
 Vue.prototype.$_ = _;
 
@@ -41,7 +41,7 @@ Vue.component("common-popup", commonPopup);
 Vue.component("common-button", commonButton);
 Vue.component("common-scroll", commonScroll);
 Vue.component("common-bottom-popup", commonBottomPopup);
-Vue.directive("loading", loading);
+Vue.component("common-loading", commonLoading);
 
 App.mpType = "app";
 const app = new Vue({

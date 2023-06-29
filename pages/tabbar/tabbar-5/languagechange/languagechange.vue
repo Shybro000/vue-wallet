@@ -16,10 +16,7 @@
 
 <script>
 import { requestLanguageList, requestSetLanguage } from "../../../../api/app";
-import CustomSkeleton from "../../../../component/custom-skeleton/custom-skeleton.vue";
 export default {
-  components: { CustomSkeleton },
-
   data() {
     return {
       list: [],
@@ -28,8 +25,8 @@ export default {
     };
   },
   mounted() {
-    let {language} = uni.getSystemInfoSync();
-    if (!this.$store.state.user.userInfo.language) this.defaultSelect = language.replace('-','_');
+    let { language } = uni.getSystemInfoSync();
+    if (!this.$store.state.user.userInfo.language) this.defaultSelect = language.replace("-", "_");
     requestLanguageList().then((res) => {
       const { code } = res;
       if (code != 200) return;

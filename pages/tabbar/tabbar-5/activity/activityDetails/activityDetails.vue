@@ -27,12 +27,5 @@ export default {
 
 <style lang="scss">
 .page-wrap {
-  .nav-img {
-    width: 60upx;
-    height: 60upx;
-    image {
-      width: 100%;
-    }
-  }
 }
 </style>

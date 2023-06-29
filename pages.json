@@ -273,26 +273,27 @@
     }
   ],
   "tabBar": {
+    "display": "none",
     "list": [
       {
         "pagePath": "pages/tabbar/tabbar-1/tabbar-1",
-        "text": "tabbar1"
+        "text": ""
       },
       {
         "pagePath": "pages/tabbar/tabbar-2/tabbar-2",
-        "text": "tabbar2"
+        "text": ""
       },
       {
         "pagePath": "pages/tabbar/tabbar-3/tabbar-3",
-        "text": "tabbar3"
+        "text": ""
       },
       {
         "pagePath": "pages/tabbar/tabbar-4/tabbar-4",
-        "text": "tabbar4"
+        "text": ""
       },
       {
         "pagePath": "pages/tabbar/tabbar-5/tabbar-5",
-        "text": "tabbar5"
+        "text": ""
       }
     ]
   },
@@ -306,9 +307,10 @@
       "titleNView": false,
       "scrollIndicator": false,
       "bounce": "none",
+      "background": "#F7F7F7;",
       "pullToRefresh": {
         "style": "circle",
-        "color": "#C90F07"
+        "color": "#1974fe"
       }
     }
   }
