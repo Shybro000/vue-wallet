@@ -58,20 +58,16 @@
         <!-- 选择语言类型 -->
         <view
           :class="[
-            'List-Item',
+            'List-Item fz12',
             `bg-${StyleType}`,
-            activeId == item.id || activeId == item.code ? 'press' : '',
+            activeId == item.id || activeId == item.code ? 'press active' : '',
           ]"
           @click="handleActive(item)"
           v-if="commonType == 'Select'"
         >
-          <image class="leftImg" :lazy-load="true" :src="item.icon"></image>
+          <image class="leftImg" :lazy-load="true" mode="widthFix" :src="item.icon"></image>
           <view class="title">{{ item.name }}</view>
-          <checkbox
-            v-if="isCheckbox"
-            :value="item.value"
-            :checked="activeId == item.id || activeId == item.code"
-          />
+          <image v-if="activeId == item.id || activeId == item.code" src='../../static/img/checkbox/selected.png' class="select-icon" mode="widthFix"/>
           <view v-if="!isCheckbox">
             {{ item.value }}
           </view>
@@ -247,23 +243,29 @@ export default {
 
 // 选择语言类型
 .List-Item {
-  padding: 36upx 30upx;
-  font-size: 28upx;
-  border-bottom: 2upx solid rgb(229, 231, 235);
+  padding: 24upx 28upx;
+  border-radius:16upx;
+  background:#fafafa;
+  margin-bottom:24upx;
+
   .leftImg {
-    padding-right: 32upx;
+    width: 40upx;
     height: 40upx;
-    width: 60upx;
+    padding-right: 20upx;
+  }
+  .select-icon{
+     width: 28upx;
+    height: 28upx;
   }
   .title {
     flex: 1 1 0%;
-    font-size: 28upx;
     box-sizing: border-box;
   }
 }
-.bg-primary {
-  background-color: #fff;
-}
+  .active{
+      background-color: $uni-bg-color-div;
+
+  }
 uni-checkbox :last-child {
   border: none;
 }

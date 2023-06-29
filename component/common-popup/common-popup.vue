@@ -109,6 +109,7 @@ export default {
     padding-top: 30upx;
     box-shadow: rgba(0, 0, 0, 0.3) 0px -4upx 32upx;
     overflow: hidden;
+    padding-bottom: 50upx;
     &.lg {
       max-height: 70vh;
 

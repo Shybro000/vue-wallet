@@ -32,7 +32,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .button-wrap {
   width: 100%;
   height: 100upx;

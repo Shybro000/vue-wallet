@@ -170,7 +170,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   position: relative;
   .timeZone-search {

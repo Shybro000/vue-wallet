@@ -506,7 +506,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   .result-header {
     background: #fff;

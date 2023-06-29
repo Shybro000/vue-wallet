@@ -79,7 +79,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   .league-content {
     background-color: $uni-bg-color;

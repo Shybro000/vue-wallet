@@ -82,7 +82,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   width: 100%;
   display: flex;

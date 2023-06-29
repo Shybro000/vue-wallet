@@ -1,21 +1,49 @@
 <template>
   <view class="page-wrap">
-    <custom-navbar :title="$t('mine.addAddress')"> </custom-navbar>
-    <view class="add-content">
-      <view @click="currencyShow = true" class="form-item">
-        <custom-input title="币种" v-model="formData.currency" :disabled="true">
-          <template v-slot:rightIcon>
-            <image
-              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTUgNy43OTdMOS45ODQgMTMgNSA3Ljc5N2wuNzAyLS43OTMgNC4yODUgNC40NzNMMTQuMzAxIDd6IiBmaWxsPSIjMzMzIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4="
-            ></image> </template
-        ></custom-input>
+    <view class="body">
+      <custom-navbar :title="$t('mine.addAddress')"> </custom-navbar>
+      <view class="add-content">
+        <view @click="currencyShow = true" class="form-item">
+          <view class="title fz12"> Currency </view>
+
+          <custom-input
+            title="Please choose"
+            v-model="formData.currency"
+            :disabled="true"
+          >
+            <template v-slot:rightIcon>
+              <image
+                class="downArrow"
+                mode="widthFIx"
+                :src="downArrow"
+              ></image> </template
+          ></custom-input>
+        </view>
+        <view class="form-item">
+          <view class="title fz12"> Nickname </view>
+
+          <custom-input
+            title="Nickname"
+            v-model="formData.alias"
+          ></custom-input>
+        </view>
+        <view class="form-item">
+          <view class="title fz12"> Address </view>
+          <custom-input title="Please enter" v-model="formData.address">
+            <template v-slot:rightIcon>
+              <view class="right-icon">
+                <image mode="widthFIx" @click="handleCopy" :src="copy"></image>
+                <image mode="widthFIx" @click="handleScan" :src="scan"></image>
+              </view>
+            </template>
+          </custom-input>
+        </view>
       </view>
-      <custom-input title="币名" v-model="formData.alias"></custom-input>
-      <custom-input title="地址" v-model="formData.address"></custom-input>
-      <common-line></common-line>
-      <view class="btn">
-        <common-button :disabled="isDisabled" @click="handleAddress">确定</common-button>
-      </view>
+    </view>
+    <view class="btn">
+      <common-button :disabled="isDisabled" @click="handleAddress"
+        >确定</common-button
+      >
     </view>
     <common-modal
       :type="addState ? 'success' : 'sign'"
@@ -45,7 +73,11 @@
           :key="i"
           :class="currencyIndex == i ? 'active' : ''"
         >
-          <image class="currency-icon" mode="widthFix" :src="child.icon"></image>
+          <image
+            class="currency-icon"
+            mode="widthFix"
+            :src="child.icon"
+          ></image>
           <view class="currency-content"
             ><view> {{ child.name }}</view>
             <view class="currency-tip fz13">({{ child.code }})</view></view
@@ -65,6 +97,11 @@
 <script>
 import { requestCurrencyList } from "../../../../../api/app";
 import { requestAddWithDrawAddress } from "../../../../../api/user";
+const downArrow = require("../../../../../static/img/common/downArrow.png");
+const copy = require("../../../../../static/img/common/copy.png");
+const scan = require("../../../../../static/img/common/scan.png");
+const selectedImg = require("../../../../../static/img/checkbox/selected.png");
+
 export default {
   data() {
     return {
@@ -80,11 +117,15 @@ export default {
       commonModalShow: false,
       addState: false,
       title: "",
+      downArrow: downArrow,
+      copy: copy,
+      scan: scan,
+      selectedImg: selectedImg,
     };
   },
   mounted() {
     const { language } = uni.getSystemInfoSync();
-    requestCurrencyList({ lang: language.replace("-", "_") }).then((res) => {
+    requestCurrencyList({ lang: 'zh_CN' }).then((res) => {
       const { code, data } = res;
       if (code != 200) return;
       this.currencyColumns = data;
@@ -112,7 +153,10 @@ export default {
       this.currencyShow = false;
     },
     handleAddress() {
-      requestAddWithDrawAddress({ ...this.formData, userId: this.userInfo.id }).then((res) => {
+      requestAddWithDrawAddress({
+        ...this.formData,
+        userId: this.userInfo.id,
+      }).then((res) => {
         console.log(res);
         const { code } = res;
 
@@ -125,38 +169,84 @@ export default {
       this.commonModalShow = false;
       this.addState ? uni.navigateBack() : null;
     },
+    handleCopy() {
+      uni.setClipboardData({
+        data: this.formData.address,
+      });
+    },
+    handleScan() {
+      uni.scanCode({
+        onlyFromCamera: true,
+        success: function (res) {
+          if (res.result !== "") {
+            this.formData.address = res.result;
+          }
+        },
+      });
+    },
   },
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 32upx 40upx;
+
   .add-content {
     background: $uni-bg-color;
     padding: 32upx;
     box-sizing: border-box;
+    border-radius: 16upx;
     .form-item {
-      display: flex;
-      align-items: center;
       border-radius: 24upx;
-      /deep/ .input-container {
-        width: 100%;
+      .title {
+        line-height: 36upx;
+        color: $uni-text-color-grey;
+        font-weight: 400;
+        margin-bottom: 20upx;
       }
-      input {
-        font-size: 28upx;
-        outline: none;
-        border: none;
-        height: 112upx;
-        line-height: 112upx;
-        width: 100%;
+      .input-container {
+        /deep/ .input-warp {
+          height: 92upx;
+          border-radius: 16upx;
+          .icon-wrap {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+          }
+        }
       }
-      image {
-        width: 40upx;
-        height: 40upx;
+      .downArrow {
+        width: 24upx;
+        height: 24upx;
       }
+      .right-icon {
+        display: flex;
+        justify-items: flex-start;
+        align-items: center;
+        height: 100%;
+        margin-right: 4upx;
+        & :first-child {
+          margin-right: 24upx;
+        }
+        image {
+          width: 40upx;
+          height: 40upx;
+        }
+      }
+      // input {
+      //   font-size: 28upx;
+      //   outline: none;
+      //   border: none;
+      //   height: 112upx;
+      //   line-height: 112upx;
+      //   width: 100%;
+      // }
     }
   }
-
- 
 }
 </style>

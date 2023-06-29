@@ -960,7 +960,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   padding-top: env(safe-area-inset-top);
 

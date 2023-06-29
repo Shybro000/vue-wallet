@@ -74,7 +74,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   .match-handicap {
     background-color: $uni-bg-color;

@@ -367,7 +367,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   .nav-img {
     width: 60upx;

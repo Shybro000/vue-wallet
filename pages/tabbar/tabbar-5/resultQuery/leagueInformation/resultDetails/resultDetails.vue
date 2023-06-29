@@ -279,7 +279,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   .match-score,
   .match-rule,
