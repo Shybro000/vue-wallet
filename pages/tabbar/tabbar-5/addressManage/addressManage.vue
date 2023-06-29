@@ -2,24 +2,18 @@
   <view class="page-wrap">
     <custom-navbar :title="$t('mine.addressManagement')">
       <template v-slot:rightTemp>
-        <view class="fz14" v-if="Object.keys(addressList).length" @click="handleSetList">{{
-          setState ? "完成" : "编辑"
-        }}</view>
+        <view
+          class="fz14"
+          v-if="Object.keys(addressList).length"
+          @click="handleSetList"
+          >{{ setState ? "完成" : "编辑" }}</view
+        >
       </template>
     </custom-navbar>
     <view class="addManage-header" v-if="!setState">
       <view class="push-address" @click="handleAdd">
-        <image
-          class="icon"
-          mode="widthFix"
-          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAgMmEuNzUuNzUgMCAwMS43NS43NXY2LjVoNi41YS43NS43NSAwIDExMCAxLjVoLTYuNXY2LjVhLjc1Ljc1IDAgMTEtMS41IDB2LTYuNTAxbC02LjUuMDAxYS43NS43NSAwIDExMC0xLjVsNi41LS4wMDFWMi43NUEuNzUuNzUgMCAwMTEwIDJ6IiBmaWxsPSIjMzMzIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L3N2Zz4="
-        ></image>
-        <view class="title">添加提现地址</view>
-        <image
-          class="icon"
-          mode="widthFix"
-          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgNC44MzdMMTIuOTAxIDRsNS45NTYgNS45OThMMTIuOTAxIDE2IDEyIDE1LjE2Mmw1LjEyNS01LjE2M3oiIGZpbGw9IiM5OTkiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg=="
-        ></image>
+        <image class="icon" mode="widthFix" :src="addImg"></image>
+        <view class="title fz14">添加提现地址</view>
       </view>
     </view>
     <view class="address-content">
@@ -31,17 +25,26 @@
         :key="index"
       >
         <view class="address-header">
-          <image class="currency-cion" :src="item[0].currencyIcon" mode="widthFix"></image>
-          <view class="title">
-            共
+          <image
+            class="currency-cion"
+            :src="item[0].currencyIcon"
+            mode="widthFix"
+          ></image>
+          <view class="title fz14">
+            Total
             <span class="count">{{ item.length }}</span>
-            张
+            Card(s)
           </view>
         </view>
         <view class="content" v-for="info in item" :key="info.addressId">
           <span class="tips fz14">{{ info.alias }}</span>
-          <span class="title">{{ info.address }}</span>
-          <view class="footer-set fz14" @click="handleDeleteModal(info)" v-if="setState">删除</view>
+          <span class="title fz12">{{ info.address }}</span>
+          <view
+            class="footer-set fz14"
+            @click="handleDeleteModal(info)"
+            v-if="setState"
+            >Delete</view
+          >
         </view>
       </view>
     </view>
@@ -52,7 +55,9 @@
       <template v-slot:footer>
         <view class="modal-footer-btn-wrap">
           <common-button @click="handleDelete"> 确定 </common-button>
-          <common-button type="text" @click="deleteModal = false"> 取消 </common-button>
+          <common-button type="text" @click="deleteModal = false">
+            取消
+          </common-button>
         </view>
       </template>
     </common-modal>
@@ -70,7 +75,11 @@
 </template>
 
 <script>
-import { requestAddress, requestDeleteWithDrawAddress } from "../../../../api/user";
+import {
+  requestAddress,
+  requestDeleteWithDrawAddress,
+} from "../../../../api/user";
+const addImg = require("../../../../static/img/common/add.png");
 export default {
   data() {
     return {
@@ -82,6 +91,7 @@ export default {
       deleteModal: false,
       params: {},
       commonModalShow: false,
+      addImg: addImg,
     };
   },
   mounted() {},
@@ -95,7 +105,7 @@ export default {
   },
   methods: {
     handleAddressList() {
-      requestAddress({ userId: 104 }).then((res) => {
+      requestAddress({ userId: 100 }).then((res) => {
         this.showSkeleton = false;
         const { code } = res;
         if (code != 200) return;
@@ -136,32 +146,36 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
+  box-sizing: border-box;
+  padding: 0 40upx;
   .addManage-header {
     width: 100%;
-    height: 126upx;
     box-sizing: border-box;
-    padding: 16upx;
+    // padding: 16upx;
+    padding: 24upx 0;
     position: sticky;
     top: 80upx;
     z-index: 10;
-    background: #f2f2f2;
     .push-address {
       width: 100%;
-      height: 100%;
+      height: 120upx;
       background: $uni-bg-color;
+      border-radius: 16upx;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 30upx 24upx;
+      padding: 42upx 32upx;
       box-sizing: border-box;
       .icon {
-        width: 40upx;
-        height: 40upx;
+        width: 32upx;
+        height: 32upx;
       }
       .title {
         flex-grow: 1;
+        font-weight: 400;
+        color: $uni-text-color;
         padding-left: 20upx;
       }
     }
@@ -169,7 +183,6 @@ export default {
   .address-content {
     width: 100%;
     box-sizing: border-box;
-    padding: 16upx 16upx 30upx 16upx;
     .address-list {
       width: 100%;
       min-height: 240upx;
@@ -179,42 +192,50 @@ export default {
         align-items: center;
         margin: 24upx 20upx;
         .title {
-          letter-spacing: 10upx;
+          letter-spacing: 0upx;
+          font-weight: 400;
+          line-height: 40upx;
         }
-        span {
-          font-weight: 600;
-          color: $uni-text-color-mark;
+        .count {
+          margin: 0 6upx;
+          font-weight: 400;
+          color: $uni-color-primary;
         }
         .currency-cion {
-          width: 48upx;
-          height: 48upx;
+          width: 36upx;
+          height: 36upx;
         }
       }
       .content {
         width: 100%;
         box-sizing: border-box;
-        padding: 20upx 32upx 50upx 32upx;
+        padding: 32upx;
         border-radius: 20upx;
         color: $uni-text-color;
         background: $uni-bg-color;
         display: flex;
         flex-direction: column;
-        min-height: 200upx;
+        min-height: 192upx;
         margin-bottom: 16upx;
         position: relative;
         .tips {
           font-weight: 700;
           line-height: 40upx;
+          margin-bottom: 16upx;
         }
         .title {
           word-break: break-all;
           line-height: 48upx;
         }
         .footer-set {
-          padding: 12upx 32upx;
-          color: rgb(76, 158, 234);
-          background-color: rgb(236, 244, 253);
-          border-top-left-radius: 30upx;
+          padding: 8upx 17upx;
+          box-sizing: border-box;
+          height: 56upx;
+          color: #f82643;
+          font-weight: 400;
+          line-height: 40upx;
+          background: #fee9ec;
+          border-radius: 8upx 0 16upx 0;
           position: absolute;
           right: 0;
           bottom: 0;

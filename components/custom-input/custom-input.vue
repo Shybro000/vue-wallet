@@ -4,18 +4,21 @@
       <view v-if="pre" class="search-wrap">
         <image src="../../static/img/common/search.png"></image>
       </view>
-      <view v-if="!pre" class="title fz15" :class="titleFocus ? 'focus' : ''">{{ title }}</view>
+      <!-- <view v-if="!pre" class="title fz15" :class="titleFocus ? 'focus' : ''">{{ title }}</view> -->
       <input
         ref="input"
         :value="value"
         :type="innerType"
         :disabled="disabled"
         :readonly="readonly"
-        :placeholder="pre ? title : ''"
+        :placeholder="title"
+        :required="required"
+        placeholder-class="fz14"
         @change="$emit('change', $event.target.value)"
         @input="$emit('input', $event.target.value)"
         @focus="onfocus"
         @blur="onblur"
+        :maxlength="maxlength"
       />
       <slot name="rightIcon"></slot>
       <view  v-if="eye" class="icon-wrap">
@@ -53,6 +56,9 @@ export default {
     eye: { type: Boolean, default: false },
     pre: { type: Boolean, default: false },
     autofocus: { type: Boolean, default: false },
+    required: { type: Boolean, default: false },
+    maxlength: { type: Number },
+    
   },
   data() {
     return {

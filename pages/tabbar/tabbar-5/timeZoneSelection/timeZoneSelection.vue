@@ -168,7 +168,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   position: relative;
   .timeZone-search {
@@ -273,7 +273,7 @@ export default {
     }
   }
   .isActive {
-    background: rgba(25, 116, 254, 0.08) !important;
+    background: $uni-bg-color-div !important;
     border: 1upx solid rgba(25, 116, 254, 0.3);
     p {
       color: #1974fe !important;

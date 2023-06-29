@@ -23,12 +23,14 @@
 }
 
 /*系统背景色*/
-$uni-page-color:#F7F7F7;
+$uni-page-color: #f7f7f7;
 /* 行为相关颜色 */
 $uni-color-primary: #1974fe;
 $uni-color-success: #4cd964;
 $uni-color-warning: #f0ad4e;
 $uni-color-error: #dd524d;
+$uni-color-fff: #fff;
+$uni-color-ccc: #cccccc;
 
 /* 文字基本颜色 */
 $uni-text-color: #333; //基本色
@@ -45,10 +47,11 @@ $uni-bg-color: #ffffff;
 $uni-bg-color-grey: #f8f8f8;
 $uni-bg-color-hover: #f1f1f1; //点击状态颜色
 $uni-bg-color-mask: rgba(0, 0, 0, 0.4); //遮罩颜色
-$uni-bg-color-gray: rgb(221, 221, 221); //辅助灰色,disabled
-
+$uni-bg-color-gray: #efefef; //辅助灰色,disabled
+$uni-bg-color-div: rgba(25, 116, 254, 0.08);
 /* 边框颜色 */
 $uni-border-color: #c8c7cc;
+$uni-border-color-div: rgba(25, 116, 254, 0.3);
 $uni-border-color-grey: #dddddd; //灰色
 
 /* 尺寸变量 */
@@ -183,8 +186,8 @@ aside {
   display: block;
   line-height: 64upx;
   font-size: 32upx;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
-    "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   color: #2c3e50;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -276,9 +279,9 @@ aside {
 .multiselect--active {
   z-index: 1000 !important;
 }
-.fz10{
-  font-size:20px;
-	zoom:0.5;
+.fz10 {
+  font-size: 20px;
+  zoom: 0.5;
 }
 .fz11 {
   font-size: 22upx;
@@ -1019,7 +1022,11 @@ input[type="number"] {
     top: 0;
     left: 0;
     pointer-events: none;
-    background-image: radial-gradient(circle, $uni-color-primary 10%, white 10.01%);
+    background-image: radial-gradient(
+      circle,
+      $uni-color-primary 10%,
+      white 10.01%
+    );
     background-repeat: no-repeat;
     background-position: 50%;
     transform: scale(10);
@@ -1030,5 +1037,146 @@ input[type="number"] {
     transform: scale(0);
     opacity: 0.7;
     transition: 0s;
+  }
+}
+
+// 弹窗币种
+.currency-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: scroll;
+  .currency-item {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0 40upx 24upx 40upx;
+    height: 88upx;
+    padding: 28upx 24upx;
+    border-radius: 16upx;
+    color: #292929;
+    background-color: #fafafa;
+    transition: linear all 0.1s;
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+    .currency-content{
+      flex: 1;
+      flex-grow: 1;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+
+      .currency-tip {
+        color: rgb(153, 153, 153);
+        margin-left: 10upx;
+      }
+    }
+    .currency-icon {
+      width: 56upx;
+      margin-right: 20upx;
+    }
+    .selected-icon {
+      width: 28upx;
+    }
+    
+    &.active {
+      background-color: $uni-bg-color-div;
+      border: 1upx solid $uni-border-color-div;
+      .currency-tip {
+        margin-left: 10upx;
+      }
+    }
+    .lang-con {
+      height: 56upx;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+
+// 电话弹窗样式
+.search-wrap {
+  width: 100%;
+  padding: 0 50upx;
+  box-sizing: border-box;
+  /deep/ .input-container {
+    margin: 0;
+  }
+}
+.scroll-wrap {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 40upx;
+  flex: 1;
+  .list-anchor {
+    position: fixed;
+    right: 8upx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 999;
+    .anchor-item {
+      padding: 0 10upx;
+      color: rgba(153, 153, 153, 1);
+      margin-bottom: 8upx;
+      // transition: linear all 0.2s;
+      &.active {
+        color: $uni-color-primary;
+      }
+    }
+  }
+  .content-wrap {
+    width: 100%;
+    flex: 1;
+    overflow: scroll;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: 50upx;
+    .list-wrap {
+      padding: 0 30upx 0 40upx;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 70upx;
+      margin-right: 20upx;
+      &.search {
+        margin-bottom: 0;
+      }
+      .list-title {
+        height: 64upx;
+        display: flex;
+        color: rgba(102, 102, 102, 0.6);
+        // justify-content: center;
+        // align-items: center;
+      }
+      .list-item {
+        padding: 0 30upx;
+        color: rgba(102, 102, 102, 1);
+        border-radius: 24upx;
+        display: flex;
+        align-items: center;
+        height: 112upx;
+        &.active {
+          background-color: $uni-bg-color-div;
+          border: 1upx solid $uni-border-color-div;
+        }
+        .icon {
+          width: 64upx;
+          height: 64upx;
+          margin-right: 20upx;
+        }
+        .name {
+          margin-right: 10upx;
+        }
+      }
+    }
+    
   }
 }

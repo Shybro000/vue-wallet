@@ -17,7 +17,6 @@ export default {
   props: {
     color: { type: String, default: "text" },
     type: { type: String, default: "primary" },
-    color: { type: String, default: "text" },
     disabled: { type: Boolean, default: false },
     loading: { type: Boolean, default: false },
   },
@@ -33,7 +32,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .button-wrap {
   width: 100%;
   height: 100upx;
@@ -57,7 +56,11 @@ export default {
     top: 0;
     left: 0;
     pointer-events: none;
-    background-image: radial-gradient(circle, white 10%, rgba(0, 0, 0, 0) 10.01%);
+    background-image: radial-gradient(
+      circle,
+      white 10%,
+      rgba(0, 0, 0, 0) 10.01%
+    );
     background-repeat: no-repeat;
     background-position: 50%;
     transform: scale(10);
@@ -105,8 +108,14 @@ export default {
   color: #fff;
 }
 .button-wrap-text {
-  background-color:$uni-bg-color;
+  background-color: $uni-bg-color;
   border: 2upx solid $uni-border-color-grey;
   color: $uni-text-color-grey;
+}
+.button-wrap-default {
+  background-color: $uni-bg-color;
+  font-weight: 400;
+  color: $uni-text-color;
+  border-radius: 16upx;
 }
 </style>

@@ -93,7 +93,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   .nav-img {
     background-color: rgba(238, 238, 238, 1);

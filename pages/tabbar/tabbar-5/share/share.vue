@@ -409,7 +409,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   .share {
     background: $uni-bg-color;

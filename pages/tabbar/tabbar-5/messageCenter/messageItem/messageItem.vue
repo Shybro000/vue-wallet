@@ -50,7 +50,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .content-item {
   border-radius: 20upx;
   display: flex;

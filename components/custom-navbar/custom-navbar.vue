@@ -97,7 +97,7 @@ export default {
     width: 100%;
     // background-color: #ffffff;
     height: var(--status-bar-height);
-    z-index: 999;
+    z-index: 20;
     min-height: 90upx;
     transition: all linear 0.1s;
     // &.trans {

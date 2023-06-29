@@ -102,7 +102,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .page-wrap {
   min-height: calc(100vh - 196upx);
   display: flex;

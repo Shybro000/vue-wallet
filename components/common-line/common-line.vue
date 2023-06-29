@@ -12,7 +12,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style scoped lang="scss">
 .line-wrap {
   width: 100%;
   height: 2upx;

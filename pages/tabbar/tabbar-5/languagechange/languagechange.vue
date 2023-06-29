@@ -1,16 +1,18 @@
 <template>
   <view class="page-wrap">
     <custom-navbar :title="$t('mine.languageChange')"> </custom-navbar>
-    <view class="page-tips">{{ $t("mine.selectLanguage") }}</view>
-    <custom-skeleton :isDefault="true" :show="showSkeleton"></custom-skeleton>
-    <common-scroll
-      v-if="!showSkeleton"
-      :list="list"
-      @commonFn="handleSelect"
-      :defaultSelect="defaultSelect"
-      :commonType="'Select'"
-    >
-    </common-scroll>
+    <view class="language-content">
+      <view class="page-tips fz12">{{ $t("mine.selectLanguage") }}</view>
+      <custom-skeleton :isDefault="true" :show="showSkeleton"></custom-skeleton>
+      <common-scroll
+        v-if="!showSkeleton"
+        :propList="list"
+        @commonFn="handleSelect"
+        :defaultSelect="defaultSelect"
+        :commonType="'Select'"
+      >
+      </common-scroll>
+    </view>
   </view>
 </template>
 
@@ -26,7 +28,8 @@ export default {
   },
   mounted() {
     let { language } = uni.getSystemInfoSync();
-    if (!this.$store.state.user.userInfo.language) this.defaultSelect = language.replace("-", "_");
+    if (!this.$store.state.user.userInfo.language)
+      this.defaultSelect = language.replace("-", "_");
     requestLanguageList().then((res) => {
       const { code } = res;
       if (code != 200) return;
@@ -56,11 +59,24 @@ export default {
 
 <style scoped lang="scss">
 .page-wrap {
-  .page-tips {
+  padding: 40upx;
+  box-sizing: border-box;
+  .language-content {
+    width: 100%;
+    height: 100%;
+    background: $uni-bg-color;
+    padding: 32upx;
+    border-radius: 16upx;
     box-sizing: border-box;
-    padding: 40upx 30upx;
-    font-size: 28upx;
+  }
+  .page-tips {
+    margin-bottom: 32upx;
+    margin-top: 8upx;
+    box-sizing: border-box;
     line-height: 40upx;
+    font-weight: 400;
+    line-height: 36upx;
+    color: $uni-text-color-grey;
   }
 }
 </style>
