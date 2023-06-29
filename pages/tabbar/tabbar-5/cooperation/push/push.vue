@@ -12,7 +12,14 @@
           <view class="tips">
             <view class="title fz12"> SMS Verification </view>
             <view class="tips-input">
-              <view class="selected"></view>
+              <view class="selected" @click="popShow = !popShow">
+                <view class="num fz14">+{{ checked.code }}</view>
+                <image
+                  mode="widthFix"
+                  class="code-icon"
+                  src="../../../../../static/img/common/down.png"
+                ></image>
+              </view>
               <input
                 class="input"
                 placeholder="Phone number"
@@ -216,6 +223,74 @@
         </view>
       </view>
     </view>
+    <common-popup :duration="300" size="lg" :show.sync="popShow" title="区码">
+      <view class="search-wrap">
+        <custom-input
+          @input="handleFilterArray"
+          v-model="searchValue"
+          pre
+          title="请输入国家或区码"
+        ></custom-input>
+      </view>
+      <view class="scroll-wrap">
+        <view v-show="!searchValue" class="list-anchor">
+          <view
+            @click="handleScrollToWrap(child)"
+            class="anchor-item fz12"
+            :class="activeAnchorIndex == i ? 'active' : ''"
+            v-for="(child, i) in anchorList"
+            :key="i"
+            >{{ child.initial == "常用" ? "常" : child.initial }}</view
+          >
+        </view>
+        <scroll-view
+          scroll-with-animation="true"
+          :scroll-into-view="wrapId"
+          scroll-y
+          class="content-wrap"
+          @scroll="scrollAnchor"
+        >
+          <view
+            v-show="!searchValue"
+            class="list-wrap"
+            :id="child.initial"
+            v-for="(child, i) in countryList"
+            :key="i"
+          >
+            <view class="list-title fz16">{{ child.initial }}</view>
+            <view
+              @click="handleSetCode(childInner)"
+              class="list-item"
+              :class="checked.code == childInner.code ? 'active' : ''"
+              v-for="(childInner, j) in child.items"
+              :key="j"
+            >
+              <image :src="childInner.icon" class="icon"></image>
+              <view class="name">{{ childInner.name }}</view>
+              <view class="code">(+{{ childInner.code }})</view>
+            </view>
+          </view>
+          <view
+            v-show="searchValue"
+            class="list-wrap search"
+            :id="child.title"
+            v-for="(child, i) in showCountryList"
+            :key="i + 100"
+          >
+            <!-- <view class="list-title fz16">{{ child.title }}</view> -->
+            <view
+              @click="handleSetCode(child)"
+              class="list-item"
+              :class="checked.code == child.code ? 'active' : ''"
+            >
+              <image :src="child.icon" class="icon"></image>
+              <view class="name">{{ child.name }}</view>
+              <view class="code">(+{{ child.code }})</view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </common-popup>
     <common-popup
       size="lg"
       :duration="500"
@@ -257,7 +332,10 @@
 </template>
 
 <script>
-import { requestCurrencyList } from "../../../../../api/app";
+import {
+  requestCountryCode,
+  requestCurrencyList,
+} from "../../../../../api/app";
 import customInput from "../../../../../component/custom-input/custom-input.vue";
 const notCheckedImg = require("../../../../../static/img/checkbox/not_select.png");
 const checkedImg = require("../../../../../static/img/checkbox/select.png");
@@ -306,6 +384,14 @@ export default {
       digitError: false,
       digitPwdError: false,
       downImg: downImg,
+      showCountryList: [],
+      activeAnchorIndex: 0,
+      countryList: [],
+      searchValue: "",
+      wrapId: "",
+      checked: {},
+      anchorList: [],
+      popShow: false,
     };
   },
   mounted() {
@@ -315,6 +401,7 @@ export default {
       if (code != 200) return;
       this.currencyColumns = data;
     });
+    this.handleGetCountryCode();
   },
   watch: {
     formData0: {
@@ -392,13 +479,27 @@ export default {
   },
   methods: {
     handleCommonBtnDisabled(payload) {
-      const state = Object.values(payload).every((v) => v !== false);
+      const state = Object.values(payload).every(
+        (v) => v !== false && v !== ""
+      );
       this.isDisabled = !state;
     },
     handleSetCurrency(payload, index) {
       this.currencyIndex = index;
       this.formData.currency = payload.code;
       this.currencyShow = false;
+    },
+    scrollAnchor(e) {
+      const {
+        detail: { scrollTop },
+      } = e;
+      let activeIndex = this.anchorList.findIndex((item) => {
+        return item.top > scrollTop;
+      });
+      this.activeAnchorIndex = activeIndex;
+    },
+    handleScrollToWrap(payload) {
+      this.wrapId = payload.title;
     },
     inputFocus() {
       this.extraShow = true;
@@ -420,6 +521,40 @@ export default {
         }
       }
       return false;
+    },
+    handleGetCountryCode() {
+      requestCountryCode({ lang: "en" }).then((res) => {
+        const { code, data } = res;
+        if (code != 200) return;
+        console.log(data);
+        this.countryList = data;
+        let anchorList = [];
+        let array = [];
+        for (let i = 0; i < this.countryList.length; i++) {
+          anchorList.push({ initial: this.countryList[i].initial });
+          array.push(...this.countryList[i].items);
+        }
+        this.anchorList = anchorList;
+        this.singleCountryList = array;
+        this.showCountryList = array;
+      });
+    },
+    handleFilterArray(payload) {
+      this.showCountryList = this.handleQuery(this.singleCountryList, payload);
+    },
+    handleQuery(arr, value) {
+      let result = arr.filter((v) =>
+        Object.values(v).some((v) => new RegExp(value + "").test(v))
+      );
+      return this.handleUnique(result);
+    },
+    handleUnique(arr) {
+      const res = new Map();
+      return arr.filter((arr) => !res.has(arr.code) && res.set(arr.code, 1));
+    },
+    handleSetCode(payload) {
+      this.popShow = false;
+      this.checked = payload;
     },
     handleSendCode() {},
     handleNext() {
@@ -550,9 +685,7 @@ export default {
             font-weight: 400;
             margin-bottom: 20upx;
           }
-          .selected {
-            flex: 1;
-          }
+
           .tips-input {
             display: flex;
             justify-content: flex-start;
@@ -560,6 +693,18 @@ export default {
             height: 92upx;
             border-radius: 16upx;
             border: 1upx solid $uni-color-ccc;
+            .selected {
+              flex: 1;
+              display: flex;
+              justify-content: space-evenly;
+              align-items: center;
+              color: #292929;
+              font-weight: 400;
+              .code-icon {
+                width: 24upx;
+              }
+            }
+
             .input {
               width: 450upx;
               height: 40upx;

@@ -110,7 +110,8 @@ export default {
     box-shadow: rgba(0, 0, 0, 0.3) 0px -4upx 32upx;
     overflow: hidden;
     &.lg {
-      min-height: 70vh;
+      max-height: 70vh;
+
     }
     &.sm {
       min-height: 50vh;
