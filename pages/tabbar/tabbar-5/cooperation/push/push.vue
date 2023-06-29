@@ -336,13 +336,11 @@ import {
   requestCountryCode,
   requestCurrencyList,
 } from "../../../../../api/app";
-import customInput from "../../../../../component/custom-input/custom-input.vue";
 const notCheckedImg = require("../../../../../static/img/checkbox/not_select.png");
 const checkedImg = require("../../../../../static/img/checkbox/select.png");
 const selectedImg = require("../../../../../static/img/checkbox/selected.png");
 const downImg = require("../../../../../static/img/common/downArrow.png");
 export default {
-  components: { customInput },
   data() {
     return {
       currencyColumns: [],
