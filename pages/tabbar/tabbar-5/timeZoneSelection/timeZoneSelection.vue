@@ -7,7 +7,7 @@
           <image
             class="timeZone-image"
             mode="widthFix"
-            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjNjY2Ij48cGF0aCBkPSJNOS4xMiAwYzUuMDM3IDAgOS4xMiA0LjA0IDkuMTIgOS4wMjJhOC45NDQgOC45NDQgMCAwIDEtMi4xOTkgNS44NjZsMy43MTIgMy42NzJjLjMzLjMzMi4zMy44NjQgMCAxLjE5NmEuOTczLjk3MyAwIDAgMS0uNjM0LjI0NC44NTcuODU3IDAgMCAxLS42LS4yNDRsLTMuNzA5LTMuNjlhOS4xNTcgOS4xNTcgMCAwIDEtNS42OSAxLjk3OGMtNS4wMzcgMC05LjEyLTQuMDQtOS4xMi05LjAyMkMwIDQuMDM5IDQuMDgzIDAgOS4xMiAwem0wIDEuNjhjLTQuMDk2LjAxNS03LjQwNSAzLjMwOS03LjM5NSA3LjM2LjAxIDQuMDUyIDMuMzM1IDcuMzMgNy40MyA3LjMyNSA0LjA5Ni0uMDA1IDcuNDE0LTMuMjkgNy40MTQtNy4zNDJhNy4zMDkgNy4zMDkgMCAwIDAtMi4xODUtNS4yQTcuNDcgNy40NyAwIDAgMCA5LjEyIDEuNjh6Ii8+PC9zdmc+"
+            src="../../../../static/img/common/search.png"
           ></image>
           <input
             name="filter"
@@ -18,13 +18,6 @@
             :value="inputClearValue"
             @focus="isFocuse = true"
           />
-          <!-- <image
-          v-if="showClearIcon"
-          @click="clearIcon"
-          class="clear-icon"
-          mode="widthFix"
-          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuMjA0IDE4LjQ3NGM0LjYzMiAwIDguNDY3LTMuODM1IDguNDY3LTguNDY3IDAtNC42MjQtMy44NDMtOC40NjctOC40NzUtOC40NjctNC42MjQgMC04LjQ1OSAzLjg0My04LjQ1OSA4LjQ2NyAwIDQuNjMyIDMuODQzIDguNDY3IDguNDY3IDguNDY3em0yLjk3Mi00Ljc4MmEuNzAyLjcwMiAwIDAgMS0uNDk4LS4yMDdsLTIuNDgyLTIuNDktMi40NzQgMi40OWEuNjcuNjcgMCAwIDEtLjQ5OC4yMDcuNzAzLjcwMyAwIDAgMS0uNjk3LS43MDVjMC0uMTkxLjA3NC0uMzU3LjIwNy0uNDgybDIuNDgyLTIuNDktMi40ODItMi40OWEuNjMzLjYzMyAwIDAgMS0uMjA3LS40ODJjMC0uMzgxLjMxNS0uNjg5LjY5Ny0uNjg5LjIgMCAuMzU3LjA3NS40ODEuMjA4bDIuNDkgMi40ODIgMi41MDgtMi40OWEuNjMzLjYzMyAwIDAgMSAuNDgxLS4yMTZjLjM5IDAgLjY5Ny4zMTUuNjk3LjY5NyAwIC4xOTEtLjA1OC4zNDktLjIwNy40ODJsLTIuNDkgMi40OTggMi40ODEgMi40NzRhLjY4My42ODMgMCAwIDEgLjIwOC40OThjMCAuMzktLjMwNy43MDUtLjY5Ny43MDV6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4="
-        ></image> -->
         </view>
         <view v-if="isFocuse" @click="clearIcon" class="search-cancle fz14"
           >Cancle</view

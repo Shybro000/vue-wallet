@@ -5,7 +5,7 @@
       <transition name="slide">
         <view class="page-content" :class="size == 'lg' ? 'lg' : size == 'sm' ? 'sm' : 'ls'">
           <view v-if="line" class="head-line"></view>
-          <view class="head">
+          <view class="head" v-if="title">
             <!-- <view @click="closePopup" class="head-item handler fz15">取消</view> -->
             <view class="head-item title fz17">{{ title }}</view>
           </view>
@@ -111,7 +111,7 @@ export default {
     overflow: hidden;
     padding-bottom: 50upx;
     &.lg {
-      max-height: 70vh;
+      max-height: 80vh;
 
     }
     &.sm {

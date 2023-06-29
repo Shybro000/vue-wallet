@@ -5,7 +5,7 @@
       <view class="league-header">
         <view class="fz14 title">{{ $t(title) }}</view>
         <view :class="['header-right', 'fz11']">
-          <view v-if="leagueType !== 'baseBall'">{{
+          <view v-if="leagueType !== 'rugby'">{{
             leagueType === "tennis" ? "盘" : "上半场"
           }}</view>
           <view v-if="leagueType === 'baseBall'">前五局</view>
