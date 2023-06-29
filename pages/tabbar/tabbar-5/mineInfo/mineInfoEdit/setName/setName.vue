@@ -1,21 +1,19 @@
 <template>
   <view class="page-wrap">
-    <custom-navbar title="设置昵称" :isGoBack="false" :isNotice="true">
-    </custom-navbar>
+    <custom-navbar title="Nickname Settings" :isGoBack="false" :isNotice="true"> </custom-navbar>
     <view class="card-wrap">
       <custom-input
         autofocus
-        title="昵称"
+        title="Nickname"
         v-model="nameValue"
         errorTip="再次输入密码-两次输入不一致"
       ></custom-input>
-      <common-line></common-line>
-      <common-button :disabled="!nameValue" @click="handleSubmitName"> 确认提交 </common-button>
+      <common-button :disabled="!nameValue" @click="handleSubmitName"> Submit </common-button>
     </view>
     <common-modal type="success" title="已更新您的昵称" :show.sync="modalShow">
       <template v-slot:footer>
         <view class="modal-footer-btn-wrap">
-          <common-button @click="handleGoBack"> 确定 </common-button>
+          <common-button @click="handleGoBack"> Confirm </common-button>
         </view>
       </template>
     </common-modal>
@@ -23,7 +21,7 @@
 </template>
 
 <script>
-import { requestEditName,requestUserInfo } from "../../../../../../api/user.js";
+import { requestEditName, requestUserInfo } from "../../../../../../api/user.js";
 export default {
   data() {
     return { nameValue: "", modalShow: false };
@@ -69,12 +67,14 @@ export default {
   flex-direction: column;
 
   .card-wrap {
-    padding: 0 30upx;
-    padding-top: 60upx;
-    margin: 20upx;
-    border-radius: 20upx;
+    margin: 40upx;
     box-sizing: border-box;
-    background-color: $uni-bg-color;
+    margin-top: 32upx;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    padding-bottom: 40upx;
     .input-item {
       display: flex;
       align-items: center;

@@ -35,15 +35,15 @@ export default {
 <style scoped lang="scss">
 .button-wrap {
   width: 100%;
-  height: 100upx;
-  font-size: 32upx;
+  height: 96upx;
+  font-size: 28upx;
   text-align: center;
   line-height: 100upx;
-  margin-bottom: 30upx;
-  border-radius: 20upx;
+  // margin-bottom: 30upx;
+  border-radius: 16upx;
   overflow: hidden;
   position: relative;
-  transition: background-color 0.2s linear, border 0.2 s linear;
+  transition: background-color 0.1s linear, border 0.1s linear;
   &.disabled {
     background-color: rgb(221, 221, 221);
   }

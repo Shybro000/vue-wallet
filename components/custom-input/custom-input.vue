@@ -126,7 +126,7 @@ export default {
   
   .input-warp {
     position: relative;
-    background-color: $uni-bg-color;
+    // background-color: $uni-bg-color;
     border: 2upx solid #e5e7eb;
     box-sizing: border-box;
     padding: 0 20upx 0 30upx;
