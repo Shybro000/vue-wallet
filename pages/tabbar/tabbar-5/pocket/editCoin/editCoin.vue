@@ -1,13 +1,13 @@
 <template>
   <view class="page-wrap">
-    <custom-navbar title="我的货币" :isGoBack="false" :isNotice="true">
+    <custom-navbar title="My Currency" :isGoBack="false" :isNotice="true">
       <template v-slot:rightTemp>
-        <view @click="handleOnSubmit" class="nav-img fz16">完成</view>
+        <view @click="handleOnSubmit" class="nav-img fz12">Done</view>
       </template>
     </custom-navbar>
     <view class="coins-wrap">
       <view class="coins-list">
-        <view class="coins-list-item activeCoin">
+        <view class="activeCoin">
           <view class="item-l">
             <view class="del"></view>
             <image class="item-icon" :src="activeCoin.icon"></image>
@@ -23,14 +23,26 @@
             <view class="image"></view>
           </view>
         </view>
-        <basic-drag
+        <HM-dragSorts
+          ref="dragSorts"
+          :list="coinList"
+          :autoScroll="true"
+          :feedbackGenerator="true"
+          :listHeight="300"
+          :rowHeight="55"
+          @change="handleChange"
+          @confirm="handleConfirm"
+          @=""
+        ></HM-dragSorts>
+
+        <!-- <basic-drag
           v-model="coinList"
           :animation="200"
           itemKey="currencyCode"
           :column="1"
           itemHeight="70"
         >
-          <!-- <transition-group> -->
+        
           <template #item="{ element }">
             <view class="coins-list-item">
               <view class="item-l" :key="element.currencyCode">
@@ -58,8 +70,8 @@
               </view>
             </view>
           </template>
-          <!-- </transition-group> -->
-        </basic-drag>
+        
+        </basic-drag> -->
       </view>
     </view>
     <common-modal type="success" title="更新成功" :show.sync="commonModalShow">
@@ -157,6 +169,8 @@ export default {
         }
       );
     },
+    handleChange(e) {},
+    handleConfirm(e) {},
   },
 };
 </script>
@@ -169,9 +183,8 @@ export default {
   padding-bottom: 70upx;
 
   .coins-wrap {
-    margin-top: 30upx;
-    padding: 0 20upx;
-
+    margin-top: 32px;
+    padding: 0 40upx;
     .coins-list {
       padding-top: 70upx;
       background-color: $uni-bg-color;
