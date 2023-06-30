@@ -10,9 +10,10 @@
         ]"
       >
         <view class="Collapse-header" @click="handleActive(item, index)">
+          <view v-if="!isSlot" class="left-icon-bg"> <image src="" class="country-icon" mode="widthFix" /></view>
+          <text class="Collapse-left fz14"> {{ item.name }}</text>
           <slot name="leftIcon" :propItems="item.selected"></slot>
-          <view class="left-icon-bg"> <image src="" class="country-icon" mode="widthFix" /></view>
-          <text class="Collapse-left"> {{ item.name }}</text>
+
         </view>
         <slot
           name="handicapView"
@@ -99,6 +100,7 @@ export default {
     isActive: { type: Boolean, default: false },
     isCapView: { type: Boolean, default: false },
     StyleType: { type: String, default: "primary" },
+    isSlot: { type: Boolean, default: false },
   },
   data() {
     return {

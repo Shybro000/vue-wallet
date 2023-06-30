@@ -23,7 +23,7 @@
               <view class="team-content">
                 <view class="fz14 title">{{ $t("甘拿斯亚科莫多罗") }}</view>
                 <view class="header-right fz12">
-                  <view >41</view>
+                  <view>41</view>
                   <view v-if="leagueType === 'basketBall'">35</view>
                   <view class="title-mark">79</view>
                   <view></view>
@@ -98,11 +98,12 @@ export default {
       box-sizing: border-box;
       border-radius: 16upx;
       background-color: $uni-bg-color;
+      padding: 32upx;
+      box-sizing: border-box;
       .league-header {
         align-items: center;
         display: flex;
         height: 100upx;
-        padding: 0 32upx;
         box-sizing: border-box;
         position: sticky;
         width: 100%;
@@ -139,26 +140,27 @@ export default {
 
       .league-scroll {
         .bg-content {
-        
-
-          & :last-child {
-            border-bottom-left-radius: 8upx;
-            border-bottom-right-radius: 8upx;
+          &:nth-of-type(odd) {
+            margin-bottom: 24upx;
           }
         }
+
         .scroll-content {
-          position: relative;
           height: 200upx;
-          padding:0 30upx;
           display: flex;
           flex-direction: column;
           justify-content: space-evenly;
-
+          background: $uni-page-color;
+          border-radius: 16upx;
+          box-sizing: border-box;
+          padding: 32upx 0 32upx 30upx;
           .time-content {
             width: 100%;
             display: flex;
             justify-content: flex-end;
             align-items: center;
+            padding-right: 16upx;
+            box-sizing: border-box;
             .timer {
               width: 72upx;
               box-sizing: border-box;

@@ -1,56 +1,95 @@
 <template>
   <view class="page-wrap">
+    <view class="bg_wrap"></view>
+
     <view class="result-header">
       <custom-navbar :title="$t('mine.resultDetails')"> </custom-navbar>
+      <view class="match-header">
+        <view class="match-score">
+          <view class="match-team">
+            <view class="country-view">
+              <image
+                class="country-icon"
+                src="../../../../../../static/img/common/icon68.png"
+              />
+            </view>
 
-      <view class="match-score">
-        <view class="match-team fz14 fw"> 菲尼克斯太阳</view>
-        <view class="match-board">
-          <view class="match-total">
-            <view class="score-board fw">129</view>
-            <view class="versus fz18">VS</view>
-            <view class="score-board fw">124</view>
+            <view class="fz10">菲尼克斯太阳</view>
           </view>
-          <view class="match-dateTime fz12 fw">{{ new Date().toLocaleString() }}</view>
+          <view class="match-board">
+            <view class="match-total">
+              <view class="score-board fz22">129</view>
+              <view class="versus fz6">VS</view>
+              <view class="score-board fz22">124</view>
+            </view>
+            <view class="match-dateTime fz12">{{
+              new Date().toLocaleString()
+            }}</view>
+          </view>
+          <view class="match-team">
+            <view class="country-view">
+              <image
+                class="country-icon"
+                src="../../../../../../static/img/common/icon68.png"
+              />
+            </view>
+
+            <view class="fz10">丹佛掘金</view>
+          </view>
         </view>
-        <view class="match-team fz14 fw">丹佛掘金 </view>
       </view>
       <view class="match-rule" v-if="leagueParams['leagueType'] !== 'footBall'">
-        <view class="match-league fz14">NBA美国职业篮球联赛</view>
+        <view class="match-league fz12">NBA美国职业篮球联赛</view>
         <view class="rule" v-if="leagueParams['leagueType'] !== 'baseBall'">
-          <view class="rule-title fz11">{{
-            leagueParams["leagueType"] === "basketBall" ? "1Q" : $t("mine.firstSet")
+          <view class="rule-title fz12">{{
+            leagueParams["leagueType"] === "basketBall"
+              ? "1Q"
+              : $t("mine.firstSet")
           }}</view>
-          <view class="rule-title fz11">{{
-            leagueParams["leagueType"] === "basketBall" ? "2Q" : $t("mine.secondSet")
+          <view class="rule-title fz12">{{
+            leagueParams["leagueType"] === "basketBall"
+              ? "2Q"
+              : $t("mine.secondSet")
           }}</view>
-          <view class="rule-title fz11">{{
-            leagueParams["leagueType"] === "basketBall" ? "3Q" : $t("mine.thirdSet")
+          <view class="rule-title fz12">{{
+            leagueParams["leagueType"] === "basketBall"
+              ? "3Q"
+              : $t("mine.thirdSet")
           }}</view>
-          <view class="rule-title fz11">{{
-            leagueParams["leagueType"] === "basketBall" ? "4Q" : $t("mine.fourthSet")
+          <view class="rule-title fz12">{{
+            leagueParams["leagueType"] === "basketBall"
+              ? "4Q"
+              : $t("mine.fourthSet")
           }}</view>
-          <view class="rule-title fz11">{{
-            leagueParams["leagueType"] === "basketBall" ? $t("mine.OT") : $t("mine.fifthSet")
+          <view class="rule-title fz12">{{
+            leagueParams["leagueType"] === "basketBall"
+              ? $t("mine.OT")
+              : $t("mine.fifthSet")
           }}</view>
         </view>
         <view
-          :class="['rule', leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '']"
+          :class="[
+            'rule fz12',
+            leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '',
+          ]"
           v-if="leagueParams['leagueType'] === 'baseBall'"
         >
-          <view class="rule-title fz11">1</view>
-          <view class="rule-title fz11">2</view>
-          <view class="rule-title fz11">3</view>
-          <view class="rule-title fz11">4</view>
-          <view class="rule-title fz11">5</view>
-          <view class="rule-title fz11">6</view>
-          <view class="rule-title fz11">7</view>
-          <view class="rule-title fz11">8</view>
-          <view class="rule-title fz11">9</view>
-          <view class="rule-title fz11">{{ $t("mine.OT") }}</view>
+          <view class="rule-title">1</view>
+          <view class="rule-title">2</view>
+          <view class="rule-title">3</view>
+          <view class="rule-title">4</view>
+          <view class="rule-title">5</view>
+          <view class="rule-title">6</view>
+          <view class="rule-title">7</view>
+          <view class="rule-title">8</view>
+          <view class="rule-title">9</view>
+          <view class="rule-title">{{ $t("mine.OT") }}</view>
         </view>
       </view>
-      <view class="match-scoreBoard" v-if="leagueParams['leagueType'] !== 'footBall'">
+      <view
+        class="match-scoreBoard"
+        v-if="leagueParams['leagueType'] !== 'footBall'"
+      >
         <view class="match-container">
           <view class="match-league fz14">费城76人</view>
           <view class="rule" v-if="leagueParams['leagueType'] !== 'baseBall'">
@@ -61,7 +100,10 @@
             <view class="rule-title fz16">8</view>
           </view>
           <view
-            :class="['rule', leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '']"
+            :class="[
+              'rule',
+              leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '',
+            ]"
             v-if="leagueParams['leagueType'] === 'baseBall'"
           >
             <view class="rule-title fz11">1</view>
@@ -86,7 +128,10 @@
             <view class="rule-title fz16">9</view>
           </view>
           <view
-            :class="['rule', leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '']"
+            :class="[
+              'rule',
+              leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '',
+            ]"
             v-if="leagueParams['leagueType'] === 'baseBall'"
           >
             <view class="rule-title fz11">1</view>
@@ -102,27 +147,64 @@
           </view>
         </view>
       </view>
-      <view class="match-footBall" v-if="leagueParams['leagueType'] == 'footBall'">
-        <view class="match-name fz14">{{ leagueParams["resultName"] }}123</view>
+      <view
+        class="match-footBall"
+        v-if="leagueParams['leagueType'] == 'footBall'"
+      >
+        <view class="match-name fz12">{{ leagueParams["resultName"] }}123</view>
         <view class="match-content">
-          <view class="content-flex">
+          <view class="content-flex fz12">
             <view class="row"></view>
             <view class="row">HT</view>
             <view class="row">
-              <image class="row-icon" mode="heightFix"></image>
+              <image
+                class="row-icon"
+                mode="heightFix"
+                src="../../../../../../static/img/common/countPeople.png"
+              ></image>
             </view>
-            <view class="row"> <image class="row-icon" mode="heightFix"></image></view>
-            <view class="row"> <image class="row-icon" mode="heightFix"></image></view>
+            <view class="row">
+              <image
+                class="row-icon"
+                mode="heightFix"
+                src="../../../../../../static/img/common/waringCard.png"
+              ></image
+            ></view>
+            <view class="row">
+              <image
+                class="row-icon"
+                mode="heightFix"
+                src="../../../../../../static/img/common/redCard.png"
+              ></image
+            ></view>
             <view class="row">FT</view>
-            <view class="row"> <image class="row-icon" mode="heightFix"></image></view>
-            <view class="row"> <image class="row-icon" mode="heightFix"></image></view>
-            <view class="row"> <image class="row-icon" mode="heightFix"></image></view>
+            <view class="row">
+              <image
+                class="row-icon"
+                mode="heightFix"
+                src="../../../../../../static/img/common/countPeople.png"
+              ></image>
+            </view>
+            <view class="row">
+              <image
+                class="row-icon"
+                mode="heightFix"
+                src="../../../../../../static/img/common/waringCard.png"
+              ></image
+            ></view>
+            <view class="row">
+              <image
+                class="row-icon"
+                mode="heightFix"
+                src="../../../../../../static/img/common/redCard.png"
+              ></image
+            ></view>
           </view>
-          <view class="content-flex">
+          <view class="content-flex fz12">
             <view class="row">
               <image class="row-icon" mode="heightFix"></image>
             </view>
-            <view class="row">3</view>
+            <view class="row row-primary">3</view>
             <view class="row">1</view>
             <view class="row">0</view>
             <view class="row">0</view>
@@ -131,11 +213,11 @@
             <view class="row">2</view>
             <view class="row">0</view>
           </view>
-          <view class="content-flex">
+          <view class="content-flex fz12">
             <view class="row">
               <image class="row-icon" mode="heightFix"></image>
             </view>
-            <view class="row">2</view>
+            <view class="row row-primary">2</view>
             <view class="row">4</view>
             <view class="row">0</view>
             <view class="row">0</view>
@@ -151,25 +233,33 @@
     <view
       :class="['match-handicap']"
       ref=""
-      :style="{ top: scrollTop ? '400upx' : '555upx', transition: ' top 0.3s ease 0s' }"
+      :style="{
+        top: scrollTop ? '400upx' : '555upx',
+        transition: ' top 0.3s ease 0s',
+      }"
     >
       <view :class="['match-scroll']">
         <view
           v-for="item in handicapList"
           :key="item.id"
-          :class="['handicap-content', 'fz14', activeHandicap == item.id ? 'active-handicap' : '']"
+          :class="[
+            'handicap-content',
+            'fz12',
+            activeHandicap == item.id ? 'active-handicap' : '',
+          ]"
           @click="handleHandicap(item)"
         >
-          {{ item.name }}
+          <view class="tips">{{ item.name }}</view>
         </view>
       </view>
     </view>
     <common-scroll
-      :list="list"
+      :propList="list"
       class="handicap-list"
       @commonFn="handleSelect"
       :commonType="'Collapse'"
       :isCapView="true"
+      :isSlot="true"
     >
       <template v-slot:leftIcon="{ propItems }">
         <image
@@ -178,15 +268,42 @@
           src="../../../../../../static/img/common/downArrow.png"
         ></image>
       </template>
+      <template v-slot:handicapView="{ childParams }">
+        <view class="result-modal" v-if="childParams.length > 0">
+          <view class="modal-header">
+            <view>Hamburger SV</view>
+            <view>VS</view>
+            <view>VfB Stuttgart</view>
+          </view>
+          <view class="modal-view">
+            <view
+              class="modal-content"
+              v-for="(item, index) in childParams"
+              :key="index"
+            >
+              <view class="fz14">{{ item.betOn }}</view>
+              <image
+                class="state-icon"
+                :src="item.result == 'LOSER' ? Loser : Winner"
+                mode="widthFix"
+              />
+            </view>
+          </view>
+        </view>
+      </template>
     </common-scroll>
   </view>
 </template>
 
 <script>
+const Loser = require("../../../../../../static/img/common/convey.png");
+const Winner = require("../../../../../../static/img/common/winner.png");
 export default {
   data() {
     return {
       leagueParams: {},
+      Loser: Loser,
+      Winner: Winner,
       handicapList: [
         { name: "所有盘口", id: 0 },
         { name: "让球", id: 1 },
@@ -281,63 +398,99 @@ export default {
 
 <style lang="scss">
 .page-wrap {
-  .match-score,
+  position: relative;
+  .bg_wrap {
+    position: absolute;
+    width: 100%;
+    height: calc((var(--status-bar-height) + 300upx));
+    background-image: url("../../../../../../static/img/mine/top-bg.png");
+    background-size: cover;
+    background-position: bottom;
+    top: 0;
+    z-index: 0;
+  }
+  .match-header,
   .match-rule,
-  .match-scoreBoard,
-  .match-handicap {
+  .match-scoreBoard {
     background-color: $uni-bg-color;
   }
+
   .result-header {
-    background-color: #f2f2f2;
-    box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.1);
     position: -webkit-sticky;
     position: sticky;
     top: 0;
     z-index: 2;
-
-    .match-score {
-      margin-top: 20upx;
-      align-items: center;
-      display: flex;
-      height: 135upx;
-      box-sizing: border-box;
-      padding: 0 30upx;
-      .match-team {
-        flex: 1 1;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .match-team:last-of-type {
-        text-align: right;
-      }
-      .match-board {
-        align-items: center;
+    box-sizing: border-box;
+    padding: 0 40upx;
+    .match-header {
+      width: 100%;
+      height: 240upx;
+      border-radius: 16upx;
+      background: $uni-bg-color;
+      margin-top: 32upx;
+      .match-score {
         display: flex;
-        flex-flow: column;
-        width: 270upx;
-        .match-total {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          .score-board {
-            font-size: 58upx;
-            line-height: 58upx;
-            width: 116upx;
-            color: $uni-text-color-mark;
-          }
-          .score-board:first-of-type {
-            text-align: right;
-          }
-          .versus {
-            margin: 0 20upx;
+        height: 100%;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 35upx 30upx;
+        .match-team {
+          height: 100%;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          text-align: center;
+          .country-view {
+            width: 130upx;
+            height: 130upx;
+            margin-bottom: 8upx;
+            border: 9upx solid $uni-color-FaFa;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 400;
+            line-height: 32upx;
+            color: $uni-text-color;
+            .country-icon {
+              width: 90upx;
+              height: 74upx;
+            }
           }
         }
-        .match-dateTime {
-          margin-top: 10upx;
+        .match-board {
+          align-items: center;
+          display: flex;
+          flex-flow: column;
+          width: 270upx;
+          .match-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            .score-board {
+              line-height: 56upx;
+              width: 116upx;
+              font-weight: 400;
+              color: $uni-text-color;
+            }
+            .score-board:first-of-type {
+              text-align: right;
+            }
+            .versus {
+              margin: 0 32upx;
+            }
+          }
+          .match-dateTime {
+            margin-top: 26upx;
+            text-align: center;
+            line-height: 40upx;
+            font-weight: 400;
+            color: $uni-text-color-title;
+          }
         }
       }
     }
+
     .match-rule,
     .match-container {
       box-sizing: border-box;
@@ -362,6 +515,7 @@ export default {
         .rule-title {
           flex: 1 1;
           text-align: center;
+          font-weight: 400;
         }
       }
       .baseBall {
@@ -389,10 +543,13 @@ export default {
       display: flex;
       flex-flow: column;
       height: 280upx;
+      border-radius: 16upx;
       margin-top: 20upx;
       .match-name {
-        padding: 30upx 20upx 20upx;
-        color: $uni-text-color;
+        padding: 32upx 0upx 20upx 32upx;
+        color: $uni-text-color-title;
+        font-weight: 400;
+        line-height: 40upx;
       }
       .match-content {
         display: flex;
@@ -408,17 +565,22 @@ export default {
           display: flex;
           justify-content: space-around;
           align-items: center;
+          font-weight: 400;
+          line-height: 36upx;
+          .row-primary {
+            color: $uni-color-primary;
+          }
           .row {
             flex: 1;
             align-items: center;
             display: flex;
-            font-size: 20upx;
+            font-size: 24upx;
             height: 50upx;
             justify-content: center;
             text-align: center;
             .row-icon {
-              width: 32upx;
-              height: 32upx;
+              width: 24upx;
+              height: 24upx;
             }
           }
         }
@@ -426,14 +588,12 @@ export default {
     }
   }
   .match-handicap {
-    box-shadow: 0 2upx 16upx 0 rgba(0, 0, 0, 0.1);
     overflow: hidden;
     margin-top: 20upx;
     position: -webkit-sticky;
     position: sticky;
     z-index: 1;
     .match-scroll {
-      height: 98upx;
       box-sizing: border-box;
       padding: 0 10upx;
       width: 100%;
@@ -441,37 +601,96 @@ export default {
       display: flex;
       overflow-x: auto;
       .handicap-content {
-        border-radius: 28upx;
-        color: $uni-text-color;
+        color: $uni-text-color-grey;
         flex-shrink: 0;
-        height: 44upx;
         line-height: 44upx;
-        margin: 0 10upx;
-        padding: 0 14upx;
+        font-weight: 400;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        align-items: center;
+        line-height: 36upx;
+        &:not(:last-of-type) {
+          margin-right: 20upx;
+        }
+        .tips {
+          padding: 38upx 40upx 28upx 40upx;
+        }
       }
       .active-handicap {
-        background-color: $uni-color-primary;
-        color: #fff;
+        color: $uni-text-color;
+        &::after {
+          content: ""; /* 必须设置 content 属性才能生效 */
+          width: 48upx; /* 下划线长度*/
+          height: 4upx; /* 下划线高度*/
+          border-radius: 2upx;
+          border: 1px solid $uni-text-color;
+          background-color: $uni-text-color; /* 下划线颜色*/
+          position: absolute; /* 下划线位置*/
+          left: 50%; /* 下划线位置*/
+          bottom: 0; /* 下划线位置，可以参考行高来设置*/
+          transform: translate(-50%, 50%);
+        }
       }
     }
   }
   .handicap-list {
     margin-top: 20upx;
     .scroll-li {
-      width: 40upx;
-      height: 40upx;
+      width: 24upx;
+      height: 24upx;
       align-items: center;
       display: flex;
       margin-right: 20upx;
+      transform: rotate(-90deg);
       transition: -webkit-transform 0.3s;
       transition: transform 0.3s;
       transition: transform 0.3s, -webkit-transform 0.3s;
     }
     .scroll-li-trans {
-      -webkit-transform: rotate(180deg);
-      transform: rotate(180deg);
+      -webkit-transform: rotate(-180deg);
+      transform: rotate(-180deg);
     }
-  
+    .result-modal {
+      width: 100%;
+      box-sizing: border-box;
+      .modal-header {
+        width: 100%;
+        padding: 28upx 0 32upx 0;
+        display: flex;
+        justify-content: space-between;
+        align-content: center;
+        font-weight: 400;
+        line-height: 36upx;
+        color: $uni-text-color-title;
+        font-size: 24upx;
+      }
+      .modal-view {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+        .modal-content {
+          width: 321upx;
+          height: 80upx;
+          font-weight: 400;
+          color: $uni-text-color;
+          border-radius: 8upx;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-sizing: border-box;
+          padding: 0 24upx;
+          background: $uni-color-FaFa;
+          margin-bottom: 24upx;
+        }
+      }
+      .state-icon {
+        width: 42upx;
+        height: 42upx;
+      }
+    }
   }
 }
 </style>
