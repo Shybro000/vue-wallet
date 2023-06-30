@@ -1,178 +1,175 @@
 <template>
   <view class="page-wrap">
     <view class="result-header">
-      <custom-navbar :title="$t('mine.results')">
-        <template v-slot:rightTemp v-if="!isShowSearch">
-          <view class="nav-img" @click="handleSearch">
-            <image
-              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjBweCIgaGVpZ2h0PSIyMHB4IiB2aWV3Qm94PSIwIDAgMjAgMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTkuMTIgMGM1LjAzNyAwIDkuMTIgNC4wNCA5LjEyIDkuMDIyYTguOTQ0IDguOTQ0IDAgMDEtMi4xOTkgNS44NjZsMy43MTIgMy42NzJjLjMzLjMzMi4zMy44NjQgMCAxLjE5NmEuOTczLjk3MyAwIDAxLS42MzQuMjQ0Ljg1Ny44NTcgMCAwMS0uNi0uMjQ0bC0zLjcwOS0zLjY5YTkuMTU3IDkuMTU3IDAgMDEtNS42OSAxLjk3OGMtNS4wMzcgMC05LjEyLTQuMDQtOS4xMi05LjAyMkMwIDQuMDM5IDQuMDgzIDAgOS4xMiAwem0wIDEuNjhjLTQuMDk2LjAxNS03LjQwNSAzLjMwOS03LjM5NSA3LjM2LjAxIDQuMDUyIDMuMzM1IDcuMzMgNy40MyA3LjMyNSA0LjA5Ni0uMDA1IDcuNDE0LTMuMjkgNy40MTQtNy4zNDJhNy4zMDkgNy4zMDkgMCAwMC0yLjE4NS01LjJBNy40NyA3LjQ3IDAgMDA5LjEyIDEuNjh6IiBmaWxsPSIjMzMzIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L3N2Zz4="
-            ></image>
-          </view>
-        </template>
-      </custom-navbar>
+      <custom-navbar :title="$t('mine.results')"> </custom-navbar>
 
       <view class="select-type-content">
-        <view class="content-body">
-          <view
-            @click="handleModal"
-            data-type="time"
-            :class="['content-view', 'fz14', selectorType === 'time' ? 'selectorBg' : '']"
-          >
-            <view class="select-unit">今天</view>
-            <view class="select-icon">
-              <image class="icon" mode="heightFix"> </image>
+        <view class="select-body">
+          <view class="content-body">
+            <view
+              @click="handleModal"
+              data-type="time"
+              :class="[
+                'content-view',
+                'fz14',
+                selectorType === 'time' ? 'UnitActive' : '',
+              ]"
+            >
+              <view :class="['select-unit fz14']">今天</view>
+              <view class="select-icon">
+                <image class="icon" mode="heightFix" :src="downImg"> </image>
+              </view>
+            </view>
+          </view>
+          <view class="content-body">
+            <view
+              @click="handleModal"
+              data-type="result"
+              :class="[
+                'content-view',
+                'fz14',
+                selectorType === 'result' ? 'UnitActive' : '',
+              ]"
+            >
+              <view class="select-unit fz14">赛事</view>
+
+              <view class="select-icon">
+                <image class="icon" mode="heightFix" :src="downImg"> </image>
+              </view>
+            </view>
+          </view>
+          <view class="content-body">
+            <view
+              @click="handleModal"
+              data-type="league"
+              :class="[
+                'content-view',
+                'fz14',
+                selectorType === 'league' ? 'UnitActive' : '',
+              ]"
+            >
+              <view class="select-unit fz14">联赛</view>
+              <view class="select-icon">
+                <image class="icon" mode="heightFix" :src="downImg"> </image>
+              </view>
             </view>
           </view>
           <view class="content-options" v-show="selectorType === 'time'">
-            <view class="content fz14" v-for="item in timeList" :key="item.time">
-              <view
-                @click="handleSelectType(item, 'time')"
-                :class="['contentBody', selectTime == item.day ? 'selected' : '']"
-                >{{ item.time }} {{ item.day }}</view
-              >
-            </view>
-          </view>
-          <view class="modal" v-show="selectorType === 'time'" @click="handleClose"> </view>
-        </view>
-        <view class="content-body">
-          <view
-            @click="handleModal"
-            data-type="result"
-            :class="['content-view', 'fz14', selectorType === 'result' ? 'selectorBg' : '']"
-          >
-            <view class="select-unit">赛事</view>
-
-            <view class="select-icon">
-              <image class="icon" mode="heightFix"> </image>
+            <view
+              :class="[
+                'content fz14',
+                selectTime == item.day ? 'selected' : '',
+              ]"
+              v-for="item in timeList"
+              :key="item.time"
+              @click="handleSelectType(item, 'time')"
+            >
+              {{ item.time }} {{ item.day }}
             </view>
           </view>
           <view class="content-options" v-show="selectorType === 'result'">
-            <view class="content" v-for="item in resultList" :key="item.type">
-              <view
-                @click="handleSelectType(item, 'result')"
-                :class="['contentBody', selectResultType == item.type ? 'selected' : '']"
-                >{{ item.title }}</view
-              >
+            <view
+              :class="[
+                'content fz14',
+                selectResultType == item.type ? 'selected' : '',
+              ]"
+              v-for="item in resultList"
+              :key="item.type"
+              @click="handleSelectType(item, 'result')"
+            >
+              {{ item.title }}
             </view>
           </view>
-          <view class="modal" v-show="selectorType === 'result'" @click="handleClose"> </view>
-        </view>
-        <view class="content-body">
-          <view @click="handleModal" data-type="league" :class="['content-view', 'fz14']">
-            <view class="select-unit">联赛</view>
-            <view class="select-icon">
-              <image class="icon" mode="heightFix"> </image>
-            </view>
-          </view>
-          <view class="cont-options-list" v-show="selectorType === 'league'">
-            <view class="options-header" @click="handleAllSelect">
-              <image
-                class="checkImage"
-                v-show="!allSelected"
-                mode="heightFix"
-                src="../../../../static/img/checkbox/not_select.png"
-              ></image>
-              <image
-                class="checkImage"
-                mode="heightFix"
-                v-show="allSelected"
-                src="../../../../static/img/checkbox/select.png"
-              ></image>
-              <view class="checkHeader">
-                <view class="title fz14">
-                  <view>全选</view>
-                  <view class="divider">|</view>
-                  <view>反选</view>
-                </view>
-                <view class="Close" @click.stop="handleClose"></view>
-              </view>
-            </view>
-            <scroll-view scroll-y="true" class="league-scroll">
-              <view v-for="item in leagueList" :key="item.id">
-                <view class="league-content" @click="handelLeagueCheck(item)">
-                  <image
-                    class="selectIcon"
-                    v-show="!item.selected"
-                    mode="heightFix"
-                    src="../../../../static/img/checkbox/not_select.png"
-                  ></image>
-                  <image
-                    class="selectIcon"
-                    mode="heightFix"
-                    v-show="item.selected"
-                    src="../../../../static/img/checkbox/select.png"
-                  ></image>
-                  <view class="title fz14">
-                    {{ item.tnName }}
-                  </view>
-                </view>
-              </view>
-            </scroll-view>
-            <view class="options-button" @click="handelCheck">
-              <view class="contents fz16">确认</view>
-            </view>
-          </view>
-          <view class="modal" v-show="selectorType === 'league'" @click="handleClose"> </view>
         </view>
       </view>
-
+    </view>
+    <view class="select-menu-head">
       <view class="select-menu-content">
         <view
-          :class="['select-ballType', 'fz13', selected === 'footBall' ? 'activeType' : '']"
+          :class="[
+            'select-ballType',
+            'fz13',
+            selected === 'footBall' ? 'activeType' : '',
+          ]"
           @click="handleType"
           data-type="footBall"
         >
-          <image mode="widthFix" class="ballType-image"></image>
-          <span>足球</span>
+          <image
+            mode="widthFix"
+            :src="footBallImg"
+            class="ballType-image"
+          ></image>
+          <view class="fz12" v-if="selected === 'footBall'">Soccer</view>
         </view>
         <view
-          :class="['select-ballType', 'fz13', selected === 'basketBall' ? 'activeType' : '']"
+          :class="[
+            'select-ballType',
+            'fz13',
+            selected === 'basketBall' ? 'activeType' : '',
+          ]"
           @click="handleType"
           data-type="basketBall"
         >
-          <image mode="widthFix" class="ballType-image"></image>
-          <span>篮球</span>
+          <image
+            mode="widthFix"
+            :src="basketBallImg"
+            class="ballType-image"
+          ></image>
+          <view class="fz12" v-if="selected === 'basketBall'">Soccer</view>
         </view>
         <view
-          :class="['select-ballType', 'fz13', selected === 'tennis' ? 'activeType' : '']"
+          :class="[
+            'select-ballType',
+            'fz13',
+            selected === 'tennis' ? 'activeType' : '',
+          ]"
           @click="handleType"
           data-type="tennis"
         >
-          <image mode="widthFix" class="ballType-image"></image>
-          <span>网球</span>
+          <image
+            mode="widthFix"
+            :src="tennisImg"
+            class="ballType-image"
+          ></image>
+          <view class="fz12" v-if="selected === 'tennis'">Soccer</view>
         </view>
         <view
-          :class="['select-ballType', 'fz13', selected === 'baseBall' ? 'activeType' : '']"
+          :class="[
+            'select-ballType',
+            'fz13',
+            selected === 'baseBall' ? 'activeType' : '',
+          ]"
           @click="handleType"
           data-type="baseBall"
         >
-          <image mode="widthFix" class="ballType-image"></image>
-          <span>棒球</span>
+          <image mode="widthFix" :src="rugbyImg" class="ballType-image"></image>
+          <view class="fz12" v-if="selected === 'baseBall'">Soccer</view>
         </view>
       </view>
-      <view class="resultQuery-search" v-if="isShowSearch">
-        <view class="resultQuery-input">
-          <image
-            class="resultQuery-image"
-            mode="widthFix"
-            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjNjY2Ij48cGF0aCBkPSJNOS4xMiAwYzUuMDM3IDAgOS4xMiA0LjA0IDkuMTIgOS4wMjJhOC45NDQgOC45NDQgMCAwIDEtMi4xOTkgNS44NjZsMy43MTIgMy42NzJjLjMzLjMzMi4zMy44NjQgMCAxLjE5NmEuOTczLjk3MyAwIDAgMS0uNjM0LjI0NC44NTcuODU3IDAgMCAxLS42LS4yNDRsLTMuNzA5LTMuNjlhOS4xNTcgOS4xNTcgMCAwIDEtNS42OSAxLjk3OGMtNS4wMzcgMC05LjEyLTQuMDQtOS4xMi05LjAyMkMwIDQuMDM5IDQuMDgzIDAgOS4xMiAwem0wIDEuNjhjLTQuMDk2LjAxNS03LjQwNSAzLjMwOS03LjM5NSA3LjM2LjAxIDQuMDUyIDMuMzM1IDcuMzMgNy40MyA3LjMyNSA0LjA5Ni0uMDA1IDcuNDE0LTMuMjkgNy40MTQtNy4zNDJhNy4zMDkgNy4zMDkgMCAwIDAtMi4xODUtNS4yQTcuNDcgNy40NyAwIDAgMCA5LjEyIDEuNjh6Ii8+PC9zdmc+"
-          ></image>
-          <input
-            name="filter"
-            placeholder-class="input-placeholder"
-            type="text"
-            class="fz14"
-            :placeholder="$t('mine.searchTeamOrLeague')"
-            @input="handleFilterArray"
-            :value="inputClearValue"
-          />
-          <image
-            v-if="showClearIcon"
+      <view class="resultQuery-search">
+        <view class="search-view">
+          <view class="timeZone-input">
+            <image
+              class="timeZone-image"
+              mode="widthFix"
+              src="../../../../static/img/common/search.png"
+            ></image>
+            <input
+              name="filter"
+              placeholder-class="input-placeholder"
+              type="text"
+              :placeholder="$t('mine.searchCountryCity')"
+              @input="handleFilterArray"
+              :value="inputClearValue"
+              @focus="isFocuse = true"
+            />
+          </view>
+          <view
+            v-if="inputClearValue"
             @click="clearIcon"
-            class="clear-icon"
-            mode="widthFix"
-            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuMjA0IDE4LjQ3NGM0LjYzMiAwIDguNDY3LTMuODM1IDguNDY3LTguNDY3IDAtNC42MjQtMy44NDMtOC40NjctOC40NzUtOC40NjctNC42MjQgMC04LjQ1OSAzLjg0My04LjQ1OSA4LjQ2NyAwIDQuNjMyIDMuODQzIDguNDY3IDguNDY3IDguNDY3em0yLjk3Mi00Ljc4MmEuNzAyLjcwMiAwIDAgMS0uNDk4LS4yMDdsLTIuNDgyLTIuNDktMi40NzQgMi40OWEuNjcuNjcgMCAwIDEtLjQ5OC4yMDcuNzAzLjcwMyAwIDAgMS0uNjk3LS43MDVjMC0uMTkxLjA3NC0uMzU3LjIwNy0uNDgybDIuNDgyLTIuNDktMi40ODItMi40OWEuNjMzLjYzMyAwIDAgMS0uMjA3LS40ODJjMC0uMzgxLjMxNS0uNjg5LjY5Ny0uNjg5LjIgMCAuMzU3LjA3NS40ODEuMjA4bDIuNDkgMi40ODIgMi41MDgtMi40OWEuNjMzLjYzMyAwIDAgMSAuNDgxLS4yMTZjLjM5IDAgLjY5Ny4zMTUuNjk3LjY5NyAwIC4xOTEtLjA1OC4zNDktLjIwNy40ODJsLTIuNDkgMi40OTggMi40ODEgMi40NzRhLjY4My42ODMgMCAwIDEgLjIwOC40OThjMCAuMzktLjMwNy43MDUtLjY5Ny43MDV6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4="
-          ></image>
+            class="search-cancle fz14"
+            >Cancle</view
+          >
         </view>
       </view>
     </view>
@@ -185,25 +182,84 @@
       >
         <view class="Collapse-header">
           <view :class="['Collapse-left', 'my-skeleton']"> </view>
-          <view :class="['Collapse-right', 'my-skeleton']"> </view>
         </view>
       </view>
       <common-scroll
         v-show="list.length > 0"
-        :list="list"
+        :propList="list"
         @commonFn="handleSelect"
         @scrollChildFn="handleChild"
         :commonType="'Collapse'"
       >
       </common-scroll>
     </view>
+    <view
+      class="modal"
+      v-show="selectorType && selectorType !== 'league'"
+      @click="handleClose"
+    >
+    </view>
+    <common-popup size="lg" :duration="500" :show="selectorType == 'league'">
+      <view class="cont-options-list">
+        <view class="options-header" @click="handleAllSelect">
+          <image
+            class="checkImage"
+            v-show="!allSelected"
+            mode="heightFix"
+            src="../../../../static/img/checkbox/not_select.png"
+          ></image>
+          <image
+            class="checkImage"
+            mode="heightFix"
+            v-show="allSelected"
+            src="../../../../static/img/checkbox/select.png"
+          ></image>
+          <view class="checkHeader fz14">
+            <view>Select All</view>
+            <view>Invert Selection</view>
+          </view>
+        </view>
+        <scroll-view scroll-y="true" class="league-scroll">
+          <view v-for="item in leagueList" :key="item.id">
+            <view class="league-content" @click="handelLeagueCheck(item)">
+              <image
+                class="selectIcon"
+                v-show="!item.selected"
+                mode="heightFix"
+                src="../../../../static/img/checkbox/not_select.png"
+              ></image>
+              <image
+                class="selectIcon"
+                mode="heightFix"
+                v-show="item.selected"
+                src="../../../../static/img/checkbox/select.png"
+              ></image>
+              <view class="title fz14">
+                {{ item.tnName }}
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+        <common-button @click="handelCheck">Confirm</common-button>
+      </view>
+    </common-popup>
   </view>
 </template>
 
 <script>
+const downImg = require("../../../../static/img/common/down.png");
+const rugbyImg = require("../../../../static/img/common/rugby.png");
+const tennisImg = require("../../../../static/img/common/tennis.png");
+const footBallImg = require("../../../../static/img/common/footBall.png");
+const basketBallImg = require("../../../../static/img/common/basketBall.png");
 export default {
   data() {
     return {
+      downImg: downImg,
+      rugbyImg: rugbyImg,
+      tennisImg: tennisImg,
+      footBallImg: footBallImg,
+      basketBallImg: basketBallImg,
       selected: "",
       selectorType: "",
       selectTime: "",
@@ -213,6 +269,7 @@ export default {
       showClearIcon: false,
       isShowSearch: false,
       inputClearValue: "",
+      isFocuse: false,
       allList: [],
       list: [],
       timeList: [
@@ -399,7 +456,6 @@ export default {
       },
     ];
     this.allList = this.list;
-
   },
   methods: {
     handleSelect(payload) {
@@ -482,7 +538,9 @@ export default {
       const value = event.detail.value;
       this.inputClearValue = value;
       const showCountryList =
-        value == "" ? JSON.parse(JSON.stringify(this.allList)) : this.transArr(this.allList, value);
+        value == ""
+          ? JSON.parse(JSON.stringify(this.allList))
+          : this.transArr(this.allList, value);
       this.list = showCountryList;
       this.showClearIcon = event.detail.value.length > 0;
     },
@@ -494,7 +552,9 @@ export default {
             const itemArr = handleSearchAll(item.tournaments, value);
             arrTest[index].tournaments = itemArr;
           } else {
-            return Object.entries(item).some((v) => new RegExp(value + "").test(v));
+            return Object.entries(item).some((v) =>
+              new RegExp(value + "").test(v)
+            );
           }
         });
         return list;
@@ -508,6 +568,7 @@ export default {
 
 <style scoped lang="scss">
 .page-wrap {
+  overflow: hidden;
   .result-header {
     background: #fff;
     position: sticky;
@@ -515,13 +576,21 @@ export default {
     z-index: 2;
 
     .select-type-content {
-      align-items: center;
-      display: flex;
-      justify-content: space-between;
       flex-direction: row;
-      height: 90upx;
+      height: 100upx;
       position: relative;
       width: 100%;
+      .select-body {
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        background-color: $uni-bg-color;
+        position: sticky;
+        top: 0;
+        z-index: 11;
+      }
       .content-body:first-of-type {
         padding-left: 20upx;
         padding-right: 10upx;
@@ -534,23 +603,24 @@ export default {
         width: 33%;
         max-width: 33%;
         overflow: hidden;
+
         .content-view {
           align-items: center;
-          border: 2upx solid #dddddd;
           box-sizing: border-box;
           border-radius: 10upx;
           color: #333333;
           display: flex;
-          flex-direction: row;
+          justify-content: center;
           height: 60upx;
           padding: 0 20upx;
           width: 100%;
           .select-unit {
-            flex: 1 1;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            margin-right: 20upx;
           }
+
           .select-icon {
             box-sizing: border-box;
             .icon {
@@ -559,227 +629,102 @@ export default {
             }
           }
         }
-        .cont-options-list {
-          background-color: #fff;
-          bottom: 0;
-          display: flex;
-          flex-direction: column;
-          height: 70vh;
-          left: 0;
-          position: fixed;
-          justify-content: space-between;
-          width: 100%;
-          z-index: 12;
-          .options-header {
-            box-shadow: 0 2upx #ddd;
-            height: 100upx;
-            padding: 10upx 30upx 10upx 20upx;
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            flex-direction: row;
-            .checkImage {
-              width: 48upx;
-              height: 48upx;
-            }
-            .checkHeader {
-              width: 100%;
-              display: flex;
-              justify-content: space-between;
-              flex-direction: row;
-              align-items: center;
-              .title {
-                color: #333333;
-                display: flex;
-                justify-content: flex-start;
-                flex-direction: row;
-                padding: 0 20upx;
-                .divider {
-                  background-color: #dddddd;
-                  height: 28upx;
-                  margin: 0 20upx;
-                  width: 1upx;
-                  opacity: 0.5;
-                }
-              }
-              .Close {
-                height: 40upx;
-                position: relative;
-                width: 40upx;
-                &::before {
-                  background-color: #999999;
-                  bottom: 0;
-                  content: "";
-                  height: 4upx;
-                  left: 0;
-                  margin: auto;
-                  position: absolute;
-                  right: 0;
-                  top: 0;
-                  -webkit-transform: rotate(45deg);
-                  transform: rotate(45deg);
-                  width: 100%;
-                }
-                &::after {
-                  background-color: #999999;
-                  bottom: 0;
-                  content: "";
-                  height: 4upx;
-                  left: 0;
-                  margin: auto;
-                  position: absolute;
-                  right: 0;
-                  top: 0;
-                  -webkit-transform: rotate(135deg);
-                  transform: rotate(135deg);
-                  width: 100%;
-                }
-              }
-            }
-          }
-          .league-scroll {
-            flex: 1 1;
-            padding: 20upx 0;
-            max-height: 880upx;
-            .league-content {
-              display: flex;
-              justify-content: flex-start;
-              flex-direction: row;
-              align-items: center;
-              box-sizing: border-box;
-              height: 80upx;
-              padding: 0 30upx 0 20upx;
-              .selectIcon {
-                width: 48upx;
-                height: 48upx;
-              }
-              .title {
-                color: #333333;
-                flex: 1 1;
-                overflow: hidden;
-                padding: 0 20upx;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-              }
-            }
-          }
-          .league-content {
-            flex: 1 1;
-            box-sizing: border-box;
-            padding: 20upx 0;
-          }
-          .options-button {
-            align-items: center;
-            box-shadow: 0 -2upx 12upx rgba(0, 0, 0, 0.1);
-            display: flex;
-            height: 160upx;
-            flex-direction: row;
-            padding: 0 20upx;
-            .contents {
-              background-color: #4c9eea;
-              border: none;
-              border-radius: 24upx;
-              color: #fff;
-              height: 90upx;
-              outline: none;
-              text-align: center;
-              line-height: 90upx;
-              width: 100%;
-            }
-          }
+        .UnitActive {
+          color: $uni-color-primary;
         }
+
         .selectorBg {
-          background-color: #fff;
           border: none;
           border-radius: 10upx 10upx 0 0;
           position: relative;
-          z-index: 11;
         }
-        .content-options {
-          background-color: #fff;
-          border-radius: 10upx;
-          bottom: 20upx;
-          left: 50%;
-          padding: 20upx;
-          box-sizing: border-box;
-          position: absolute;
-          -webkit-transform: translate(-50%, 100%);
-          transform: translate(-50%, 100%);
-          width: calc(100vw - 40upx);
-          z-index: 12;
-          .content {
+      }
+      .content-options {
+        max-height: 500upx;
+        overflow-y: auto;
+        background-color: #fff;
+        bottom: 2upx;
+        left: 50%;
+        padding: 24upx 40upx;
+        box-sizing: border-box;
+        position: absolute;
+        -webkit-transform: translate(-50%, 100%);
+        transform: translate(-50%, 100%);
+        width: 100%;
+        z-index: 11;
+        border-radius: 0 0 16upx 16upx;
+        .content {
+          margin: 24upx 0;
+          color: $uni-text-color;
+          width: 100%;
+          height: 100upx;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          background: #fafafa;
+          font-weight: 400;
+          border-radius: 16upx;
+          .contentBody {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            flex-direction: row;
             align-items: center;
             border-radius: 10upx;
-            color: #333333;
-            display: flex;
-            height: 90upx;
-            flex-direction: row;
-            justify-content: center;
-            width: 100%;
-
-            .contentBody {
-              width: 100%;
-              height: 100%;
-              display: flex;
-              justify-content: center;
-              flex-direction: row;
-              align-items: center;
-              border-radius: 10upx;
-            }
-            .selected {
-              background-color: #eeeeee;
-              color: #4c9eea;
-            }
           }
         }
-        .modal {
-          background-color: rgba(0, 0, 0, 0.5);
-          height: 100vh;
-          left: 0;
-          position: fixed;
-          top: 0;
-          width: 100vw;
-          z-index: 10;
+        .selected {
+          background-color: $uni-bg-color-div;
+          border: 1upx solid $uni-border-color-div;
         }
       }
     }
+  }
+  .select-menu-head {
+    width: 100%;
+    padding: 24upx 0 40upx 0;
+    background: $uni-bg-color;
     .select-menu-content {
       width: 100%;
-      align-items: center;
       display: flex;
+      align-items: center;
       height: 90upx;
       flex-direction: row;
       overflow-x: auto;
-      padding: 0 20upx;
+      padding: 0 40upx;
 
       .select-ballType {
-        align-items: center;
-        border: 2upx solid #dddddd;
-        border-radius: 28upx;
+        width: 70upx;
+        height: 70upx;
+        border: 2upx solid $uni-color-ccc;
+        border-radius: 50%;
         display: flex;
         flex-shrink: 0;
         flex-direction: row;
-        height: 60upx;
-        line-height: 60upx;
-        justify-content: center;
-        min-width: 144upx;
-        padding: 0 20upx;
+        align-items: center;
+        justify-content: space-evenly;
+        padding: 17.5upx;
         white-space: nowrap;
         box-sizing: border-box;
         overflow: hidden;
         &:not(:first-child) {
-          margin-left: 20upx;
+          margin-left: 32upx;
         }
         .ballType-image {
-          max-height: 32upx;
-          max-width: 32upx;
+          max-height: 35upx;
+          max-width: 35upx;
         }
       }
       .activeType {
-        background-color: #4c9eea;
-        border-color: #4c9eea;
-        color: #fff;
-        font-weight: 600;
+        width: 184upx;
+        border-radius: 35upx;
+        background-color: $uni-color-primary;
+        color: $uni-text-color-inverse;
+        line-height: 32upx;
+        font-weight: 400;
+        border: 0;
       }
     }
     .resultQuery-search {
@@ -788,8 +733,10 @@ export default {
       height: 112upx;
       flex-direction: row;
       box-sizing: border-box;
-      padding: 0 20upx;
       width: 100%;
+      .timeZone-input {
+        background: $uni-page-color;
+      }
       .resultQuery-input {
         align-items: stretch;
         border: 1upx solid #bbbbbb;
@@ -826,7 +773,8 @@ export default {
     }
   }
   .resultQuery-content {
-    margin-top: 20upx;
+    margin-top: 28upx;
+    box-sizing: border-box;
   }
   .skeleton {
     .Collapse-left {
@@ -850,10 +798,91 @@ export default {
         min-height: 40upx;
         padding-right: 20upx;
       }
-      .Collapse-right {
-        width: 130upx;
-        height: 50upx;
+    }
+  }
+  .modal {
+    background-color: rgba(0, 0, 0, 0.5);
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100vw;
+    z-index: 0;
+  }
+  .cont-options-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 0 40upx;
+    .options-header {
+      height: 100upx;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      position: sticky;
+      top: 0;
+      .checkImage {
+        width: 44upx;
+        height: 44upx;
       }
+      .checkHeader {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start;
+        padding: 0 20upx;
+        flex-direction: row;
+        color: $uni-text-color;
+        align-items: center;
+        font-weight: 400;
+        & :first-child {
+          margin-right: 60upx;
+        }
+      }
+    }
+    .league-scroll {
+      flex: 1 1;
+      padding: 20upx 0;
+      max-height: 880upx;
+      .league-content {
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: row;
+        align-items: center;
+        box-sizing: border-box;
+        height: 88upx;
+        margin: 24upx 0;
+        .selectIcon {
+          width: 44upx;
+          height: 44upx;
+          margin-right: 20upx;
+        }
+        .title {
+          color: $uni-text-color;
+          font-weight: 400;
+          flex: 1 1;
+          height: 88upx;
+          background: $uni-color-FaFa;
+          border-radius: 16upx;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          overflow: hidden;
+          padding: 0 28upx;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+    .league-content {
+      flex: 1 1;
+      box-sizing: border-box;
+      padding: 20upx 0;
+    }
+    /deep/ .button-wrap {
+      margin: 0;
     }
   }
 }

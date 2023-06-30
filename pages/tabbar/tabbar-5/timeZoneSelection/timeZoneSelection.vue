@@ -7,7 +7,7 @@
           <image
             class="timeZone-image"
             mode="widthFix"
-            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjNjY2Ij48cGF0aCBkPSJNOS4xMiAwYzUuMDM3IDAgOS4xMiA0LjA0IDkuMTIgOS4wMjJhOC45NDQgOC45NDQgMCAwIDEtMi4xOTkgNS44NjZsMy43MTIgMy42NzJjLjMzLjMzMi4zMy44NjQgMCAxLjE5NmEuOTczLjk3MyAwIDAgMS0uNjM0LjI0NC44NTcuODU3IDAgMCAxLS42LS4yNDRsLTMuNzA5LTMuNjlhOS4xNTcgOS4xNTcgMCAwIDEtNS42OSAxLjk3OGMtNS4wMzcgMC05LjEyLTQuMDQtOS4xMi05LjAyMkMwIDQuMDM5IDQuMDgzIDAgOS4xMiAwem0wIDEuNjhjLTQuMDk2LjAxNS03LjQwNSAzLjMwOS03LjM5NSA3LjM2LjAxIDQuMDUyIDMuMzM1IDcuMzMgNy40MyA3LjMyNSA0LjA5Ni0uMDA1IDcuNDE0LTMuMjkgNy40MTQtNy4zNDJhNy4zMDkgNy4zMDkgMCAwIDAtMi4xODUtNS4yQTcuNDcgNy40NyAwIDAgMCA5LjEyIDEuNjh6Ii8+PC9zdmc+"
+            src="../../../../static/img/common/search.png"
           ></image>
           <input
             name="filter"
@@ -16,17 +16,9 @@
             :placeholder="$t('mine.searchCountryCity')"
             @input="handleFilterArray"
             :value="inputClearValue"
-            @focus="isFocuse = true"
           />
-          <!-- <image
-          v-if="showClearIcon"
-          @click="clearIcon"
-          class="clear-icon"
-          mode="widthFix"
-          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuMjA0IDE4LjQ3NGM0LjYzMiAwIDguNDY3LTMuODM1IDguNDY3LTguNDY3IDAtNC42MjQtMy44NDMtOC40NjctOC40NzUtOC40NjctNC42MjQgMC04LjQ1OSAzLjg0My04LjQ1OSA4LjQ2NyAwIDQuNjMyIDMuODQzIDguNDY3IDguNDY3IDguNDY3em0yLjk3Mi00Ljc4MmEuNzAyLjcwMiAwIDAgMS0uNDk4LS4yMDdsLTIuNDgyLTIuNDktMi40NzQgMi40OWEuNjcuNjcgMCAwIDEtLjQ5OC4yMDcuNzAzLjcwMyAwIDAgMS0uNjk3LS43MDVjMC0uMTkxLjA3NC0uMzU3LjIwNy0uNDgybDIuNDgyLTIuNDktMi40ODItMi40OWEuNjMzLjYzMyAwIDAgMS0uMjA3LS40ODJjMC0uMzgxLjMxNS0uNjg5LjY5Ny0uNjg5LjIgMCAuMzU3LjA3NS40ODEuMjA4bDIuNDkgMi40ODIgMi41MDgtMi40OWEuNjMzLjYzMyAwIDAgMSAuNDgxLS4yMTZjLjM5IDAgLjY5Ny4zMTUuNjk3LjY5NyAwIC4xOTEtLjA1OC4zNDktLjIwNy40ODJsLTIuNDkgMi40OTggMi40ODEgMi40NzRhLjY4My42ODMgMCAwIDEgLjIwOC40OThjMCAuMzktLjMwNy43MDUtLjY5Ny43MDV6IiBmaWxsPSIjOTk5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4="
-        ></image> -->
         </view>
-        <view v-if="isFocuse" @click="clearIcon" class="search-cancle fz14"
+        <view v-if="inputClearValue" @click="clearIcon" class="search-cancle fz14"
           >Cancle</view
         >
       </view>
@@ -92,7 +84,6 @@ export default {
       showClearIcon: false,
       inputClearValue: "",
       timeZoneShow: true,
-      isFocuse: false,
       selectIndex:0
     };
   },
@@ -140,7 +131,6 @@ export default {
     clearIcon() {
       this.inputClearValue = "";
       this.showClearIcon = false;
-      this.isFocuse = false;
       const showCountryList = JSON.parse(JSON.stringify(this.allTimeZone));
       this.list = showCountryList;
     },
@@ -177,53 +167,7 @@ export default {
     width: 100%;
     position: sticky;
     top: 0;
-    .search-view {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      .search-cancle {
-        font-family: PlusJakartaText-Regular;
-        color: $uni-text-color;
-        letter-spacing: 0;
-        text-align: center;
-        line-height: 36upx;
-        font-weight: 400;
-        margin-right: 40upx;
-      }
-      .timeZone-input {
-        box-sizing: border-box;
-        margin: 0 40upx;
-        height: 80upx;
-        flex: 1;
-        padding: 0 28upx;
-        border-radius: 16upx;
-        background: #fff;
-        display: flex;
-        flex-direction: row;
-        justify-content: start;
-        align-items: center;
-        input {
-          padding-left: 30upx;
-          padding-right: 30upx;
-          width: 100%;
-        }
-        .input-placeholder {
-          flex-direction: row;
-          display: flex;
-          align-items: center;
-          font-size: 28upx;
-          opacity: 0.6;
-          justify-content: flex-start;
-        }
-        .timeZone-image {
-          width: 40upx;
-          height: 40upx;
-        }
-        .clear-icon {
-          width: 50upx;
-        }
-      }
-    }
+ 
 
     .page-tips {
       margin: 16upx 0 18upx 40upx;

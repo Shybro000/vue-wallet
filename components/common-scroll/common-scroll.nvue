@@ -11,10 +11,9 @@
         >
           <view class="Collapse-header" @click="handleActive(item, index)">
             <slot name="leftIcon" :propItems="item.selected"></slot>
+            <view class="left-icon-bg">
+            <image  src="" class="country-icon" mode="widthFix"/></view>
             <text class="Collapse-left"> {{ item.name }}</text>
-            <view class="Collapse-right">
-              <slot name="rightImg"></slot>
-            </view>
           </view>
           <slot
             name="handicapView"
@@ -40,12 +39,12 @@
                   ></image>
                 </view>
 
-                <text class="Collapse-content-val-title">{{ params.tnName }} </text>
+                <text class="Collapse-content-val-title fz12">{{ params.tnName }} </text>
                 <view class="Collapse-content-val-forward">
-                  <text class="forward-content" v-if="params.matches">{{
+                  <text class="forward-content fz12" v-if="params.matches">{{
                     params.matches.length
                   }}</text>
-                  <text class="forward-icon"> > </text>
+                  <image :src="rightArrow" class="forward-icon" mode="widthFix"></image>
                 </view>
               </view>
             </view>
@@ -77,6 +76,7 @@
 </template>
 
 <script lang="js">
+const rightArrow=require('../../static/img/common/downArrow.png')
 export default {
   props: {
     propList: Array,
@@ -93,6 +93,7 @@ export default {
   data() {
     return {
       activeId: "",
+      rightArrow:rightArrow
     };
   },
   mounted() {
@@ -129,67 +130,64 @@ export default {
   margin-bottom: 16upx;
 }
 .Collapse-Item {
-  box-shadow: rgba(0, 0, 0, 0.15) 0upx 2upx 16upx 0upx;
-  font-size: 28upx;
+  width:100%;
   flex-direction: column;
+  box-sizing: border-box;
+  background: $uni-color-fff;
+  min-height:100upx;
+  
+  padding: 0 40upx;
+  font-weight:400;
   overflow: hidden;
+  margin:28upx 0;
   .Collapse-header {
     display: flex;
     width: 100%;
+    height:100%;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
     box-sizing: border-box;
-    min-height: 76upx;
-    padding: 0upx 0upx 0upx 20upx;
+      min-height:100upx;
     overflow: hidden;
-    box-shadow: 0 2upx 14upx 0 rgba(0, 0, 0, 0.15);
+    .left-icon-bg{
+      width:40upx;
+      height:40upx;
+      background:#F0F0F0;
+      border-radius:8upx;
+      margin-right:20upx;
+    }
     .Collapse-left {
       flex: 1 1 0;
       box-sizing: border-box;
-      font-weight: 700;
+      font-weight: 400;
       text-overflow: ellipsis;
       white-space: nowrap;
-      padding-right: 20upx;
     }
-    .Collapse-right {
-      width: 130upx;
-      height: 76upx;
-      box-sizing: border-box;
-      .rightImg {
-        height: 76upx;
-        width: 130upx;
-      }
-    }
+    
   }
   .Collapse-child {
     box-sizing: border-box;
     width: 100%;
-    .Collapse-contents:first-of-type {
-      margin-top: 10upx;
-    }
-    .Collapse-contents:last-of-type {
-      margin-bottom: 10upx;
-      .Collapse-contents-val:last-of-type {
-        border: none;
-      }
-    }
+    border-radius:16upx;
+    background:$uni-page-color;
+    margin-bottom:14upx;
+   
+    
     .Collapse-contents {
-      height: 90upx;
-      padding: 0 20upx;
+      height: 100upx;
+      padding: 0 28upx;
 
       .Collapse-contents-val {
         display: flex;
-        height: 100%;
         width: 100%;
+        padding:32upx 0;
         flex-direction: row;
         align-items: center;
-        border-bottom: 2upx solid #dddddd;
         justify-content: space-between;
         .Collapse-content-val-icon {
           align-items: center;
           display: flex;
-          flex: 0 0 50upx;
           height: 100%;
           flex-direction: row;
           justify-content: center;
@@ -201,39 +199,28 @@ export default {
         }
         .Collapse-content-val-title {
           flex: 1 1 0%;
-          font-size: 28upx;
           overflow: hidden;
           flex-direction: row;
-          padding-right: 20upx;
           text-overflow: ellipsis;
           white-space: nowrap;
+          font-weight:400;
+          line-height:36upx;
         }
         .Collapse-content-val-forward {
           align-items: center;
           display: flex;
           justify-content: flex-end;
           flex-direction: row;
-          min-height: 40upx;
-          padding-right: 40upx;
-          width: 90upx;
-          color: #4c9eea;
-          position: relative;
           .forward-content {
-            font-size: 28upx;
+            color:$uni-text-color-grey;
+            line-height: 36upx;
+            font-weight: 400;
           }
           .forward-icon {
-            width: 30upx;
-            height: 36upx;
-            position: absolute;
-            right: 0;
-            top: 50%;
-            -webkit-transform: translateY(-50%);
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
+            width: 24upx;
+            height: 24upx;
+            margin-left:17upx;
+            transform:rotate(-90deg);
           }
         }
       }
