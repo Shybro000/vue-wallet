@@ -1126,12 +1126,25 @@ input[type="number"] {
     align-items: center;
     z-index: 999;
     .anchor-item {
-      padding: 0 10upx;
+      padding: 2upx;
       color: rgba(153, 153, 153, 1);
       margin-bottom: 8upx;
-      // transition: linear all 0.2s;
-      &.active {
+      transition: linear all 0.1s;
+      margin-right: 8upx;
+      .active {
         color: $uni-color-primary;
+        background-color: $uni-color-primary;
+        width: 24upx;
+        height: 24upx;
+        color: white;
+        border-radius: 24upx;
+        text-align: center;
+        line-height: 24upx;
+      }
+      .icon {
+        transition: linear all 0.1s;
+        width: 24upx;
+        height: 24upx;
       }
     }
   }
