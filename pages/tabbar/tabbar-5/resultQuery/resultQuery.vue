@@ -164,7 +164,10 @@
               @focus="isFocuse = true"
             />
           </view>
-          <view v-if="isFocuse" @click="clearIcon" class="search-cancle fz14"
+          <view
+            v-if="inputClearValue"
+            @click="clearIcon"
+            class="search-cancle fz14"
             >Cancle</view
           >
         </view>
@@ -179,12 +182,11 @@
       >
         <view class="Collapse-header">
           <view :class="['Collapse-left', 'my-skeleton']"> </view>
-          <view :class="['Collapse-right', 'my-skeleton']"> </view>
         </view>
       </view>
       <common-scroll
         v-show="list.length > 0"
-        :list="list"
+        :propList="list"
         @commonFn="handleSelect"
         @scrollChildFn="handleChild"
         :commonType="'Collapse'"
@@ -267,6 +269,7 @@ export default {
       showClearIcon: false,
       isShowSearch: false,
       inputClearValue: "",
+      isFocuse: false,
       allList: [],
       list: [],
       timeList: [
@@ -680,6 +683,8 @@ export default {
     }
   }
   .select-menu-head {
+    width: 100%;
+    padding: 24upx 0 40upx 0;
     background: $uni-bg-color;
     .select-menu-content {
       width: 100%;
@@ -728,8 +733,10 @@ export default {
       height: 112upx;
       flex-direction: row;
       box-sizing: border-box;
-      padding: 0 20upx;
       width: 100%;
+      .timeZone-input {
+        background: $uni-page-color;
+      }
       .resultQuery-input {
         align-items: stretch;
         border: 1upx solid #bbbbbb;
@@ -766,7 +773,8 @@ export default {
     }
   }
   .resultQuery-content {
-    margin-top: 20upx;
+    margin-top: 28upx;
+    box-sizing: border-box;
   }
   .skeleton {
     .Collapse-left {
@@ -789,10 +797,6 @@ export default {
       .Collapse-left {
         min-height: 40upx;
         padding-right: 20upx;
-      }
-      .Collapse-right {
-        width: 130upx;
-        height: 50upx;
       }
     }
   }

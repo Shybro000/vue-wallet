@@ -16,10 +16,9 @@
             :placeholder="$t('mine.searchCountryCity')"
             @input="handleFilterArray"
             :value="inputClearValue"
-            @focus="isFocuse = true"
           />
         </view>
-        <view v-if="isFocuse" @click="clearIcon" class="search-cancle fz14"
+        <view v-if="inputClearValue" @click="clearIcon" class="search-cancle fz14"
           >Cancle</view
         >
       </view>
@@ -85,7 +84,6 @@ export default {
       showClearIcon: false,
       inputClearValue: "",
       timeZoneShow: true,
-      isFocuse: false,
       selectIndex:0
     };
   },
@@ -133,7 +131,6 @@ export default {
     clearIcon() {
       this.inputClearValue = "";
       this.showClearIcon = false;
-      this.isFocuse = false;
       const showCountryList = JSON.parse(JSON.stringify(this.allTimeZone));
       this.list = showCountryList;
     },
@@ -170,53 +167,7 @@ export default {
     width: 100%;
     position: sticky;
     top: 0;
-    .search-view {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      .search-cancle {
-        font-family: PlusJakartaText-Regular;
-        color: $uni-text-color;
-        letter-spacing: 0;
-        text-align: center;
-        line-height: 36upx;
-        font-weight: 400;
-        margin-right: 40upx;
-      }
-      .timeZone-input {
-        box-sizing: border-box;
-        margin: 0 40upx;
-        height: 80upx;
-        flex: 1;
-        padding: 0 28upx;
-        border-radius: 16upx;
-        background: #fff;
-        display: flex;
-        flex-direction: row;
-        justify-content: start;
-        align-items: center;
-        input {
-          padding-left: 30upx;
-          padding-right: 30upx;
-          width: 100%;
-        }
-        .input-placeholder {
-          flex-direction: row;
-          display: flex;
-          align-items: center;
-          font-size: 28upx;
-          opacity: 0.6;
-          justify-content: flex-start;
-        }
-        .timeZone-image {
-          width: 40upx;
-          height: 40upx;
-        }
-        .clear-icon {
-          width: 50upx;
-        }
-      }
-    }
+ 
 
     .page-tips {
       margin: 16upx 0 18upx 40upx;

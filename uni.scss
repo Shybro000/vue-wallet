@@ -31,7 +31,7 @@ $uni-color-warning: #f0ad4e;
 $uni-color-error: #dd524d;
 $uni-color-fff: #fff;
 $uni-color-ccc: #cccccc;
-$uni-color-FaFa: #FAFAFA;
+$uni-color-FaFa: #fafafa;
 
 /* 文字基本颜色 */
 $uni-text-color: #333; //基本色
@@ -1062,7 +1062,7 @@ input[type="number"] {
 
     justify-content: space-between;
     align-items: center;
-    .currency-content{
+    .currency-content {
       flex: 1;
       flex-grow: 1;
       display: flex;
@@ -1081,7 +1081,7 @@ input[type="number"] {
     .selected-icon {
       width: 28upx;
     }
-    
+
     &.active {
       background-color: $uni-bg-color-div;
       border: 1upx solid $uni-border-color-div;
@@ -1098,7 +1098,6 @@ input[type="number"] {
     }
   }
 }
-
 
 // 电话弹窗样式
 .search-wrap {
@@ -1178,6 +1177,56 @@ input[type="number"] {
         }
       }
     }
-    
+  }
+}
+// 搜索框css
+.search-view {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .search-cancle {
+    font-family: PlusJakartaText-Regular;
+    color: $uni-text-color;
+    letter-spacing: 0;
+    text-align: center;
+    line-height: 36upx;
+    font-weight: 400;
+    margin-right: 40upx;
+  }
+  .timeZone-input {
+    box-sizing: border-box;
+    margin: 0 40upx;
+    height: 80upx;
+    flex: 1;
+    margin-right: 24upx;
+    padding: 0 28upx;
+    border-radius: 16upx;
+    background: #fff;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    input {
+      padding-left: 30upx;
+      padding-right: 30upx;
+      width: 100%;
+    }
+    .input-placeholder {
+      flex-direction: row;
+      display: flex;
+      align-items: center;
+      font-size: 28upx;
+      opacity: 0.6;
+      justify-content: flex-start;
+    }
+    .timeZone-image {
+      width: 40upx;
+      height: 40upx;
+    }
+    .clear-icon {
+      width: 50upx;
+    }
   }
 }
