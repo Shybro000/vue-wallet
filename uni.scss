@@ -28,7 +28,7 @@ $uni-page-color: #f7f7f7;
 $uni-color-primary: #1974fe;
 $uni-color-success: #4cd964;
 $uni-color-warning: #f0ad4e;
-$uni-color-error: #dd524d;
+$uni-color-error: #f82643;
 $uni-color-fff: #fff;
 $uni-color-ccc: #cccccc;
 
@@ -186,8 +186,8 @@ aside {
   display: block;
   line-height: 64upx;
   font-size: 32upx;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
+    "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   color: #2c3e50;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -959,28 +959,28 @@ input[type="number"] {
   // display: flex;
   // flex-direction: column;
   // padding: 10upx;
-  height: 180upx;
+  height: 220upx;
   transition: linear height 0.1s;
   .progress {
     width: 100%;
     height: 16upx;
-    border-radius: 20upx;
+    border-radius: 8upx;
     background-color: rgb(221, 221, 221);
-    margin: 20upx 0;
+    margin: 24upx 0;
     .progress-content {
       height: 100%;
-      border-radius: 20upx;
+      border-radius: 8upx;
       transition: all linear 0.2s;
       &.progress-red {
-        background-color: #e52121;
+        background-color: $uni-color-error;
         width: 30%;
       }
       &.progress-yellow {
-        background-color: #fd9202;
+        background-color: $uni-color-warning;
         width: 60%;
       }
       &.progress-green {
-        background-color: #80b100;
+        background-color: $uni-color-success;
         width: 80%;
       }
     }
@@ -995,10 +995,17 @@ input[type="number"] {
       display: flex;
       align-items: center;
       image {
-        height: 36upx;
-        width: 36upx;
-        margin-right: 4upx;
-        transition: linear all 1s;
+        height: 44upx;
+        width: 44upx;
+        margin-right: 24upx;
+        transition: linear all 0.15s;
+      }
+      .tips-text {
+        color: $uni-text-color-grey;
+        transition: all linear 0.15s;
+        &.active {
+          color: $uni-color-primary;
+        }
       }
     }
   }
@@ -1022,11 +1029,7 @@ input[type="number"] {
     top: 0;
     left: 0;
     pointer-events: none;
-    background-image: radial-gradient(
-      circle,
-      $uni-color-primary 10%,
-      white 10.01%
-    );
+    background-image: radial-gradient(circle, $uni-color-primary 10%, white 10.01%);
     background-repeat: no-repeat;
     background-position: 50%;
     transform: scale(10);
@@ -1061,7 +1064,7 @@ input[type="number"] {
 
     justify-content: space-between;
     align-items: center;
-    .currency-content{
+    .currency-content {
       flex: 1;
       flex-grow: 1;
       display: flex;
@@ -1080,7 +1083,7 @@ input[type="number"] {
     .selected-icon {
       width: 28upx;
     }
-    
+
     &.active {
       background-color: $uni-bg-color-div;
       border: 1upx solid $uni-border-color-div;
@@ -1097,7 +1100,6 @@ input[type="number"] {
     }
   }
 }
-
 
 // 电话弹窗样式
 .search-wrap {
@@ -1144,39 +1146,41 @@ input[type="number"] {
       padding: 0 30upx 0 40upx;
       display: flex;
       flex-direction: column;
-      margin-bottom: 70upx;
+      // margin-bottom: 70upx;
       margin-right: 20upx;
       &.search {
         margin-bottom: 0;
       }
       .list-title {
-        height: 64upx;
+        // height: 64upx;
+        margin-bottom: 24upx;
         display: flex;
-        color: rgba(102, 102, 102, 0.6);
+        color: $uni-text-color-grey;
         // justify-content: center;
         // align-items: center;
       }
       .list-item {
-        padding: 0 30upx;
-        color: rgba(102, 102, 102, 1);
+        padding: 26upx 30upx;
+        color: #292929;
         border-radius: 24upx;
         display: flex;
         align-items: center;
-        height: 112upx;
+        background-color: #fafafa;
+        // height: 112upx;
         &.active {
           background-color: $uni-bg-color-div;
           border: 1upx solid $uni-border-color-div;
         }
         .icon {
-          width: 64upx;
-          height: 64upx;
-          margin-right: 20upx;
+          width: 36upx;
+          height: 36upx;
+          margin-right: 22upx;
+          border-radius: 100upx;
         }
         .name {
           margin-right: 10upx;
         }
       }
     }
-    
   }
 }

@@ -7,7 +7,7 @@
           <view v-if="line" class="head-line"></view>
           <view class="head">
             <!-- <view @click="closePopup" class="head-item handler fz15">取消</view> -->
-            <view class="head-item title fz17">{{ title }}</view>
+            <view class="head-item title fz14">{{ title }}</view>
           </view>
           <slot></slot>
         </view>
@@ -104,15 +104,14 @@ export default {
     background-color: white;
     width: 100%;
     z-index: 1000;
-    border-top-left-radius: 60upx;
-    border-top-right-radius: 60upx;
-    padding-top: 30upx;
-    box-shadow: rgba(0, 0, 0, 0.3) 0px -4upx 32upx;
+    border-top-left-radius: 40upx;
+    border-top-right-radius: 40upx;
+    padding-top: 20upx;
+    // box-shadow: rgba(0, 0, 0, 0.3) 0px -4upx 32upx;
     overflow: hidden;
     padding-bottom: 50upx;
     &.lg {
       max-height: 70vh;
-
     }
     &.sm {
       min-height: 50vh;
@@ -123,13 +122,13 @@ export default {
       max-height: 85%;
     }
     .head-line {
-      height: 8upx;
-      background-color: rgba(0, 0, 0, 0.2);
-      width: 100upx;
+      height: 10upx;
+      background-color: #f2f2f2;
+      width: 64upx;
       border-radius: 5upx;
     }
     .head {
-      height: 116upx;
+      height: 100upx;
       display: flex;
       align-items: center;
       justify-content: center;

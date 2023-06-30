@@ -1,9 +1,9 @@
 <template>
   <view class="page-wrap">
-    <custom-navbar title="输入密保手机号" :isGoBack="false" :isNotice="true">
+    <custom-navbar title="Enter security phone number" :isGoBack="false" :isNotice="true">
     </custom-navbar>
     <view class="card-wrap">
-      <view class="code-item">
+      <!-- <view class="code-item">
         <view class="code-wrap" @click="handleSetPopup">
           <view class="num fz14">+{{ checked.code }}</view>
           <view class="icon">
@@ -15,17 +15,33 @@
           v-model="formData.phone"
           errorTip="再次输入密码-两次输入不一致"
         ></custom-input>
+      </view> -->
+      <view class="bottom-input" :class="isFocus ? 'focus' : ''">
+        <view class="code-wrap" @click="handleSetPopup">
+          <view class="num fz14">+{{ checked.code }}</view>
+          <view class="icon">
+            <image src="../../../../../../static/img/common/downArrow.png"></image>
+          </view>
+        </view>
+        <input
+          v-model.number="formData.phone"
+          type="number"
+          class="fz14"
+          placeholder="Phone number"
+          @focus="inputOnFocus"
+          @blur="inputOnBlur"
+        />
       </view>
-      <common-line></common-line>
-      <common-button :disabled="!formData.phone" @click="handleGetCode"> 确认提交 </common-button>
+      <common-button :disabled="!formData.phone" @click="handleGetCode"> Send Code </common-button>
     </view>
-    <common-popup :duration="300" size="lg" :show.sync="popShow" title="区码">
+    <common-popup :duration="300" size="lg" :show.sync="popShow" title="Country Code">
       <view class="search-wrap">
         <custom-input
           @input="handleFilterArray"
           v-model="searchValue"
           pre
-          title="请输入国家或区码"
+          :border="false"
+          title="Search Currency"
         ></custom-input>
       </view>
       <view class="scroll-wrap">
@@ -53,10 +69,10 @@
             v-for="(child, i) in countryList"
             :key="i"
           >
-            <view class="list-title fz16">{{ child.initial }}</view>
+            <view class="list-title fz14">{{ child.initial }}</view>
             <view
               @click="handleSetCode(childInner)"
-              class="list-item"
+              class="list-item fz14"
               :class="checked.code == childInner.code ? 'active' : ''"
               v-for="(childInner, j) in child.items"
               :key="j"
@@ -76,7 +92,7 @@
             <!-- <view class="list-title fz16">{{ child.title }}</view> -->
             <view
               @click="handleSetCode(child)"
-              class="list-item"
+              class="list-item fz12"
               :class="checked.code == child.code ? 'active' : ''"
             >
               <image :src="child.icon" class="icon"></image>
@@ -881,6 +897,7 @@ export default {
       singleCountryList: [],
       showCountryList: [],
       modalShow: false,
+      isFocus: false,
     };
   },
   mounted() {
@@ -891,6 +908,12 @@ export default {
       uni.navigateBack({
         delta: 1,
       });
+    },
+    inputOnFocus() {
+      this.isFocus = true;
+    },
+    inputOnBlur() {
+      this.isFocus = false;
     },
     handleSetPopup() {
       this.popShow = !this.popShow;
@@ -927,7 +950,7 @@ export default {
         const { code, data } = res;
         if (code != 200) return;
         console.log(data);
-        this.countryList = data;
+        // this.countryList = data;
         let anchorList = [];
         let array = [];
         for (let i = 0; i < this.countryList.length; i++) {
@@ -984,12 +1007,14 @@ export default {
   flex-direction: column;
 
   .card-wrap {
-    padding: 0 30upx;
-    padding-top: 60upx;
-    margin: 20upx;
+    margin: 40upx;
+    margin-top: 32upx;
     border-radius: 20upx;
     box-sizing: border-box;
-    background-color: $uni-bg-color;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
     .code-item {
       display: flex;
       align-items: center;
@@ -1019,86 +1044,148 @@ export default {
         margin-bottom: 0;
       }
     }
+    .bottom-input {
+      border: 2upx solid #e5e7eb;
+      border-radius: 16upx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8upx 24upx;
+      height: 92upx;
+      box-sizing: border-box;
+      .code-wrap {
+        padding: 0 20upx 0 0;
+
+        height: 40upx;
+        border-right: 2upx solid #cccccc;
+        display: flex;
+        align-items: center;
+        margin-right: 40upx;
+        .num {
+          width: 80upx;
+          color: #292929;
+        }
+        .icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        image {
+          width: 24upx;
+          height: 24upx;
+        }
+      }
+      input {
+        flex: 1;
+      }
+      .input-tip {
+        display: flex;
+        align-items: center;
+        color: $uni-text-color-grey;
+        height: 100%;
+
+        .tip-num {
+          margin: 0 2upx;
+        }
+        .input-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          width: 40upx;
+          image {
+            width: 24upx;
+            height: 24upx;
+            margin-left: 16upx;
+          }
+        }
+      }
+      &.focus {
+        border: 2upx solid $uni-color-primary;
+      }
+    }
   }
   .search-wrap {
     width: 100%;
     padding: 0 50upx;
     box-sizing: border-box;
+
     /deep/ .input-container {
+      background-color: #fafafa;
+      border-radius: 16upx;
       margin: 0;
     }
   }
-  .scroll-wrap {
-    display: flex;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    margin-top: 40upx;
-    flex: 1;
-    .list-anchor {
-      position: fixed;
-      right: 8upx;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 999;
-      .anchor-item {
-        padding: 0 10upx;
-        color: rgba(153, 153, 153, 1);
-        margin-bottom: 8upx;
-        // transition: linear all 0.2s;
-        &.active {
-          color: $uni-color-primary;
-        }
-      }
-    }
-    .content-wrap {
-      width: 100%;
-      flex: 1;
-      overflow: scroll;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      padding-bottom: 50upx;
-      .list-wrap {
-        padding: 0 30upx 0 40upx;
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 70upx;
-        margin-right: 20upx;
-        &.search {
-          margin-bottom: 0;
-        }
-        .list-title {
-          height: 64upx;
-          display: flex;
-          color: rgba(102, 102, 102, 0.6);
-          // justify-content: center;
-          // align-items: center;
-        }
-        .list-item {
-          padding: 0 30upx;
-          color: rgba(102, 102, 102, 1);
-          border-radius: 24upx;
-          display: flex;
-          align-items: center;
-          height: 112upx;
-          &.active {
-            background-color: $uni-color-primary;
-            color: white;
-          }
-          .icon {
-            width: 64upx;
-            height: 64upx;
-            margin-right: 20upx;
-          }
-          .name {
-            margin-right: 10upx;
-          }
-        }
-      }
-      
-    }
-  }
+  // .scroll-wrap {
+  //   display: flex;
+  //   position: relative;
+  //   overflow: hidden;
+  //   width: 100%;
+  //   margin-top: 40upx;
+  //   flex: 1;
+  //   .list-anchor {
+  //     position: fixed;
+  //     right: 8upx;
+  //     display: flex;
+  //     flex-direction: column;
+  //     align-items: center;
+  //     z-index: 999;
+  //     .anchor-item {
+  //       padding: 0 10upx;
+  //       color: rgba(153, 153, 153, 1);
+  //       margin-bottom: 8upx;
+  //       // transition: linear all 0.2s;
+  //       &.active {
+  //         color: $uni-color-primary;
+  //       }
+  //     }
+  //   }
+  //   .content-wrap {
+  //     width: 100%;
+  //     flex: 1;
+  //     overflow: scroll;
+  //     display: flex;
+  //     flex-direction: column;
+  //     position: relative;
+  //     padding-bottom: 50upx;
+  //     .list-wrap {
+  //       padding: 0 54upx 0 40upx;
+  //       display: flex;
+  //       flex-direction: column;
+  //       margin-bottom: 70upx;
+  //       margin-right: 20upx;
+  //       &.search {
+  //         margin-bottom: 0;
+  //       }
+  //       .list-title {
+  //         height: 64upx;
+  //         display: flex;
+  //         color: rgba(102, 102, 102, 0.6);
+  //         // justify-content: center;
+  //         // align-items: center;
+  //       }
+  //       .list-item {
+  //         padding: 26upx 30upx;
+  //         color: #292929;
+  //         border-radius: 24upx;
+  //         display: flex;
+  //         align-items: center;
+  //         // height: 112upx;
+  //         background-color: #fafafa;
+  //         &.active {
+  //           background-color: rgba(25, 116, 254, 0.08);
+  //         }
+  //         .icon {
+  //           width: 64upx;
+  //           height: 64upx;
+  //           margin-right: 20upx;
+  //         }
+  //         .name {
+  //           margin-right: 10upx;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
 }
 </style>

@@ -1,74 +1,86 @@
 <template>
   <view class="page-wrap">
-    <custom-navbar title="修改登录密码" :isGoBack="false" :isNotice="true">
+    <custom-navbar title="修改登录密码" :isGoBack="false" :isNotice="true"> </custom-navbar>
+    <view class="page-container">
+      <view class="card-wrap">
+        <view class="card_title fz14">Change Password</view>
+        <view class="item_title fz12">Login Password</view>
+        <custom-input
+          title="旧密码"
+          eye
+          :type="type"
+          v-model="formData.oldPassword"
+          errorTip="旧密码-此栏位必填"
+        ></custom-input>
+        <view class="item_title fz12">New Password</view>
+        <custom-input
+          title="新密码"
+          eye
+          @focus="inputFocus"
+          @blur="inputBlur"
+          :type="type"
+          v-model="formData.newPassword"
+          :error="newPasswordError"
+          tip="请妥善保管您的密码，以避免外流产生风险"
+          errorTip="顺序数字和字母超过5位"
+        >
+          <template v-slot:extra>
+            <view class="progress-wrap" :class="extraShow ? '' : 'hide'">
+              <view class="progress">
+                <view
+                  class="progress-content"
+                  :class="
+                    tipDataL == 1
+                      ? 'progress-red'
+                      : tipDataL == 2
+                      ? 'progress-yellow'
+                      : tipDataL == 3
+                      ? 'progress-green'
+                      : ''
+                  "
+                ></view>
+              </view>
+              <view class="tips-wrap">
+                <view class="tips-item">
+                  <image :src="tipData.tip1flag ? checkedImg : notCheckedImg"></image>
+                  <view class="tips-text fz12" :class="tipData.tip1flag ? 'active' : null"
+                    >至少八个字元</view
+                  >
+                </view>
+                <view class="tips-item">
+                  <image :src="tipData.tip2flag ? checkedImg : notCheckedImg"></image>
 
-    </custom-navbar>
-    <view class="card-wrap">
-      <custom-input
-        title="旧密码"
-        eye
-        :type="type"
-        v-model="formData.oldPassword"
-        errorTip="旧密码-此栏位必填"
-      ></custom-input>
-      <custom-input
-        title="新密码"
-        eye
-        @focus="inputFocus"
-        @blur="inputBlur"
-        :type="type"
-        v-model="formData.newPassword"
-        :error="newPasswordError"
-        tip="请妥善保管您的密码，以避免外流产生风险"
-        errorTip="顺序数字和字母超过5位"
-      >
-        <template v-slot:extra>
-          <view class="progress-wrap" :class="extraShow ? '' : 'hide'">
-            <view class="progress">
-              <view
-                class="progress-content"
-                :class="
-                  tipDataL == 1
-                    ? 'progress-red'
-                    : tipDataL == 2
-                    ? 'progress-yellow'
-                    : tipDataL == 3
-                    ? 'progress-green'
-                    : ''
-                "
-              ></view>
-            </view>
-            <view class="tips-wrap">
-              <view class="tips-item">
-                <image :src="tipData.tip1flag ? checkedImg : notCheckedImg"></image>
-                <view class="tips-text fz12">至少八个字元</view>
+                  <view class="tips-text fz12" :class="tipData.tip2flag ? 'active' : null"
+                    >英数字组合，不含特殊符号</view
+                  >
+                </view>
+                <view class="tips-item">
+                  <image :src="tipData.tip3flag ? checkedImg : notCheckedImg"></image>
+                  <view class="tips-text fz12" :class="tipData.tip3flag ? 'active' : null"
+                    >至少三个不同字符</view
+                  >
+                </view>
               </view>
-              <view class="tips-item">
-                <image :src="tipData.tip2flag ? checkedImg : notCheckedImg"></image>
+            </view>
+          </template>
+        </custom-input>
+        <view class="item_title fz12">Confirm Password</view>
+        <custom-input
+          title="重复密码"
+          eye
+          :type="type"
+          v-model="formData.confirmPwd"
+          :error="confirmPwdError"
+          errorTip="再次输入密码-两次输入不一致"
+        ></custom-input>
+      </view>
+      <view class="btn_wrap">
+        <common-button :disabled="!submitConfirm" @click="handleSetPassword">
+          Submit
+        </common-button>
+      </view></view
+    >
 
-                <view class="tips-text fz12">英数字组合，不含特殊符号</view>
-              </view>
-              <view class="tips-item">
-                <image :src="tipData.tip3flag ? checkedImg : notCheckedImg"></image>
-                <view class="tips-text fz12">至少三个不同字符</view>
-              </view>
-            </view>
-          </view>
-        </template>
-      </custom-input>
-      <custom-input
-        title="重复密码"
-        eye
-        :type="type"
-        v-model="formData.confirmPwd"
-        :error="confirmPwdError"
-        errorTip="再次输入密码-两次输入不一致"
-      ></custom-input>
-      <common-line></common-line>
-      <common-button :disabled="!submitConfirm" @click="handleSetPassword">
-        确认提交
-      </common-button>
-    </view>
     <common-modal type="success" title="密码更新成功" :show.sync="modalShow">
       <template v-slot:footer>
         <view class="modal-footer-btn-wrap">
@@ -238,65 +250,34 @@ export default {
   width: 100%;
   display: flex;
   flex-direction: column;
-
-  .card-wrap {
-    padding: 60upx 30upx 20upx 30upx;
-    margin: 20upx;
-    border-radius: 20upx;
-    background-color: $uni-bg-color;
+  .page-container {
+    margin-top: 32upx;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    .card-wrap {
+      padding: 32upx;
+      margin: 0 40upx;
+      border-radius: 16upx;
+      background-color: $uni-bg-color;
+      padding-bottom: 0
+      ;
+      .card_title {
+        line-height: 20upx;
+      }
+      .item_title {
+        color: $uni-text-color-grey;
+        margin-bottom: 20upx;
+        margin-top: 40upx;
+      }
+    }
+    .btn_wrap {
+      width: 100%;
+      padding: 0 40upx;
+      box-sizing: border-box;
+      margin-bottom: 40upx;
+    }
   }
-  // .progress-wrap {
-  //   // display: flex;
-  //   // flex-direction: column;
-  //   // padding: 10upx;
-  //   height: 180upx;
-  //   transition: linear height 0.1s;
-  //   .progress {
-  //     width: 100%;
-  //     height: 16upx;
-  //     border-radius: 20upx;
-  //     background-color: rgb(221, 221, 221);
-  //     margin: 20upx 0;
-  //     .progress-content {
-  //       height: 100%;
-  //       border-radius: 20upx;
-  //       transition: all linear 0.2s;
-  //       &.progress-red {
-  //         background-color: #e52121;
-  //         width: 30%;
-  //       }
-  //       &.progress-yellow {
-  //         background-color: #fd9202;
-  //         width: 60%;
-  //       }
-  //       &.progress-green {
-  //         background-color: #80b100;
-  //         width: 80%;
-  //       }
-  //     }
-  //   }
-  //   .tips-wrap {
-  //     display: flex;
-  //     align-items: center;
-  //     flex-direction: column;
-  //     .tips-item {
-  //       margin-bottom: 20upx;
-  //       width: 100%;
-  //       display: flex;
-  //       align-items: center;
-  //       image {
-  //         height: 36upx;
-  //         width: 36upx;
-  //         margin-right: 4upx;
-  //         transition: linear all 1s;
-  //       }
-  //     }
-  //   }
-  //   &.hide {
-  //     height: 0;
-  //     overflow: hidden;
-  //     // padding: 0 10upx;
-  //   }
-  // }
 }
 </style>

@@ -242,13 +242,14 @@ export default {
       color: $uni-text-color-grey;
     }
     .bottom-input {
-      border: 2upx solid rgba(187, 187, 187, 1);
+      border: 2upx solid #e5e7eb;
       border-radius: 16upx;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 8upx 24upx;
       height: 92upx;
+      box-sizing: border-box;
       input {
         flex: 1;
       }

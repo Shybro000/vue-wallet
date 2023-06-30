@@ -1,7 +1,10 @@
 <template>
   <view class="input-container">
-    <view class="input-warp" :class="error ? 'error' : focus ? 'focus' : ''">
-      <view v-if="pre" class="search-wrap">
+    <view
+      class="input-warp"
+      :class="[error ? 'error' : focus ? 'focus' : '', border ? '' : 'border_none']"
+    >
+      <view v-if="pre" class="search_wrap">
         <image src="../../static/img/common/search.png"></image>
       </view>
       <!-- <view v-if="!pre" class="title fz15" :class="titleFocus ? 'focus' : ''">{{ title }}</view> -->
@@ -21,7 +24,7 @@
         :maxlength="maxlength"
       />
       <slot name="rightIcon"></slot>
-      <view  v-if="eye" class="icon-wrap">
+      <view v-if="eye" class="icon-wrap">
         <image
           class="icon"
           @click="setType"
@@ -33,7 +36,7 @@
         </image>
       </view>
     </view>
-    <view style="background-color: transparent;">
+    <view style="background-color: transparent">
       <slot name="extra"></slot>
     </view>
     <view class="tip fz12" v-if="focus && tip && !error">{{ tip }}</view>
@@ -58,7 +61,7 @@ export default {
     autofocus: { type: Boolean, default: false },
     required: { type: Boolean, default: false },
     maxlength: { type: Number },
-    
+    border: { type: Boolean, default: true },
   },
   data() {
     return {
@@ -96,13 +99,13 @@ export default {
       immediate: true,
       deep: true,
     },
-    value:{
+    value: {
       handler: function (newVal) {
         this.titleFocus = newVal;
       },
       immediate: true,
       deep: true,
-    }
+    },
   },
   mounted() {
     if (this.value) {
@@ -123,28 +126,28 @@ export default {
   margin-bottom: 30upx;
   display: flex;
   flex-direction: column;
-  
+
   .input-warp {
     position: relative;
     // background-color: $uni-bg-color;
     border: 2upx solid #e5e7eb;
     box-sizing: border-box;
-    padding: 0 20upx 0 30upx;
-    border-radius: 24upx;
-    height: 112upx;
+    padding: 0 24upx 0 28upx;
+    border-radius: 16upx;
+    height: 92upx;
     justify-content: center;
     align-items: center;
     display: flex;
     transition: linear all 0.1s;
-    .search-wrap {
-      width: 100upx;
+    .search_wrap {
+      width: 50upx;
       height: 100%;
       display: flex;
       align-items: center;
       // justify-content: center;
       image {
-        width: 50upx;
-        height: 50upx;
+        width: 40upx;
+        height: 40upx;
       }
     }
     &.focus {
@@ -153,8 +156,11 @@ export default {
     &.error {
       border: 2upx solid $uni-color-error;
     }
+    &.border_none {
+      border: none;
+    }
     input {
-      width: 100%;
+      flex: 1;
       font-size: 32upx;
       height: 100%;
     }
@@ -174,6 +180,7 @@ export default {
       display: flex;
       align-items: center;
       // justify-content: center;
+      justify-content: flex-end;
     }
     .icon {
       width: 40upx;
