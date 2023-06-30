@@ -20,7 +20,7 @@
         <view class="code-wrap" @click="handleSetPopup">
           <view class="num fz14">+{{ checked.code }}</view>
           <view class="icon">
-            <image src="../../../../../../static/img/common/downArrow.png"></image>
+            <image src="../../../../../../static/img/common/down.png"></image>
           </view>
         </view>
         <input

@@ -1,77 +1,87 @@
 <template>
   <list>
-      <cell v-for="(item, index) in propList" :key="item.id">
-        <view
-          v-if="commonType == 'Collapse'"
-          :class="[
-            'Collapse-Item',
-            `bg-${StyleType}`,
-            item.selected && activeId == item.id ? '' : 'Collapse-Item-isActive',
-          ]"
-        >
-          <view class="Collapse-header" @click="handleActive(item, index)">
-            <slot name="leftIcon" :propItems="item.selected"></slot>
-            <view class="left-icon-bg">
-            <image  src="" class="country-icon" mode="widthFix"/></view>
-            <text class="Collapse-left"> {{ item.name }}</text>
-          </view>
-          <slot
-            name="handicapView"
-            :childParams="item.child"
-            :handicapType="item.type"
-            v-if="item.selected"
-          ></slot>
+    <cell v-for="(item, index) in propList" :key="item.id">
+      <view
+        v-if="commonType == 'Collapse'"
+        :class="[
+          'Collapse-Item',
+          `bg-${StyleType}`,
+          item.selected && activeId == item.id ? '' : 'Collapse-Item-isActive',
+        ]"
+      >
+        <view class="Collapse-header" @click="handleActive(item, index)">
+          <slot name="leftIcon" :propItems="item.selected"></slot>
+          <view class="left-icon-bg"> <image src="" class="country-icon" mode="widthFix" /></view>
+          <text class="Collapse-left"> {{ item.name }}</text>
+        </view>
+        <slot
+          name="handicapView"
+          :childParams="item.child"
+          :handicapType="item.type"
+          v-if="item.selected"
+        ></slot>
 
-          <view v-if="item.selected && !$slots.handicapView" class="Collapse-child">
-            <view class="Collapse-contents" v-for="params in item.tournaments" :key="params.id">
-              <slot name="childContent"></slot>
-              <view
-                class="Collapse-contents-val"
-                v-if="forwardType"
-                @click.stop="handleChildFn(params)"
-              >
-                <view class="Collapse-content-val-icon">
-                  <image
-                    class="icon"
-                    mode="widthFix"
-                    :lazy-load="true"
-                    src="https://be-source.czcbnnm.com/badge/tournaments/169.png"
-                  ></image>
-                </view>
+        <view v-if="item.selected && !$slots.handicapView" class="Collapse-child">
+          <view class="Collapse-contents" v-for="params in item.tournaments" :key="params.id">
+            <slot name="childContent"></slot>
+            <view
+              class="Collapse-contents-val"
+              v-if="forwardType"
+              @click.stop="handleChildFn(params)"
+            >
+              <view class="Collapse-content-val-icon">
+                <image
+                  class="icon"
+                  mode="widthFix"
+                  :lazy-load="true"
+                  src="https://be-source.czcbnnm.com/badge/tournaments/169.png"
+                ></image>
+              </view>
 
-                <text class="Collapse-content-val-title fz12">{{ params.tnName }} </text>
-                <view class="Collapse-content-val-forward">
-                  <text class="forward-content fz12" v-if="params.matches">{{
-                    params.matches.length
-                  }}</text>
-                  <image :src="rightArrow" class="forward-icon" mode="widthFix"></image>
-                </view>
+              <text class="Collapse-content-val-title fz12">{{ params.tnName }} </text>
+              <view class="Collapse-content-val-forward">
+                <text class="forward-content fz12" v-if="params.matches">{{
+                  params.matches.length
+                }}</text>
+                <image :src="rightArrow" class="forward-icon" mode="widthFix"></image>
               </view>
             </view>
           </view>
         </view>
+      </view>
 
-        <!-- 选择时间类型 -->
-        <slot name="TimeZone" v-if="commonType=='Replace'" :StyleType="StyleType" :item="item" :index="index"></slot>
+      <!-- 选择时间类型 -->
+      <slot
+        name="TimeZone"
+        v-if="commonType == 'Replace'"
+        :StyleType="StyleType"
+        :item="item"
+        :index="index"
+      ></slot>
 
-        <!-- 选择语言类型 -->
-        <view
-          :class="[
-            'List-Item fz12',
-            `bg-${StyleType}`,
-            activeId == item.id || activeId == item.code ? 'press active' : '',
-          ]"
-          @click="handleActive(item)"
-          v-if="commonType == 'Select'"
-        >
-          <image class="leftImg" :lazy-load="true" mode="widthFix" :src="item.icon"></image>
-          <view class="title">{{ item.name }}</view>
-          <image v-if="activeId == item.id || activeId == item.code" src='../../static/img/checkbox/selected.png' class="select-icon" mode="widthFix"/>
-          <view v-if="!isCheckbox">
-            {{ item.value }}
-          </view>
+      <!-- 选择语言类型 -->
+      <view
+        :class="[
+          'List-Item fz12',
+          `bg-${StyleType}`,
+          activeId == item.id || activeId == item.code ? 'press active' : '',
+        ]"
+        @click="handleActive(item)"
+        v-if="commonType == 'Select'"
+      >
+        <image class="leftImg" :lazy-load="true" mode="widthFix" :src="item.icon"></image>
+        <view class="title">{{ item.name }}</view>
+        <image
+          v-if="activeId == item.id || activeId == item.code"
+          src="../../static/img/checkbox/selected.png"
+          class="select-icon"
+          mode="widthFix"
+        />
+        <view v-if="!isCheckbox">
+          {{ item.value }}
         </view>
-      </cell>
+      </view>
+    </cell>
   </list>
 </template>
 
@@ -130,32 +140,32 @@ export default {
   margin-bottom: 16upx;
 }
 .Collapse-Item {
-  width:100%;
+  width: 100%;
   flex-direction: column;
   box-sizing: border-box;
   background: $uni-color-fff;
-  min-height:100upx;
-  
+  min-height: 100upx;
+
   padding: 0 40upx;
-  font-weight:400;
+  font-weight: 400;
   overflow: hidden;
-  margin:28upx 0;
+  margin: 28upx 0;
   .Collapse-header {
     display: flex;
     width: 100%;
-    height:100%;
+    height: 100%;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
     box-sizing: border-box;
-      min-height:100upx;
+    min-height: 100upx;
     overflow: hidden;
-    .left-icon-bg{
-      width:40upx;
-      height:40upx;
-      background:#F0F0F0;
-      border-radius:8upx;
-      margin-right:20upx;
+    .left-icon-bg {
+      width: 40upx;
+      height: 40upx;
+      background: #f0f0f0;
+      border-radius: 8upx;
+      margin-right: 20upx;
     }
     .Collapse-left {
       flex: 1 1 0;
@@ -164,16 +174,14 @@ export default {
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    
   }
   .Collapse-child {
     box-sizing: border-box;
     width: 100%;
-    border-radius:16upx;
-    background:$uni-page-color;
-    margin-bottom:14upx;
-   
-    
+    border-radius: 16upx;
+    background: $uni-page-color;
+    margin-bottom: 14upx;
+
     .Collapse-contents {
       height: 100upx;
       padding: 0 28upx;
@@ -181,7 +189,7 @@ export default {
       .Collapse-contents-val {
         display: flex;
         width: 100%;
-        padding:32upx 0;
+        padding: 32upx 0;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -203,8 +211,8 @@ export default {
           flex-direction: row;
           text-overflow: ellipsis;
           white-space: nowrap;
-          font-weight:400;
-          line-height:36upx;
+          font-weight: 400;
+          line-height: 36upx;
         }
         .Collapse-content-val-forward {
           align-items: center;
@@ -212,15 +220,15 @@ export default {
           justify-content: flex-end;
           flex-direction: row;
           .forward-content {
-            color:$uni-text-color-grey;
+            color: $uni-text-color-grey;
             line-height: 36upx;
             font-weight: 400;
           }
           .forward-icon {
             width: 24upx;
             height: 24upx;
-            margin-left:17upx;
-            transform:rotate(-90deg);
+            margin-left: 17upx;
+            transform: rotate(-90deg);
           }
         }
       }
@@ -231,17 +239,17 @@ export default {
 // 选择语言类型
 .List-Item {
   padding: 24upx 28upx;
-  border-radius:16upx;
-  background:#fafafa;
-  margin-bottom:24upx;
+  border-radius: 16upx;
+  background: #fafafa;
+  margin-bottom: 24upx;
 
   .leftImg {
     width: 40upx;
     height: 40upx;
     padding-right: 20upx;
   }
-  .select-icon{
-     width: 28upx;
+  .select-icon {
+    width: 28upx;
     height: 28upx;
   }
   .title {
@@ -249,10 +257,9 @@ export default {
     box-sizing: border-box;
   }
 }
-  .active{
-      background-color: $uni-bg-color-div;
-
-  }
+.active {
+  background-color: $uni-bg-color-div;
+}
 uni-checkbox :last-child {
   border: none;
 }
