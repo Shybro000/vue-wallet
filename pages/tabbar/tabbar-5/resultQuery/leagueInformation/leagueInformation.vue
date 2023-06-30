@@ -51,7 +51,7 @@
 </template>
 
 <script>
-const rightArrow = require("../../../../../static/img/common/downArrow.png");
+const rightArrow = require("../../../../../static/img/common/down.png");
 
 export default {
   props: [],

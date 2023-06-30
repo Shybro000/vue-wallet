@@ -20,7 +20,7 @@
         <view class="code-wrap" @click="handleSetPopup">
           <view class="num fz14">+{{ checked.code }}</view>
           <view class="icon">
-            <image src="../../../../../../static/img/common/downArrow.png"></image>
+            <image src="../../../../../../static/img/common/down.png"></image>
           </view>
         </view>
         <input
@@ -49,11 +49,22 @@
           <view
             @click="handleScrollToWrap(child)"
             class="anchor-item fz12"
-            :class="activeAnchorIndex == i ? 'active' : ''"
             v-for="(child, i) in anchorList"
             :key="i"
-            >{{ child.initial == "常用" ? "常" : child.initial }}</view
           >
+            <view :class="activeAnchorIndex == i ? 'active' : ''" v-if="i != 0">
+              {{ child.initial }}</view
+            >
+            <image
+              class="icon"
+              v-else
+              :src="
+                activeAnchorIndex == i
+                  ? '../../../../../../static/img/common/country_active.png'
+                  : '../../../../../../static/img/common/country.png'
+              "
+            ></image>
+          </view>
         </view>
         <scroll-view
           scroll-with-animation="true"
@@ -923,14 +934,14 @@ export default {
       this.checked = payload;
     },
     handleScrollToWrap(payload) {
-      this.wrapId = payload.title;
+      this.wrapId = payload.initial;
     },
     scrollAnchor(e) {
       const {
         detail: { scrollTop },
       } = e;
       let activeIndex = this.anchorList.findIndex((item) => {
-        return item.top > scrollTop;
+        return item.top >= scrollTop;
       });
       this.activeAnchorIndex = activeIndex;
     },

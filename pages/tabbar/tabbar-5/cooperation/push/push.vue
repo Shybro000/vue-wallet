@@ -339,7 +339,7 @@ import {
 const notCheckedImg = require("../../../../../static/img/checkbox/not_select.png");
 const checkedImg = require("../../../../../static/img/checkbox/select.png");
 const selectedImg = require("../../../../../static/img/checkbox/selected.png");
-const downImg = require("../../../../../static/img/common/downArrow.png");
+const downImg = require("../../../../../static/img/common/down.png");
 export default {
   data() {
     return {
