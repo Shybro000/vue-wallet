@@ -23,6 +23,7 @@ import commonButton from "./components/common-button/common-button.vue";
 import commonScroll from "./components/common-scroll/common-scroll.nvue";
 import commonBottomPopup from "./components/common-bottomPopup/common-bottomPopup.vue";
 import commonLoading from "./components/common-loading/common-loading.vue";
+import commonCard from "./components/common-card/common-card.vue";
 
 Vue.prototype.$_ = _;
 
@@ -42,6 +43,7 @@ Vue.component("common-button", commonButton);
 Vue.component("common-scroll", commonScroll);
 Vue.component("common-bottom-popup", commonBottomPopup);
 Vue.component("common-loading", commonLoading);
+Vue.component("common-card", commonCard);
 
 App.mpType = "app";
 const app = new Vue({

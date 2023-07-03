@@ -69,7 +69,9 @@
       </view>
       <view v-if="!userInfo.loginName" class="btn-group">
         <view class="login-btn fz12" @click="handleGoLogin()">Login</view>
-        <view class="register-btn fz12" @click="handleGoRegister()">Sign up</view>
+        <view class="register-btn fz12" @click="handleGoRegister()"
+          >Sign up</view
+        >
       </view>
       <view v-if="!userInfo.loginName" class="login-tips fz12"
         >Hi, please login/register first</view
@@ -83,7 +85,9 @@
           >
             <image class="coin_logo" :src="coinList[0].icon"></image>
             <view class="personInfo_bottom_text_wrap">
-              <view class="personInfo_bottom_text_wrap_top fz12">{{ coinList[0].amount }}</view>
+              <view class="personInfo_bottom_text_wrap_top fz12">{{
+                coinList[0].amount
+              }}</view>
               <view class="personInfo_bottom_text_wrap_bottom">
                 <swiper
                   :interval="3000"
@@ -109,7 +113,10 @@
                 >
               </view>
             </view>
-            <view class="personInfo_bottom_btn" :class="coinsShow ? 'active' : ''">
+            <view
+              class="personInfo_bottom_btn"
+              :class="coinsShow ? 'active' : ''"
+            >
               <image
                 src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOCAxOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNOSAuOWE4LjEgOC4xIDAgMSAxIDAgMTYuMkE4LjEgOC4xIDAgMCAxIDkgLjl6bTAgMy4yOTNhLjY4Ny42ODcgMCAwIDAtLjY4Ny42ODd2My40MzNINC44OGwtLjA4Ni4wMDZhLjY4Ny42ODcgMCAwIDAgLjA4NiAxLjM2OGgzLjQzM3YzLjQzM2wuMDA2LjA4NmEuNjg3LjY4NyAwIDAgMCAxLjM2OC0uMDg2VjkuNjg3aDMuNDMzbC4wODYtLjAwNmEuNjg3LjY4NyAwIDAgMC0uMDg2LTEuMzY4SDkuNjg3VjQuODhsLS4wMDYtLjA4NmEuNjg3LjY4NyAwIDAgMC0uNjgxLS42eiIgZmlsbD0iIzRDOUVFQSIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+"
               ></image>
@@ -130,7 +137,9 @@
                     <view class="coins-item-content-l-tip">
                       <view class="tip-top fz14">
                         {{ child.currencyName }}
-                        <view v-if="child.currencyCode" class="tip-top-tips fz12"
+                        <view
+                          v-if="child.currencyCode"
+                          class="tip-top-tips fz12"
                           >({{ child.currencyCode }})
                         </view>
                       </view>
@@ -161,7 +170,12 @@
         </view>
       </view>
     </view>
-    <view class="card-wrap" @click="handleLoginCheck" v-for="(child, i) in menuList" :key="i">
+    <view
+      class="card-wrap"
+      @click="handleLoginCheck"
+      v-for="(child, i) in menuList"
+      :key="i"
+    >
       <view class="card-title fz16">{{ child.title }}</view>
       <view class="card-container">
         <view
@@ -179,7 +193,10 @@
               <view v-if="childInner.extra" class="card-text ml20 fc3 fz14">{{
                 childInner.extra
               }}</view>
-              <image class="card-icon" src="../../../static/img/mine/arrow-r.png"></image></view
+              <image
+                class="card-icon"
+                src="../../../static/img/mine/arrow-r.png"
+              ></image></view
           ></template>
           <common-button v-if="childInner.isButton && userInfo.loginName">{{
             childInner.title
@@ -258,7 +275,7 @@ export default {
         }
         ]},
         {title:'Sports',list:[{icon:eventSettingIcon,title:"Event Settings",handler:()=>{
-              console.log(33);
+              this.handleSetting()
           },
         },{icon:resultsIcon,title:"Results",handler:()=>{
               this.handleOnResults()
@@ -485,6 +502,11 @@ onPageScroll(e) {
     handleCooperation() {
       uni.navigateTo({
         url: "/pages/tabbar/tabbar-5/cooperation/cooperation",
+      });
+    },
+    handleSetting(){
+      uni.navigateTo({
+        url: "/pages/tabbar/tabbar-5/eventSetting/eventSetting",
       });
     },
     handleActivity() {
