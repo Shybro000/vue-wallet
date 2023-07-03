@@ -1,7 +1,5 @@
 <template>
   <view class="page-wrap">
-    <view class="bg_wrap"></view>
-
     <view class="result-header">
       <custom-navbar :title="$t('mine.resultDetails')"> </custom-navbar>
       <view class="match-header">
@@ -92,58 +90,64 @@
       >
         <view class="match-container">
           <view class="match-league fz14">费城76人</view>
-          <view class="rule" v-if="leagueParams['leagueType'] !== 'baseBall'">
-            <view class="rule-title fz16">24</view>
-            <view class="rule-title fz16">58</view>
-            <view class="rule-title fz16">64</view>
-            <view class="rule-title fz16">45</view>
-            <view class="rule-title fz16">8</view>
+          <view
+            class="rule fz12"
+            v-if="leagueParams['leagueType'] !== 'baseBall'"
+          >
+            <view class="rule-title">24</view>
+            <view class="rule-title">58</view>
+            <view class="rule-title">64</view>
+            <view class="rule-title">45</view>
+            <view class="rule-title">8</view>
           </view>
           <view
             :class="[
-              'rule',
+              'rule fz12',
               leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '',
             ]"
             v-if="leagueParams['leagueType'] === 'baseBall'"
           >
-            <view class="rule-title fz11">1</view>
-            <view class="rule-title fz11">0</view>
-            <view class="rule-title fz11">0</view>
-            <view class="rule-title fz11">2</view>
-            <view class="rule-title fz11">4</view>
-            <view class="rule-title fz11">0</view>
-            <view class="rule-title fz11">0</view>
-            <view class="rule-title fz11">0</view>
-            <view class="rule-title fz11">2</view>
-            <view class="rule-title fz11">-</view>
+            <view class="rule-title">1</view>
+            <view class="rule-title">0</view>
+            <view class="rule-title">0</view>
+            <view class="rule-title">2</view>
+            <view class="rule-title">4</view>
+            <view class="rule-title">0</view>
+            <view class="rule-title">0</view>
+            <view class="rule-title">0</view>
+            <view class="rule-title">2</view>
+            <view class="rule-title">-</view>
           </view>
         </view>
         <view class="match-container">
           <view class="match-league fz14">波士顿凯尔特人</view>
-          <view class="rule" v-if="leagueParams['leagueType'] !== 'baseBall'">
-            <view class="rule-title fz16">22</view>
-            <view class="rule-title fz16">54</view>
-            <view class="rule-title fz16">22</view>
-            <view class="rule-title fz16">41</view>
-            <view class="rule-title fz16">9</view>
+          <view
+            class="rule fz12"
+            v-if="leagueParams['leagueType'] !== 'baseBall'"
+          >
+            <view class="rule-title">22</view>
+            <view class="rule-title">54</view>
+            <view class="rule-title">22</view>
+            <view class="rule-title">41</view>
+            <view class="rule-title">9</view>
           </view>
           <view
             :class="[
-              'rule',
+              'rule fz12',
               leagueParams['leagueType'] === 'baseBall' ? 'baseBall' : '',
             ]"
             v-if="leagueParams['leagueType'] === 'baseBall'"
           >
-            <view class="rule-title fz11">1</view>
-            <view class="rule-title fz11">2</view>
-            <view class="rule-title fz11">3</view>
-            <view class="rule-title fz11">4</view>
-            <view class="rule-title fz11">5</view>
-            <view class="rule-title fz11">6</view>
-            <view class="rule-title fz11">7</view>
-            <view class="rule-title fz11">8</view>
-            <view class="rule-title fz11">9</view>
-            <view class="rule-title fz11">-</view>
+            <view class="rule-title">1</view>
+            <view class="rule-title">2</view>
+            <view class="rule-title">3</view>
+            <view class="rule-title">4</view>
+            <view class="rule-title">5</view>
+            <view class="rule-title">6</view>
+            <view class="rule-title">7</view>
+            <view class="rule-title">8</view>
+            <view class="rule-title">9</view>
+            <view class="rule-title">-</view>
           </view>
         </view>
       </view>
@@ -228,28 +232,27 @@
           </view>
         </view>
       </view>
-    </view>
-
-    <view
-      :class="['match-handicap']"
-      ref=""
-      :style="{
-        top: scrollTop ? '400upx' : '555upx',
-        transition: ' top 0.3s ease 0s',
-      }"
-    >
-      <view :class="['match-scroll']">
-        <view
-          v-for="item in handicapList"
-          :key="item.id"
-          :class="[
-            'handicap-content',
-            'fz12',
-            activeHandicap == item.id ? 'active-handicap' : '',
-          ]"
-          @click="handleHandicap(item)"
-        >
-          <view class="tips">{{ item.name }}</view>
+      <view class="bg_wrap"></view>
+      <view
+        :class="['match-handicap']"
+        ref=""
+        :style="{
+          transition: 'top 0.3s ease 0s',
+        }"
+      >
+        <view :class="['match-scroll']">
+          <view
+            v-for="item in handicapList"
+            :key="item.id"
+            :class="[
+              'handicap-content',
+              'fz12',
+              activeHandicap == item.id ? 'active-handicap' : '',
+            ]"
+            @click="handleHandicap(item)"
+          >
+            <view class="tips">{{ item.name }}</view>
+          </view>
         </view>
       </view>
     </view>
@@ -377,7 +380,7 @@ export default {
   },
   onPageScroll(res) {
     const { scrollTop } = res;
-    if (scrollTop >= 70) {
+    if (scrollTop >= 100) {
       this.scrollTop = true;
     } else {
       this.scrollTop = false;
@@ -407,30 +410,41 @@ export default {
     background-size: cover;
     background-position: bottom;
     top: 0;
-    z-index: 0;
+    left: 0;
+    z-index: -1;
   }
-  .match-header,
   .match-rule,
   .match-scoreBoard {
     background-color: $uni-bg-color;
+    padding: 0 40upx;
+    box-sizing: border-box;
   }
 
   .result-header {
     position: -webkit-sticky;
     position: sticky;
     top: 0;
+    left: 0;
     z-index: 2;
     box-sizing: border-box;
-    padding: 0 40upx;
+
+    background: #f7f7f7;
+    .padding-view {
+      box-sizing: border-box;
+      padding: 0 40upx;
+      padding-bottom: 30upx;
+    }
     .match-header {
       width: 100%;
       height: 240upx;
-      border-radius: 16upx;
-      background: $uni-bg-color;
+      box-sizing: border-box;
+      padding: 0 40upx;
       margin-top: 32upx;
       .match-score {
         display: flex;
         height: 100%;
+        background: $uni-bg-color;
+        border-radius: 16upx;
         justify-content: space-between;
         align-items: center;
         box-sizing: border-box;
@@ -496,7 +510,6 @@ export default {
       box-sizing: border-box;
       height: 98upx;
       margin-top: 20upx;
-      padding: 0 20upx;
       align-items: center;
       display: flex;
       justify-content: space-between;
@@ -529,7 +542,6 @@ export default {
       justify-content: space-between;
       box-sizing: border-box;
       margin-top: 20upx;
-      padding: 0 20upx;
       .match-container {
         margin: 0;
         padding: 0;
@@ -588,11 +600,9 @@ export default {
     }
   }
   .match-handicap {
+    width: 100%;
     overflow: hidden;
-    margin-top: 20upx;
-    position: -webkit-sticky;
-    position: sticky;
-    z-index: 1;
+    background: #f7f7f7;
     .match-scroll {
       box-sizing: border-box;
       padding: 0 10upx;
@@ -622,7 +632,7 @@ export default {
         &::after {
           content: ""; /* 必须设置 content 属性才能生效 */
           width: 48upx; /* 下划线长度*/
-          height: 4upx; /* 下划线高度*/
+          height: 2upx; /* 下划线高度*/
           border-radius: 2upx;
           border: 1px solid $uni-text-color;
           background-color: $uni-text-color; /* 下划线颜色*/
