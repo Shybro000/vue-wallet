@@ -1,5 +1,12 @@
 {
     "cSpell.words": [
         "TABHOT"
+    ],
+    "i18n-ally.localesPaths": [
+        "locale",
+        "uni_modules/uni-load-more/components/uni-load-more/i18n",
+        "uni_modules/uni-popup/components/uni-popup/i18n",
+        "unpackage/cache/wgt/__UNI__0884D4D/static/locale",
+        "unpackage/resources/__UNI__0884D4D/www/static/locale"
     ]
 }
